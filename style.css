@@ -243,3 +243,59 @@ h2.plain::before { margin-top: 0; }
   .side-figs { display: flex; gap: 0.75rem; }
   .side-figs .small-fig { max-width: 45%; }
 }
+
+/* ---------- Full-width fluid layout + mobile ---------- */
+:root { --gutter: clamp(1rem, 3.5vw, 3.5rem); }
+.masthead-inner, .layout, footer.contact .inner {
+  max-width: none;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.layout { grid-template-columns: clamp(12rem, 16vw, 17rem) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3.5rem); }
+main { max-width: none; }
+.band { margin: 0 calc(-1 * min(1.5rem, var(--gutter))); padding-left: min(1.5rem, var(--gutter)); padding-right: min(1.5rem, var(--gutter)); }
+.hero { grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+.hero-side { max-width: 30rem; }
+.with-figs { grid-template-columns: minmax(0, 1fr) clamp(9rem, 14vw, 14rem); }
+/* keep text readable on very wide screens without wasting the width */
+@media (min-width: 1700px) { body { font-size: 1.15rem; } }
+
+/* long URLs and titles never overflow the screen */
+main, footer.contact { overflow-wrap: anywhere; }
+.table-wrap, main table { display: block; overflow-x: auto; max-width: 100%; }
+iframe, video { max-width: 100%; }
+
+@media (max-width: 900px) {
+  .hero, .with-figs { grid-template-columns: minmax(0, 1fr); }
+  .side-figs { display: flex; gap: 0.75rem; }
+  .side-figs .small-fig { max-width: 45%; margin: 0; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1.25rem; }
+  nav.site .nav-inner { position: static; }
+  nav.site ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  nav.site details { margin-top: 0.75rem; }
+  nav.site summary { padding: 0.45rem 0; font-size: 0.9rem; }
+  nav.site a { border: 1px solid var(--rule); border-left-width: 1px; border-radius: 999px; padding: 0.45rem 0.9rem; background: var(--surface); min-height: 2.5rem; display: flex; align-items: center; }
+  nav.site a[aria-current="page"] { border-color: var(--warm); }
+  nav.site details ul { flex-direction: column; flex-wrap: nowrap; }
+  nav.site details a { border-radius: 8px; }
+  .hero-side { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .lattice { opacity: 0.4; width: 90%; right: -30%; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; line-height: 1.55; }
+  .masthead-inner { padding-top: 1.5rem; padding-bottom: 1.25rem; }
+  .masthead .name { font-size: 1.9rem; }
+  .masthead .affil { font-size: 0.85rem; }
+  main > h1 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+  h2 { font-size: 1.2rem; }
+  .band { border-radius: 0; }
+  .hero-side { grid-template-columns: minmax(0, 1fr); }
+  .logos.stacked a { padding: 6px 10px; }
+  .logos .unit img { height: 52px; }
+  ol.papers li { grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.35rem; }
+  dl.cv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dl.cv dd { margin-bottom: 0.75rem; }
+  ul, ol { padding-left: 1.1rem; }
+  footer.contact { font-size: 0.85rem; }
+}
