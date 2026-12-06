@@ -24,27 +24,12 @@ To edit content, open the .html file in any text editor. The navigation menu and
 contact footer are repeated in every page; if you change them, change them everywhere
 (or use find-and-replace across files).
 
-## Things you need to add yourself
+## Source of truth
+Synced on 6 Dec 2026 from the Google Site (sites.google.com/site/mircpetrache), keeping the
+spelling corrections made in this copy. From now on, edit HERE, not on Google Sites.
 
-These were stored inside Google Sites / Google Drive and could not be copied automatically.
-Pages work without them: missing images simply don't show.
-
-### Images (optional) -> images/
-- images/home.jpg      the picture on the old home page
-- images/papers-1.jpg  first picture on the old Papers page
-- images/papers-2.jpg  second picture on the old Papers page
-(Open the old page, right-click each image, "Save image as...", rename as above.)
-
-### PDFs -> files/
-Already included: Extra_1-7, Tarea_1-13, TensRigidClase1-5.
-Not yet included (links are hidden until added):
-- PhD thesis (papers.html, Theses section)
-- "Charla optativos Ingemat 29 junio" (mat2320.html)
-
-### Still on Google
-The Data Geometry course links its slides and videos on Google Slides / Google Drive,
-and a few colleagues' homepages are on Google Sites. Those are external links and keep working.
-If you want them off Google too, download them into files/ and update the links.
+Images are in images/ (home photo, affiliation logos, two pictures on the Papers page).
+The PhD thesis has no downloadable file (no link on the Google Site either).
 
 ## Hosting
 Hosted on GitHub Pages from the repo decostruttivismo/decostruttivismo.github.io
