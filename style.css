@@ -299,3 +299,8 @@ iframe, video { max-width: 100%; }
   ul, ol { padding-left: 1.1rem; }
   footer.contact { font-size: 0.85rem; }
 }
+
+/* students and grants lists */
+ul.people li { margin-bottom: 0.6rem; }
+ol.grants li { grid-template-columns: 7.5rem minmax(0, 1fr); }
+@media (max-width: 600px) { ol.grants li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
