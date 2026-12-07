@@ -373,3 +373,18 @@ footer.contact { background: var(--side); border-top: 0; color: rgba(255,255,255
   nav.site a[aria-current="page"] { border-color: #fff; background: rgba(255,255,255,0.15); }
   .masthead-inner { padding-top: 1.5rem; padding-bottom: 1.25rem; }
 }
+
+/* ---------- Banner: vectorized pen drawing (from the Twitter header), in the site's red ---------- */
+.masthead {
+  background: #fff url(images/banner.svg) center 62% / cover no-repeat;
+  border-bottom: 3px solid var(--accent);
+}
+.masthead::before {            /* soften the drawing so it reads as a texture, clearer around the name */
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 38% 70% at 50% 50%, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.80) 55%, rgba(255,255,255,0) 100%),
+    rgba(255,255,255,0.42);
+}
+.masthead-inner { min-height: clamp(150px, 15vw, 260px); display: flex; flex-direction: column; justify-content: center; }
+.masthead .name { text-shadow: 0 0 12px #fff, 0 0 4px #fff; font-weight: 400; }
+.masthead .affil { color: #3a3a3a; text-shadow: 0 0 8px #fff, 0 0 3px #fff; }
