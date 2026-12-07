@@ -400,16 +400,21 @@ footer.contact { background: var(--side); border-top: 0; color: rgba(255,255,255
   .masthead { background-image: none; }
   .masthead-inner { min-height: 0; padding-right: var(--gutter); text-align: center; align-items: center; }
 }
-/* Banner: drawing whole, sitting on the bottom edge. Wide screens: name centred, mirrored copy on the left */
+/* Banner: the drawing always spans the full banner height (touches top and bottom).
+   Medium screens: name left, drawing right. Wide screens: name centred, mirrored copy on the left;
+   the banner height is chosen so both drawings fit beside the name. */
 .masthead { background: #fff url(images/banner.svg) right 1.5rem bottom / auto 100% no-repeat; }
-@media (min-width: 1200px) {
-  .masthead-inner { text-align: center; align-items: center; padding-right: var(--gutter); }
+@media (min-width: 1400px) {
   .masthead {
-    --bw: min(calc(clamp(170px, 17vw, 300px) * 2.732), calc(50vw - 18rem));
     background-image: url(images/banner.svg), url(images/banner-mirror.svg);
     background-position: right 1.5rem bottom, left 1.5rem bottom;
-    background-size: var(--bw) auto, var(--bw) auto;
+    background-size: auto 100%, auto 100%;
     background-repeat: no-repeat;
+  }
+  .masthead-inner {
+    text-align: center; align-items: center; padding: 1rem var(--gutter);
+    min-height: 0;
+    height: max(140px, min(clamp(170px, 17vw, 300px), calc((50vw - 19rem) / 2.732)));
   }
 }
 @media (max-width: 900px) { .masthead { background-image: none; } }
