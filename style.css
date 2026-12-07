@@ -304,3 +304,72 @@ iframe, video { max-width: 100%; }
 ul.people li { margin-bottom: 0.6rem; }
 ol.grants li { grid-template-columns: 7.5rem minmax(0, 1fr); }
 @media (max-width: 600px) { ol.grants li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+
+/* ================= Google Sites look (Lato, dark-red accents, dark sidebar) ================= */
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/lato-300.woff2) format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/lato-400.woff2) format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/lato-700.woff2) format("woff2"); }
+@font-face { font-family: "Lato"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/lato-400i.woff2) format("woff2"); }
+@font-face { font-family: "Lato"; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/lato-700i.woff2) format("woff2"); }
+
+:root, :root:root {
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --ink: #212121;
+  --muted: #5f5f5f;
+  --rule: #dcdcdc;
+  --accent: #820303;
+  --warm: #820303;
+  --band: #eaeaea;
+  --side: #212121;
+  --side-ink: #ffffff;
+  --side-muted: rgba(255,255,255,0.8);
+  --serif: "Lato", Arial, sans-serif;
+  --sans: "Lato", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #ffffff; --surface: #ffffff; --ink: #212121; --muted: #5f5f5f; --rule: #dcdcdc; --accent: #820303; --warm: #820303; --band: #eaeaea; }
+}
+
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.65; }
+a { color: var(--accent); }
+a:hover { color: #680202; }
+
+/* header: white, big light red name, like the Google Sites title */
+.masthead { background: #fff; border-bottom: 1px solid var(--rule); }
+.lattice { display: none; }
+.masthead-inner { text-align: center; padding-top: 2.5rem; padding-bottom: 2rem; }
+.masthead .name { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: 0.01em; }
+.masthead .name, .masthead .name a { color: var(--accent); }
+.masthead .affil { color: var(--muted); max-width: none; font-size: 1rem; }
+
+/* dark sidebar running from header to footer */
+.layout { padding-top: 0; padding-bottom: 0; padding-left: 0; }
+nav.site { background: var(--side); padding: 2rem 1rem 2rem clamp(1rem, 2vw, 2rem); font-size: 0.98rem; }
+nav.site a { color: var(--side-muted); border-left: 3px solid transparent; padding: 0.55rem 0 0.55rem 0.8rem; }
+nav.site a:hover { color: var(--side-ink); border-left-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.08); }
+nav.site a[aria-current="page"] { color: var(--side-ink); border-left-color: #fff; background: rgba(255,255,255,0.12); font-weight: 700; }
+main { padding-top: 2rem; padding-bottom: 3rem; }
+
+/* headings in Google's dark red, no decorative bars */
+h1, h2, h3 { color: var(--accent); font-family: var(--sans); }
+main > h1 { font-weight: 300; }
+h2 { font-weight: 400; border-top: 0; padding-top: 0; }
+h2::before { display: none; }
+h2.plain { font-weight: 700; font-size: 1.2rem; }
+ol.papers .code, dl.cv dt { color: var(--accent); }
+.hero .intro p { font-size: 1.2rem; }
+.logos .unit span { font-family: var(--sans); color: #333; }
+
+/* footer: dark like the sidebar */
+footer.contact { background: var(--side); border-top: 0; color: rgba(255,255,255,0.75); }
+
+@media (max-width: 900px) {
+  .layout { padding-left: 0; padding-right: 0; }
+  nav.site { padding: 0.9rem var(--gutter); }
+  main { padding: 1.25rem var(--gutter) 2.5rem; }
+  nav.site a { border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; background: transparent; padding: 0.4rem 0.85rem; }
+  nav.site a[aria-current="page"] { border-color: #fff; background: rgba(255,255,255,0.15); }
+  .masthead-inner { padding-top: 1.5rem; padding-bottom: 1.25rem; }
+}
