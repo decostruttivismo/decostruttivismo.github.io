@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ver la curvatura</title>
+<meta name="description" content="Una introducción visual a la curvatura riemanniana y a sus primas discretas, con experimentos interactivos.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday learning: a calm, exact science explainer for undergraduates
+   IDEA a scientific plate book: numbered capsules beside live experiment plates
+   PICTURE a surface you can sculpt, with two geodesics that meet or part
+   COLOUR white paper, ink #10131a, carmine for positive curvature, prussian for negative; night #0f1217
+   TYPE Literata for display and reading, Inter for controls and labels
+   LAYOUT reading column 720px, applet plates break out to 1120px; on phones plates stack canvas over controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5b6170,#9aa1b0);--rule:light-dark(#dfe2e8,#2a303b);--panel:light-dark(#f5f6f8,#171b22);--car:light-dark(#c1121f,#ff6b6b);--pru:light-dark(#0b4f8a,#76b3ff);--och:light-dark(#8a6414,#e0b45a);--grn:light-dark(#2f7a3d,#7fd18c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--pru)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+header.band{padding-bottom:12px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.015em;margin:56px 0 12px;text-wrap:balance}
+h3{font:600 19px/1.3 Literata,serif;margin:28px 0 6px}
+.lede{font-size:19px;max-width:44em;color:var(--mute);margin:0}
+.wrap{max-width:1120px;margin:0 auto}
+.col{max-width:720px;margin:0 auto}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg);font:500 14px/1 Inter,system-ui,sans-serif;scrollbar-width:thin}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:9px 12px;border-radius:999px;background:var(--panel)}
+nav.scroll a:hover{background:color-mix(in srgb,var(--pru) 14%,var(--panel))}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.cap{border-radius:12px;padding:14px 18px 12px;margin:18px 0;background:var(--panel);border:1px solid var(--rule)}
+.cap>.tag{display:inline-block;font:600 13px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;margin-bottom:8px;color:#fff}
+.cap>.tag b{font-weight:600;opacity:.75;margin-right:6px}
+.cap p{margin:.45em 0}
+.cap ul,.cap ol{margin:.4em 0;padding-left:1.3em}
+.idea{background:color-mix(in srgb,var(--pru) 7%,var(--bg));border-color:color-mix(in srgb,var(--pru) 25%,var(--bg))}.idea>.tag{background:var(--pru)}
+.def{background:var(--panel)}.def>.tag{background:var(--ink);color:var(--bg)}
+.thm{background:color-mix(in srgb,var(--car) 6%,var(--bg));border-color:color-mix(in srgb,var(--car) 25%,var(--bg))}.thm>.tag{background:var(--car)}
+.calc{background:color-mix(in srgb,var(--och) 8%,var(--bg));border-color:color-mix(in srgb,var(--och) 30%,var(--bg))}.calc>.tag{background:var(--och)}
+.ex{background:var(--bg);border-color:color-mix(in srgb,var(--pru) 35%,var(--bg))}.ex>.tag{background:color-mix(in srgb,var(--pru) 70%,var(--ink))}
+.warn{background:var(--bg);border:1.5px dashed color-mix(in srgb,var(--car) 55%,var(--bg))}.warn>.tag{background:color-mix(in srgb,var(--car) 75%,var(--ink))}
+.chk{background:var(--bg);border:1.5px dashed var(--rule)}.chk>.tag{background:var(--mute)}
+.big{background:var(--ink);color:var(--bg);border:0}.big>.tag{background:var(--bg);color:var(--ink)}
+.big .katex{color:var(--bg)}
+details{font-family:Inter,system-ui,sans-serif;font-size:15px;margin-top:6px}
+summary{cursor:pointer;color:var(--pru);font-weight:500;min-height:32px;display:flex;align-items:center}
+.ref{float:right;font:13px/1.6 Inter,system-ui,sans-serif;color:var(--mute);margin-left:10px}
+.plate{max-width:1120px;margin:26px auto;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.plate>.ph{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--rule);background:var(--panel)}
+.plate>.ph h4{margin:0;font:600 18px/1.25 Literata,serif}
+.plate>.ph span{font:14px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
+.pbody{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.fig{position:relative;min-height:420px;touch-action:none}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.ctl{padding:16px 18px;border-left:1px solid var(--rule);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:500}
+.ctl label output{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--pru);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:500 14px/1 Inter,system-ui,sans-serif;min-height:40px;padding:0 13px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:hover,.btn:hover{border-color:var(--pru)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--pru);outline-offset:2px}
+.read{border-top:1px solid var(--rule);padding-top:10px;display:grid;gap:4px}
+.read div{display:flex;justify-content:space-between;gap:10px}
+.read b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.verdict{font-weight:600;font-size:16px}
+.pos{color:var(--car)}.neg{color:var(--pru)}
+.hint{color:var(--mute);font-size:13.5px;margin:0}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px;margin:22px auto}
+@media (max-width:560px){.roadmap{grid-template-columns:repeat(2,1fr)}}
+.roadmap .cap-note{grid-column:1/-1;margin:0}
+.rm{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid light-dark(#bfd0f5,#33456b);background:light-dark(#f2f6ff,#1b2333);transition:transform .12s}
+.rm.p2{border-color:light-dark(#d9c9f7,#4b3a6b);background:light-dark(#f7f2ff,#241c33)}.rm:hover{transform:translateY(-2px)}
+.rm svg{width:80px;height:40px;fill:currentColor}.rm b{font:600 14px Inter,system-ui,sans-serif}.rm>span{font-size:13px;color:var(--mute)}
+.svgfig{margin:22px auto;max-width:900px;background:#fff;border-radius:12px;padding:14px;border:1px solid var(--rule)}
+.svgfig img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
+.svgfig figcaption,.cap-note{font:14px/1.5 Inter,system-ui,sans-serif;color:#4b5160;margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:15px/1.45 Inter,system-ui,sans-serif;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+.bars{display:grid;gap:6px;font:14px Inter,system-ui,sans-serif}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--pru)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--rule);color:var(--mute);font:14px/1.6 Inter,system-ui,sans-serif}
+.katex{font-size:1.04em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:860px){.pbody{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--rule)}.fig{min-height:340px}}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}th,td{padding:6px 4px}.plate{border-radius:0;border-inline:0;margin-inline:calc(-1*max(5vw,16px))}.fig{min-height:300px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.cap>.tag,.chead .tag{display:inline-block;font:600 13px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;margin-right:8px;color:#fff}
+.chead .tag b{font-weight:600;opacity:.75;margin-right:6px}
+.chead{margin:0 0 .3em!important}.ctitle{font-weight:700}
+.idea .chead .tag{background:var(--pru)}.def .chead .tag{background:var(--ink);color:var(--bg)}.thm .chead .tag{background:var(--car)}
+.calc .chead .tag{background:var(--och)}.chk .chead .tag{background:var(--mute)}.big .chead .tag{background:var(--bg);color:var(--ink)}
+.cap{padding:12px 16px 8px}.clr{clear:both}
+.hd{font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--hc);margin-right:4px}
+figure.pic{margin:8px auto 10px;max-width:100%;text-align:center}
+figure.pic img{max-width:100%;height:auto;background:#fff;border-radius:6px}
+figure.pic figcaption{font:12px/1.3 Inter,system-ui,sans-serif;color:var(--mute);margin-top:2px}
+figure.wr{float:right;margin:4px 0 8px 18px;max-width:46%}figure.wl{float:left;margin:4px 18px 8px 0;max-width:46%}
+figure.inbox{max-width:44%}
+.cap .katex-display{clear:both}
+h2{clear:both}.cap{clear:both}
+.fnum{font:12px Inter,system-ui,sans-serif;color:var(--mute);text-align:center}
+sup.fn a{text-decoration:none;font:600 11px Inter,system-ui,sans-serif;padding:0 2px}
+ol.fns{clear:both;border-top:1px solid var(--rule);margin-top:18px;padding-top:8px;font-size:14px;line-height:1.5;color:var(--mute)}
+.howto{font-size:15px;color:var(--mute);border-left:3px solid var(--rule);padding-left:12px}
+@media(max-width:600px){figure.wr,figure.wl,figure.inbox{float:none;max-width:100%;margin:8px auto}}
+/* ---------------------------------------------------------------------------------------------
+   PDF look: the page reproduces the typography and the boxes of the LaTeX booklet
+   (Latin Modern, 11pt text on a 471pt column = 720px, coloured left rule + 4% tint for boxes,
+   "Fig. N" in small grey sans under each picture). White paper in both colour schemes,
+   because the figures are rendered on white.
+   --------------------------------------------------------------------------------------------- */
+@font-face{font-family:"LM Roman";src:url(fonts/lmroman10-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"LM Roman";src:url(fonts/lmroman10-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"LM Roman";src:url(fonts/lmroman10-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"LM Roman";src:url(fonts/lmroman10-bolditalic.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"LM Roman 12";src:url(fonts/lmroman12-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"LM Sans";src:url(fonts/lmsans10-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"LM Sans";src:url(fonts/lmsans10-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--mute:#6b6b6b;--rule:#d9d9d9;--panel:#f6f6f6;
+  --car:#b91c1c;--pru:#1d4ed8;--och:#b45309;--grn:#15803d;--link:#1f3f99}
+body{font:16.8px/1.42 "LM Roman","Latin Modern Roman","CMU Serif",Georgia,serif;color:#000;background:#fff;
+  -webkit-font-smoothing:antialiased;hyphens:auto;text-rendering:optimizeLegibility}
+a{color:var(--link)}
+.col{max-width:720px}
+p{margin:.45em 0}
+main.band{padding-top:18px}
+.katex{font-size:1.0em}
+.katex-display{margin:.7em 0}
+
+/* title page */
+header.titlepage{text-align:center;padding:40px max(5vw,16px) 22px}
+header.titlepage h1{font:700 26px/1.2 "LM Roman 12","LM Roman",serif;letter-spacing:0;margin:0 0 8px}
+header.titlepage .subtitle{font-size:17.5px;line-height:1.35;margin:0 0 14px;color:#000}
+header.titlepage .notes{font-size:16.8px;margin:0}
+header.titlepage .langs{font:13px "LM Sans",sans-serif;margin:0 0 22px}
+footer{font:14px/1.5 "LM Roman",serif;color:#444;border-top:1px solid var(--rule)}
+
+/* sections */
+h2{font:700 22px/1.25 "LM Roman 12","LM Roman",serif;letter-spacing:0;margin:34px 0 12px;text-wrap:balance}
+h3{font:700 18px/1.3 "LM Roman",serif}
+
+/* boxes, as the tcolorbox capsules */
+.cap{background:color-mix(in srgb,var(--cc) 4%,#fff);border:0;border-left:3.5px solid color-mix(in srgb,var(--cc) 80%,#000);
+  border-radius:0;padding:9px 14px 8px 15px;margin:16px 0;color:#000}
+.cap p{margin:.38em 0}
+.cap .katex{color:#000}
+.chead{margin:0 0 .25em!important;line-height:1.3}
+.chead .tag{display:inline;background:none!important;padding:0;border-radius:0;margin-right:9px;
+  font:700 11.5px/1 "LM Sans",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:color-mix(in srgb,var(--cc) 85%,#000)!important}
+.ctitle{font-weight:700}
+.hd{font:700 11.5px/1 "LM Sans",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:color-mix(in srgb,var(--hc) 85%,#000);margin-right:6px}
+
+/* figures: small, wrapped, numbered */
+figure.pic{margin:6px auto 8px}
+figure.pic img{border-radius:0;background:#fff}
+figure.pic figcaption,.fnum{font:11px/1.3 "LM Sans",sans-serif;color:#8c8c8c;margin-top:1px}
+figure.wr{margin:2px 0 6px 16px}figure.wl{margin:2px 16px 6px 0}
+figure.roadmap{position:relative;display:table}
+figure.roadmap .rmlink{position:absolute;display:block;border-radius:6px}
+figure.roadmap .rmlink:hover,figure.roadmap .rmlink:focus-visible{background:rgba(37,99,235,.10);outline:2px solid rgba(37,99,235,.45)}
+
+/* footnotes at the end of each section, as at the foot of a page */
+sup.fn a{font:11px "LM Roman",serif;padding:0 1px;text-decoration:none}
+ol.fns{border-top:0;position:relative;margin-top:22px;padding-top:8px;font-size:13.5px;line-height:1.4;color:#000}
+ol.fns::before{content:"";position:absolute;left:0;top:0;width:33%;border-top:1px solid #000}
+ol.fns li{margin:.25em 0}
+
+/* tables as booktabs */
+table{font:15px/1.35 "LM Roman",serif;border-top:1.5px solid #000;border-bottom:1.5px solid #000}
+th{border-bottom:1px solid #000;font-weight:700}
+td{border-bottom:0;padding:3px 10px}
+.howto{font-size:15px;color:#000;border-left:0;padding-left:0}
+
+/* section navigation */
+nav.scroll{font:14px/1 "LM Sans",sans-serif;background:#fff}
+nav.scroll a{background:#f3f3f3;color:#000}
+
+/* the interactive plates keep their layout, in the same type */
+.plate{border-color:#cfcfcf;border-radius:4px}
+.plate>.ph{background:#f4f4f4}
+.plate>.ph h4{font:700 17px/1.25 "LM Roman",serif}
+.plate>.ph span,.ctl,.hint{font-family:"LM Sans",sans-serif}
+.seg button,.btn{font-family:"LM Sans",sans-serif;border-radius:4px}
+.seg button[aria-pressed=true]{background:#000;color:#fff;border-color:#000}
+.verdict{font-family:"LM Sans",sans-serif}
+.plate::before{content:attr(data-label);display:none}
+@media(max-width:600px){body{font-size:16px}header.titlepage h1{font-size:23px}}
+
+</style>
+</head>
+<body>
+<header class="band titlepage"><div class="col">
+<p class="langs"><a href="index.html" hreflang="en">English version</a> · <a href="ver-la-curvatura.pdf">PDF</a></p>
+<h1>Ver la curvatura</h1>
+<p class="subtitle">Una introducción visual a la curvatura riemanniana<br>y a sus primas discretas</p>
+<p class="notes">Apuntes para estudiantes</p>
+</div></header>
+<section class="band" style="padding-top:0" id="start"><div class="plate" style="margin-top:0">
+ <div class="ph"><h4>Dos caminantes parten en paralelo. ¿Se encuentran?</h4><span>Arrastra para girar la superficie. El color muestra la curvatura: carmín donde es positiva, azul prusia donde es negativa.</span></div>
+ <div class="pbody">
+  <div class="fig" id="s-fig"><canvas id="s-cv" aria-label="Superficie z = a x al cuadrado más b y al cuadrado con dos geodésicas calculadas numéricamente"></canvas></div>
+  <div class="ctl">
+   <div class="seg" id="s-pre"><button data-p="dome" aria-pressed="true">Domo</button><button data-p="saddle">Silla</button><button data-p="cyl">Cilindro</button><button data-p="flat">Plano</button></div>
+   <label for="s-a">Curvatura en x, a <output id="s-ao"></output></label><input id="s-a" type="range" min="-0.6" max="0.6" step="0.01" value="-0.38">
+   <label for="s-b">Curvatura en y, b <output id="s-bo"></output></label><input id="s-b" type="range" min="-0.6" max="0.6" step="0.01" value="-0.38">
+   <label for="s-g">Brecha inicial <output id="s-go"></output></label><input id="s-g" type="range" min="0.1" max="0.6" step="0.01" value="0.32">
+   <div class="seg" id="s-mode"><button data-m="pair" aria-pressed="true">Par paralelo</button><button data-m="fan">Abanico desde un punto</button></div>
+   <div class="read">
+    <div><span>Superficie</span><b>$z=ax^2+by^2$</b></div>
+    <div><span>Curvatura en el centro, $K=4ab$</span><b id="s-k"></b></div>
+    <div><span>Brecha final ÷ brecha inicial</span><b id="s-r"></b></div>
+    <div class="verdict" id="s-v"></div>
+   </div>
+   <p class="hint">Las geodésicas se resuelven en vivo, numéricamente. $4ab$ es el discriminante $f_{xx}f_{yy}-f_{xy}^2$ del criterio de la segunda derivada.</p>
+  </div>
+ </div>
+</div></section>
+<nav class="scroll" aria-label="Secciones"><a href="#sec:intro">Introducción</a><a href="#sec:pt">Transporte paralelo</a><a href="#sec:sectional">Seccional</a><a href="#sec:ricci">Ricci</a><a href="#sec:signs">Signos</a><a href="#sec:riemann">Riemann</a><a href="#sec:bianchi">Bianchi</a><a href="#sec:part2">Parte 2</a><a href="#sec:alex">Alexandrov</a><a href="#sec:hyp">δ-hiperbólico</a><a href="#sec:gas">Gas</a><a href="#sec:transport">Transporte de tierra</a><a href="#sec:coarse">Ricci gruesa</a><a href="#sec:entropy">Entropía</a><a href="#sec:summary">Resumen</a></nav>
+<main class="band"><div class="col">
+<div class="howto"><p><strong>Cómo leer estos apuntes.</strong> La mayor parte del texto es prosa común con pequeñas figuras. Solo las
+<strong> DEFINICIONES</strong>, los <strong> TEOREMAS</strong>
+(resultados famosos, que no se demuestran aquí), una <strong> NOTACIÓN</strong> y las preguntas
+<strong> PON A PRUEBA TU INTUICIÓN</strong> (respuestas al final) van en recuadros. Las figuras no tienen
+leyenda: el texto junto a una figura <em>es</em> su explicación. Todas las figuras 3D fueron calculadas, no dibujadas a mano.</p></div>
+<h2 id="el-resumen-en-una-frase">El resumen en una frase</h2>
+<div class="cap" style="--cc:#0F766E"><p class="chead"><span class="tag">Resumen&nbsp;1</span> <strong class="ctitle">¿Qué es realmente la curvatura?</strong></p><p>Toma dos trayectorias que parten <em>paralelas</em>: dos caminantes que van en la misma dirección, dos bolas pequeñas,
+dos nubes de puntos. Déjalas avanzar “en línea recta”. <strong>La curvatura mide si se acercan
+o se separan.</strong> En un domo (<em>curvatura positiva</em>) convergen, en un plano (<em>curvatura cero</em>) se mantienen
+paralelas, en una silla de montar (<em>curvatura negativa</em>) divergen.
+En la Fig.&nbsp;<a href="#fig:three">1</a> las dos trayectorias negras se calcularon numéricamente: al final la brecha es $0.41$ veces la brecha inicial
+en el domo, no cambia en el plano y es $3.1$ veces mayor en la silla de montar.</p>
+<figure class="pic c" id="fig:three"><img src="figs_es/fig-three.png" width="803" height="221" style="width:803px" alt="Figure 1"><figcaption>Fig.&nbsp;1</figcaption></figure><div class="clr"></div></div>
+<p>La hoja de ruta muestra todas las paradas del viaje. <strong>Cada tarjeta es un enlace</strong> a su sección.</p>
+<figure class="pic c roadmap" id="fig:roadmap"><img src="figs_es/fig-roadmap.png" width="670" height="303" style="width:670px" alt="Figure 2"><a class="rmlink" href="#sec:intro" aria-label="Tangente" style="left:17.47%;top:10.28%;width:1.27%;height:3.30%"></a><a class="rmlink" href="#sec:intro" aria-label="Métrica" style="left:1.16%;top:8.38%;width:18.32%;height:27.91%"></a><a class="rmlink" href="#sec:intro" aria-label="Geodésica" style="left:37.36%;top:10.28%;width:1.27%;height:3.30%"></a><a class="rmlink" href="#sec:pt" aria-label="Transporte" style="left:21.05%;top:8.38%;width:18.32%;height:27.91%"></a><a class="rmlink" href="#sec:sectional" aria-label="Seccional" style="left:57.25%;top:10.28%;width:1.27%;height:3.30%"></a><a class="rmlink" href="#sec:ricci" aria-label="Ricci" style="left:40.94%;top:8.38%;width:18.32%;height:27.91%"></a><a class="rmlink" href="#sec:signs" aria-label="Signo" style="left:77.13%;top:10.28%;width:1.27%;height:3.30%"></a><a class="rmlink" href="#sec:riemann" aria-label="Riemann" style="left:60.82%;top:8.38%;width:18.32%;height:27.91%"></a><a class="rmlink" href="#sec:bianchi" aria-label="Bianchi" style="left:97.02%;top:10.28%;width:1.27%;height:3.30%"></a><a class="rmlink" href="#sec:alex" aria-label="Triángulos" style="left:80.71%;top:8.38%;width:18.32%;height:27.91%"></a><a class="rmlink" href="#sec:hyp" aria-label="Árboles" style="left:17.47%;top:40.85%;width:1.27%;height:3.30%"></a><a class="rmlink" href="#sec:gas" aria-label="Gas" style="left:1.16%;top:38.95%;width:18.32%;height:27.91%"></a><a class="rmlink" href="#sec:transport" aria-label="Transporte de tierra" style="left:37.36%;top:40.85%;width:1.27%;height:3.30%"></a><a class="rmlink" href="#sec:coarse" aria-label="Ricci gruesa" style="left:21.05%;top:38.95%;width:18.32%;height:27.91%"></a><a class="rmlink" href="#sec:entropy" aria-label="Entropía" style="left:57.25%;top:40.85%;width:1.27%;height:3.30%"></a><figcaption>Fig.&nbsp;2</figcaption></figure>
+
+
+<h2 id="sec:intro">1&ensp;Introducción (recordando Cálculo 3)</h2>
+<p>La curvatura vive en curvas y superficies, y en sus versiones de dimensión mayor. Antes de medirla, necesitamos
+palabras para “dirección”, “longitud” y “línea recta” sobre un objeto curvo. La mayoría de estas palabras ya
+las conoces; esta sección las reúne y les da sus nombres geométricos.</p>
+<figure class="pic wr" id="fig:curve"><img src="figs_es/fig-curve.png" width="253" height="78" style="width:253px" alt="Figure 3"><figcaption>Fig.&nbsp;3</figcaption></figure>
+<p><span class="hd" style="--hc:#C2410C">Recuerda</span> <strong>Curvas, velocidad y longitud.</strong> 
+Una curva en el espacio es una función $\mathbf c(t) = (x(t),y(t),z(t))$. Su <strong>velocidad</strong> $\mathbf c'(t)$
+es tangente a la curva (flechas azules), y su <strong>rapidez</strong> es $|\mathbf c'(t)| = \sqrt{\mathbf c'(t)\cdot\mathbf c'(t)}$.
+Un trocito de la curva (naranja) tiene longitud $ds = |\mathbf c'(t)|\,dt$; sumando los trocitos se obtiene la
+<strong>longitud</strong> $L(\mathbf c) = \int_a^b |\mathbf c'(t)|\,dt$.</p>
+<p>Hasta ahora, una superficie probablemente era un gráfico $z=f(x,y)$. Pero una esfera completa no es un gráfico: sobre la mayoría de los puntos
+del disco $x^2+y^2&lt;1$ hay <em>dos</em> puntos de la esfera. Así que necesitamos una herramienta más flexible, y entra en la historia
+un nuevo personaje: la <strong>parametrización</strong>. Piensa en un mapamundi. Es un rectángulo plano, con la longitud
+de izquierda a derecha y la latitud de arriba abajo, y cada punto del rectángulo corresponde a un punto del globo.
+Una parametrización es exactamente una regla así, leída en el otro sentido: <em>envuelve una hoja plana sobre la superficie</em>.</p>
+<figure class="pic wr" id="fig:param"><img src="figs_es/fig-param.png" width="331" height="145" style="width:331px" alt="Figure 4"><figcaption>Fig.&nbsp;4</figcaption></figure>
+<p><span class="hd" style="--hc:#C2410C">Recuerda</span> <strong>Superficies parametrizadas.</strong> 
+Una parametrización es una función $\mathbf r(u,v)$ de una hoja plana de parámetros en la superficie. Cada línea de la cuadrícula
+de la hoja se convierte en una curva sobre la superficie. Caminar en la hoja en la dirección $u$ (con $v$ fijo) te mueve sobre la
+superficie con velocidad $\mathbf r_u=\partial\mathbf r/\partial u$; caminar en la dirección $v$ da $\mathbf r_v$.
+Un cuadradito de la hoja (naranja) se convierte en un pequeño parche curvo de la superficie.</p>
+<figure class="pic wr" id="fig:tangent"><img src="figs_es/fig-tangent.png" width="239" height="153" style="width:239px" alt="Figure 5"><figcaption>Fig.&nbsp;5</figcaption></figure>
+<p><span class="hd" style="--hc:#C2410C">Recuerda</span> <strong>Planos tangentes.</strong> 
+En un punto $p$ de la superficie, las dos velocidades $\mathbf r_u,\mathbf r_v$ generan el <strong>plano tangente</strong> $T_pX$
+(naranja): el plano que mejor aproxima la superficie cerca de $p$.
+Si una curva $\mathbf c(t)$ se mantiene sobre la superficie, su velocidad está en el plano tangente.</p>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;2</span> <strong class="ctitle">Variedad, espacio tangente, dimensión</strong></p><figure class="pic wr inbox" id="fig:dims"><img src="figs_es/fig-dims.png" width="314" height="146" style="width:314px" alt="Figure 6"><figcaption>Fig.&nbsp;6</figcaption></figure>
+<p>Una <strong>variedad</strong> (suave) $X$ de dimensión $N$ es un conjunto que, cerca de cada punto $x$, se ve a
+primer orden como un espacio plano de dimensión $N$: el <strong>espacio tangente</strong> $T_xX$.
+Para $N=1$ son curvas y $T_xX$ es la recta tangente; para $N=2$, superficies y sus planos tangentes.
+Para $N\ge 3$ no podemos dibujarlas, pero las fórmulas son las mismas: el espacio-tiempo de la relatividad general es una
+variedad de dimensión 4.</p><div class="clr"></div></div>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;3</span> <strong class="ctitle">Métrica riemanniana: un producto punto en cada plano tangente</strong></p><figure class="pic wr inbox" id="fig:metric"><img src="figs_es/fig-metric.png" width="334" height="110" style="width:334px" alt="Figure 7"><figcaption>Fig.&nbsp;7</figcaption></figure>
+<p>Una <strong>métrica riemanniana</strong> asigna, a cada punto $x$, un producto punto en $T_xX$ que varía suavemente con $x$.
+Para una superficie en $\R^3$ usamos el producto punto de $\R^3$. Escribiendo un vector tangente como
+$\mathbf w = a\,\mathbf r_u + b\,\mathbf r_v$ (flecha roja),
+$$ |\mathbf w|^2 = a^2 E + 2ab F + b^2 G,\qquad E=\mathbf r_u\cdot\mathbf r_u,\ F=\mathbf r_u\cdot\mathbf r_v,\ G=\mathbf r_v\cdot\mathbf r_v . $$
+La matriz $g=\left(\begin{smallmatrix}E&amp;F\\F&amp;G\end{smallmatrix}\right)$ <em>es</em> la métrica: longitudes, ángulos,
+líneas rectas y curvatura se pueden calcular a partir de $g$ solamente.</p><div class="clr"></div></div>
+<figure class="pic wr" id="fig:grid"><img src="figs_es/fig-grid.png" width="340" height="156" style="width:340px" alt="Figure 8"><figcaption>Fig.&nbsp;8</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>La esfera unitaria.</strong> 
+Un punto de la esfera se ubica mediante dos ángulos (Fig.&nbsp;<a href="#fig:grid">8</a>). La <em>longitud</em> $\theta\in[0,2\pi]$ se
+mide en el plano ecuatorial, a partir del eje $x$; la <em>latitud</em> $\phi\in[-\tfrac\pi2,\tfrac\pi2]$ se
+mide hacia arriba desde el ecuador, a lo largo del meridiano. Fijar $\theta$ da un meridiano (verde), fijar $\phi$ un círculo
+de latitud (naranja); en el rectángulo de parámetros son una recta vertical y una horizontal que pasan por el punto.
+La parametrización es
+$$ \mathbf r(\theta,\phi) = (\cos\phi\cos\theta,\ \cos\phi\sin\theta,\ \sin\phi), $$
+y un cálculo breve da $E = \cos^2\phi$, $F=0$, $G=1$.</p>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;4</span> <strong class="ctitle">Longitud y distancia</strong></p><p>La longitud de una curva en $X$ es $\int |\mathbf c'(t)|\,dt$, con $|\cdot|$ medido por la métrica.
+La <strong>distancia</strong> $d(x,y)$ es el ínfimo (“el mejor valor posible”) de las longitudes de todas las curvas en $X$ de $x$
+a $y$. Las distancias se miden <em>dentro</em> de $X$: una hormiga sobre la esfera no puede atravesarla por un túnel, así que la
+cuerda recta no cuenta.</p><div class="clr"></div></div>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;5</span> <strong class="ctitle">Geodésica: caminar en línea recta</strong></p><p>Una <strong>geodésica</strong> es una curva que localmente es el camino más corto: entre dos puntos suficientemente cercanos de ella,
+seguir la curva realiza la distancia. Dados un punto $x$ y un vector tangente $v$ en $x$, hay exactamente una
+geodésica de rapidez constante que parte de $x$ con velocidad $v$.</p><div class="clr"></div></div>
+<figure class="pic wr" id="fig:bug"><img src="figs_es/fig-bug.png" width="253" height="133" style="width:253px" alt="Figure 9"><figcaption>Fig.&nbsp;9</figcaption></figure>
+<p><span class="hd" style="--hc:#4F46E5">Por qué funciona</span> <strong>Por qué “nunca doblar”.</strong> 
+Imagina un bicho sobre una esfera (Fig.&nbsp;<a href="#fig:bug">9</a>). Puede caminar en línea recta (rojo), o decidir en algún momento doblar a la izquierda o a la
+derecha (azul). Mira el giro a la derecha: dos puntos justo antes y justo después del giro se pueden unir por un atajo sobre la
+esfera (verde), y el atajo es más corto que el camino quebrado ($0.74$ contra $0.80$ en la figura). Lo mismo ocurre
+con cada giro, por leve que sea: en un triángulo pequeño, un lado es más corto que los otros dos juntos.
+Así, un camino más corto nunca dobla, y <em>las geodésicas son los caminos de un bicho que camina en línea recta</em>.
+En una esfera son los <strong>círculos máximos</strong>.</p>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;6</span> <strong class="ctitle">Aplicación exponencial</strong></p><figure class="pic wr inbox" id="fig:exp"><img src="figs_es/fig-exp.png" width="185" height="170" style="width:185px" alt="Figure 10"><figcaption>Fig.&nbsp;10</figcaption></figure>
+<p>$\exp_x v$ es el punto al que se llega siguiendo la geodésica que parte de $x$ con velocidad $v$
+durante una unidad de tiempo; su distancia a $x$ es $|v|$ (si $v$ no es demasiado largo).
+En la Fig.&nbsp;<a href="#fig:exp">10</a>, $x$ es el polo norte y se dibujan ocho vectores tangentes de longitud $0.9$ (negros, sobresaliendo
+de la esfera, pues están en el plano tangente). Cada uno inicia una geodésica sobre la esfera (gris), que se
+sigue durante la misma longitud $0.9$. Para el vector rojo $v$, el final de su geodésica es $\exp_x v$.</p><div class="clr"></div></div>
+
+
+<h2 id="sec:pt">2&ensp;Transporte paralelo: comparar flechas en puntos distintos</h2>
+<figure class="pic wr" id="fig:twoplanes"><img src="figs_es/fig-twoplanes.png" width="224" height="169" style="width:224px" alt="Figure 11"><figcaption>Fig.&nbsp;11</figcaption></figure>
+<p>En una superficie curva, el plano tangente en $x$ y el plano tangente en $y$ son <em>planos distintos</em>
+(Fig.&nbsp;<a href="#fig:twoplanes">11</a>). Entonces, ¿qué significa que una flecha $w_x$ en $x$ y una flecha en $y$ sean
+“la misma flecha”? En el plano simplemente la deslizamos. En una esfera, “deslizarla sin girarla” necesita una definición.</p>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;7</span> <strong class="ctitle">Transporte paralelo</strong></p><figure class="pic wr inbox" id="fig:ptc"><img src="figs_es/fig-ptc.png" width="183" height="183" style="width:183px" alt="Figure 12"><figcaption>Fig.&nbsp;12</figcaption></figure>
+<p>Sea $y=\exp_x v$ muy cercano a $x$, y sea $w_x$ una flecha pequeña en $x$ perpendicular a $v$. Dibuja la flecha sobre la
+superficie misma: es la geodésica que ella inicia, y su <em>punta</em> es $\exp_x w_x$.
+Entre todas las flechas en $y$ perpendiculares a $v$ (puntos grises: sus puntas), el <strong>transporte paralelo</strong>
+$w_y$ de $w_x$ es aquella cuya punta está <em>más cerca</em> de la punta de $w_x$ (rojo).
+Para transportar a lo largo de una curva más larga, divídela en pasos pequeños y repite: la Fig.&nbsp;<a href="#fig:ptc">12</a> muestra cuatro pasos.</p><div class="clr"></div></div>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>La regla práctica en una superficie.</strong> 
+Para una superficie en $\R^3$ la definición se convierte en una regla simple: una familia de flechas tangentes $V(t)$ a lo largo de una curva $\mathbf c(t)$
+es paralela cuando <em>su tasa de cambio $V'(t)$ es perpendicular a la superficie</em> en todo momento. A la flecha no se le
+permite cambiar dentro de la superficie; cambia solo lo que es necesario para seguir siendo tangente.<sup class="fn"><a href="#fn1" id="fr1">1</a></sup>
+De aquí se siguen dos consecuencias con una línea de cálculo.</p>
+<figure class="pic wr" id="fig:ptrule"><img src="figs_es/fig-ptrule.png" width="159" height="184" style="width:159px" alt="Figure 13"><figcaption>Fig.&nbsp;13</figcaption></figure>
+<p><em>Las longitudes y los ángulos no cambian.</em> Si $V(t)$ y $W(t)$ son ambas paralelas, entonces
+$\tfrac{d}{dt}(V\cdot W) = V'\cdot W + V\cdot W' = 0$, porque $V'$ es perpendicular a la superficie mientras que $W$ está en ella
+(y lo mismo para el otro término). Así $V\cdot W$ es constante: las longitudes $|V|$, $|W|$ y el ángulo entre $V$ y $W$
+nunca cambian.</p>
+<p><em>Una geodésica transporta su propia velocidad.</em> Un bicho que camina en línea recta con rapidez constante solo es empujado por la
+superficie, que lo mantiene sobre ella pero nunca lo empuja hacia los lados. Así, su aceleración $\mathbf c''$ es perpendicular
+a la superficie. En la Fig.&nbsp;<a href="#fig:ptrule">13</a> se dibuja un círculo máximo a lo largo del contorno de la esfera, de modo que tanto
+$\mathbf c'$ (azul) como $\mathbf c''$ (negro) están en el plano de la página: las velocidades cambian solo según las flechas negras,
+que apuntan al centro, es decir, perpendicularmente a la esfera. Leído con $V=\mathbf c'$, esto dice exactamente
+que <em>la velocidad de una geodésica es paralela a lo largo de ella</em>: caminar en línea recta significa mantener tu rumbo
+paralelo. Recíprocamente, una curva cuya velocidad es paralela es una geodésica.</p>
+<figure class="pic wr" id="fig:lat"><img src="figs_es/fig-lat.png" width="188" height="195" style="width:188px" alt="Figure 14"><figcaption>Fig.&nbsp;14</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Alrededor de un círculo de latitud.</strong> 
+Un círculo de latitud no es una geodésica, así que a lo largo de él la flecha transportada gira con respecto a la dirección de la curva.
+En la Fig.&nbsp;<a href="#fig:lat">14</a> una flecha parte en la latitud $40^\circ$ apuntando al norte (azul) y se lleva una vez alrededor del círculo,
+hacia el este (copias grises). Cuando vuelve a su punto de partida (rojo) ya no apunta al norte: ha girado
+$2\pi(1-\sin 40^\circ)\approx 129^\circ$.<sup class="fn"><a href="#fn2" id="fr2">2</a></sup></p>
+<figure class="pic wr" id="fig:holonomy"><img src="figs_es/fig-holonomy.png" width="161" height="167" style="width:161px" alt="Figure 15"><figcaption>Fig.&nbsp;15</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Dar la vuelta a un triángulo en la esfera.</strong> 
+Parte en el polo norte $N$ con una flecha que apunta hacia $A$ en el ecuador (azul), y recorre el lazo punteado
+$N\to A\to B\to N$ a lo largo de círculos máximos: un cuarto de meridiano, un cuarto del ecuador y luego de vuelta hacia arriba.
+De $N$ a $A$ la flecha es la velocidad del meridiano, así que llega apuntando al <em>sur</em>. De $A$ a $B$, “el sur” es
+perpendicular al ecuador, así que sigue apuntando al sur. De $B$ a $N$ apunta hacia atrás a lo largo del camino, y llega a $N$
+apuntando hacia $B$ (rojo); las copias del trayecto están dibujadas en verde azulado. Salió apuntando hacia $A$ y volvió apuntando hacia
+$B$: <strong>giró $90^\circ$</strong>.</p>
+<div class="cap" style="--cc:#475569"><p class="chead"><span class="tag">Pon a prueba tu intuición&nbsp;8</span></p><figure class="pic wr inbox" id="fig:cylloop"><img src="figs_es/fig-cylloop.png" width="268" height="184" style="width:268px" alt="Figure 16"><figcaption>Fig.&nbsp;16</figcaption></figure>
+<p>En un cilindro, lleva una flecha una vez alrededor de un círculo horizontal por transporte paralelo. ¿Vuelve girada?
+Pista: corta el cilindro y desenróllalo en el plano, sin estirarlo.</p><div class="clr"></div></div>
+<ol class="fns"><li value="1" id="fn1">En los libros
+esto se enuncia diciendo que la <em>derivada covariante</em> de $V$ se anula: la derivada covariante es la parte de
+$V'(t)$ que es tangente a la superficie. Ver M.&nbsp;do&nbsp;Carmo, <em>Differential Geometry of Curves and Surfaces</em>,
+Prentice-Hall (1976), Sección&nbsp;4-4. <a href="#fr1" aria-label="back">↩</a></li><li value="2" id="fn2"><em>De dónde sale el ángulo.</em> Pon un cono de papel sobre la esfera
+de modo que la toque a lo largo del círculo de latitud $\phi$ (figura izquierda). A lo largo de este círculo las dos superficies tienen los
+mismos planos tangentes, así que la regla “cambiar solo perpendicularmente a la superficie” da el mismo transporte en ambas.
+valign=c,max height=1.9cmlat_conevalign=c,max height=1.9cmlat_unrolled
+Ahora corta el cono a lo largo de una recta desde el vértice y desenróllalo (figura derecha): se convierte en un sector plano de ángulo
+$2\pi\sin\phi$, el círculo se convierte en un arco, y el transporte es simplemente deslizar la flecha sin girarla (copias grises).
+<p>Al final del arco la flecha (roja) forma un ángulo $2\pi\sin\phi$ con la dirección del vértice (línea discontinua), mientras que al
+comienzo (azul) apuntaba al vértice. Al volver a pegar el sector como un cono, “hacia el vértice” es “el norte”: la flecha
+ha girado $2\pi\sin\phi$ con respecto al norte, que es la misma posición final que un giro de $2\pi(1-\sin\phi)$
+en el sentido opuesto. En el polo ($\phi=90^\circ$) esto es una vuelta completa; en el ecuador, ningún giro.</p>
+<p><em>El péndulo de Foucault.</em> Un péndulo pesado que oscila durante horas es llevado alrededor del círculo de latitud por la rotación
+de la Tierra, una vez por día (sideral). Ninguna fuerza horizontal actúa sobre su plano de oscilación, así que la dirección de oscilación obedece nuestra
+regla: se transporta paralelamente. Visto desde el suelo, cuyo norte sigue siendo el norte, el plano de oscilación gira entonces
+$2\pi\sin\phi$ por día. En París ($\phi\approx48.85^\circ$), donde Foucault lo mostró en 1851, esto es unos $271^\circ$
+por día, o $11.3^\circ$ por hora. Ver J.&nbsp;Oprea, <em>Geometry and the Foucault pendulum</em>, Amer. Math. Monthly 102
+(1995), 515–522. <a href="#fr2" aria-label="back">↩</a></li></ol></p>
+
+</div>
+<div class="plate" id="t-plate">
+ <div class="ph"><h4>Lleva una flecha alrededor de un lazo en la esfera</h4><span>Arrastra para girar el globo. La flecha nunca se gira a propósito, y sin embargo vuelve rotada.</span></div>
+ <div class="pbody">
+  <div class="fig"><canvas id="t-cv" aria-label="Esfera con un lazo y una flecha transportada paralelamente"></canvas></div>
+  <div class="ctl">
+   <div class="seg" id="t-mode"><button data-m="tri" aria-pressed="true">Triángulo N → A → B</button><button data-m="lat">Círculo de latitud</button></div>
+   <label for="t-p" id="t-pl">Ángulo en el polo <output id="t-po"></output></label><input id="t-p" type="range" min="10" max="170" step="1" value="90">
+   <label for="t-t">Avance a lo largo del lazo <output id="t-to"></output></label><input id="t-t" type="range" min="0" max="1" step="0.002" value="1">
+   <div class="seg"><button class="btn" id="t-play">Animar</button></div>
+   <div class="read">
+    <div><span>Área encerrada (esfera unitaria)</span><b id="t-ar"></b></div>
+    <div><span>Rotación de la flecha</span><b id="t-rot"></b></div>
+    <div class="verdict" id="t-v"></div>
+   </div>
+   <p class="hint">Regla práctica: rotación = curvatura × área, con $K=1$. El lazo de latitud es el péndulo de Foucault: su plano de oscilación gira $360^\circ\sin(\text{latitud})$ por día.</p>
+  </div>
+ </div>
+</div>
+<div class="col">
+
+
+<h2 id="sec:sectional">3&ensp;Curvatura seccional: ¿se encuentran las geodésicas paralelas?</h2>
+<p>Párate en $x$. Tu amigo está en $y$, a una pequeña distancia $\delta$. Ambos
+miran en la <em>misma</em> dirección: tu flecha $w_x$ y la flecha $w_y$ de tu amigo son transportes paralelos una de
+la otra. Ahora ambos caminan en línea recta (a lo largo de geodésicas) una pequeña distancia $\varepsilon$.
+En un plano forman un rectángulo y siguen a distancia $\delta$; en una esfera se acercan (los meridianos se juntan en el polo);
+en una silla de montar se alejan. La <em>magnitud</em> del cambio es la curvatura seccional.</p>
+<figure class="pic c" id="fig:sec3"><img src="figs_es/fig-sec3.png" width="455" height="152" style="width:455px" alt="Figure 17"><figcaption>Fig.&nbsp;17</figcaption></figure>
+<p>La definición precisa usa una notación que merece un recuadro propio.</p>
+<div class="cap" style="--cc:#57534E"><p class="chead"><span class="tag">Notación&nbsp;9</span> <strong class="ctitle">O grande: “términos de este tamaño o menores”</strong></p><p>$O(\varepsilon^3)$ denota “alguna cantidad que es a lo más una constante por $\varepsilon^3$”. Cuando $\varepsilon$ es
+pequeño, tales términos son despreciables frente a $\varepsilon^2$: para $\varepsilon=0.01$, $\varepsilon^2=10^{-4}$ pero $\varepsilon^3=10^{-6}$.
+Dos ejemplos que usaremos:
+$\cos\varepsilon = 1 - \tfrac{\varepsilon^2}{2} + O(\varepsilon^4)$ y $\cosh\varepsilon = 1+\tfrac{\varepsilon^2}{2}+O(\varepsilon^4)$.
+Del mismo modo, $O(\varepsilon^3+\varepsilon^2\delta)$ agrupa términos que son a lo más una constante por $\varepsilon^3+\varepsilon^2\delta$.</p><div class="clr"></div></div>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;10</span> <strong class="ctitle">Curvatura seccional $K(v,w)$</strong></p><p>Sean $v,w_x$ vectores tangentes unitarios en $x$. Sea $y=\exp_x(\delta v)$ y sea $w_y$ el transporte paralelo de
+$w_x$ a $y$. Entonces, cuando $\varepsilon,\delta\to0$,
+$$ d\big(\exp_x(\varepsilon w_x),\ \exp_y(\varepsilon w_y)\big) = \delta\Big(1-\frac{\varepsilon^2}{2}\,K(v,w) + O(\varepsilon^3+\varepsilon^2\delta)\Big). $$
+El número $K(v,w)$ es la <strong>curvatura seccional</strong> en $x$ en las direcciones $v,w$. Depende solo del
+<em>plano</em> (la “sección”) generado por $v$ y $w$. En el domo de la Fig.&nbsp;<a href="#fig:secdef">18</a> la brecha final es menor que
+$\delta$ (aquí $0.36\,\delta$): $K&gt;0$.</p>
+<figure class="pic c" id="fig:secdef"><img src="figs_es/fig-secdef.png" width="264" height="190" style="width:264px" alt="Figure 18"><figcaption>Fig.&nbsp;18</figcaption></figure><div class="clr"></div></div>
+<figure class="pic wr" id="fig:merid"><img src="figs_es/fig-merid.png" width="239" height="228" style="width:239px" alt="Figure 19"><figcaption>Fig.&nbsp;19</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>La esfera de radio $1$: $K=1$.</strong> 
+Pon $x$ e $y$ en el ecuador, a distancia $\delta$, y deja que $w_x,w_y$ apunten al norte.
+Las geodésicas son meridianos. Después de caminar $\varepsilon$ hacia el norte estamos en la latitud $\varepsilon$. Ahí un paso de
+longitud $\delta$ mide $\sqrt{E}\,\delta=\cos\varepsilon\,\delta$ (calculamos $E=\cos^2\phi$ para la esfera unitaria),
+y para $\delta$ pequeño esta es también la distancia entre los dos caminantes. Así
+$$ \delta\cos\varepsilon = \delta\Big(1-\frac{\varepsilon^2}{2}+O(\varepsilon^4)\Big) \quad\Longrightarrow\quad K = 1 . $$
+Para una esfera de radio $R$ la brecha es $\delta\cos(\varepsilon/R)$, así que $K=1/R^2$. Una esfera
+grande está menos curvada: por eso la Tierra nos parece plana.</p>
+<figure class="pic wr" id="fig:hypdiv"><img src="figs_es/fig-hypdiv.png" width="189" height="183" style="width:189px" alt="Figure 20"><figcaption>Fig.&nbsp;20</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>El plano hiperbólico: $K=-1$.</strong> 
+El plano hiperbólico se puede dibujar como un disco en el que las geodésicas son arcos de circunferencia que cortan el borde en ángulo recto
+(el disco de Poincaré). Dos geodésicas que parten perpendiculares a una geodésica común, a distancia $\delta$ (rojo), se separan:
+después de caminar $\varepsilon$ su brecha (azul) es $\delta\cosh\varepsilon+O(\delta^3)=\delta(1+\varepsilon^2/2+\dots)$.<sup class="fn"><a href="#fn3" id="fr3">3</a></sup>
+Comparando con la definición, $K=-1$. El dibujo del disco achica las distancias cerca del borde, así que las brechas se ven más pequeñas
+de lo que son.</p>
+<figure class="pic wr" id="fig:cylgeod"><img src="figs_es/fig-cylgeod.png" width="242" height="172" style="width:242px" alt="Figure 21"><figcaption>Fig.&nbsp;21</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>El cilindro: $K=0$, una sorpresa.</strong> 
+Un cilindro <em>parece</em> curvo, pero se puede desenrollar en el plano sin estirarlo. Las geodésicas se vuelven rectas
+(las rectas verticales, los círculos horizontales y las hélices son todas geodésicas), y los caminantes paralelos se mantienen a distancia $\delta$, así que $K=0$.
+La curvatura en este sentido es <strong>intrínseca</strong>: una hormiga que vive en la superficie puede medirla sin salir nunca de ella.</p>
+<p><span class="hd" style="--hc:#4F46E5">Por qué funciona</span> <strong>¿Por qué $\varepsilon^2$ y no $\varepsilon$?</strong> 
+En los tres ejemplos la brecha fue $\delta\cos\varepsilon$, $\delta$ y $\delta\cosh\varepsilon$. Al comienzo los dos
+caminantes se mueven en paralelo, así que la brecha tiene tasa de cambio cero: cada curva de la Fig.&nbsp;<a href="#fig:eps2">22</a> sale de $\varepsilon=0$
+horizontalmente. La curvatura aparece solo en la <em>segunda</em> derivada: es la “aceleración” de la brecha, tal como
+$\cos\varepsilon$ y $\cosh\varepsilon$ no tienen término lineal.</p>
+<figure class="pic c" id="fig:eps2"><img src="figs_es/fig-eps2.png" width="257" height="180" style="width:257px" alt="Figure 22"><figcaption>Fig.&nbsp;22</figcaption></figure>
+<div class="cap" style="--cc:#B91C1C"><p class="chead"><span class="tag">Teorema&nbsp;11</span> <strong class="ctitle">Gauss: para superficies, $K$ es la curvatura de Gauss</strong></p><figure class="pic wr inbox" id="fig:principal"><img src="figs_es/fig-principal.png" width="417" height="155" style="width:417px" alt="Figure 23"><figcaption>Fig.&nbsp;23</figcaption></figure>
+<p>Para una superficie en $\R^3$, córtala con planos que contengan la normal $\mathbf n$. Las curvas que obtienes se doblan
+en cantidades distintas; la mayor y la menor flexión son $\kappa_1,\kappa_2$, con un signo para “hacia arriba” o “hacia abajo”.
+Entonces $K=\kappa_1\kappa_2$. Para un gráfico $z=f(x,y)$ en un punto crítico ($f_x=f_y=0$),
+$K = f_{xx}f_{yy}-f_{xy}^2$: ¡el <em>discriminante</em> del criterio de la segunda derivada! Un máximo o mínimo local significa $K&gt;0$; una
+silla de montar significa $K&lt;0$.</p><div class="clr"></div></div>
+<div class="cap" style="--cc:#475569"><p class="chead"><span class="tag">Pon a prueba tu intuición&nbsp;12</span></p><p>Calcula $K$ en el origen para las tres superficies de abajo. ¿Cuál es (la mitad de) un cilindro disfrazado?</p>
+<figure class="pic c" id="fig:gauss3"><img src="figs_es/fig-gauss3.png" width="404" height="148" style="width:404px" alt="Figure 24"><figcaption>Fig.&nbsp;24</figcaption></figure><div class="clr"></div></div>
+<ol class="fns"><li value="3" id="fn3">Las
+dos geodésicas, el segmento inicial y la brecha forman un <em>cuadrilátero de Saccheri</em>, para el cual
+$\sinh(\text{brecha}/2)=\cosh\varepsilon\,\sinh(\delta/2)$. Para $\delta$ pequeño esto da la fórmula del texto.
+La trigonometría de los cuadriláteros hiperbólicos se desarrolla en A.&nbsp;F.&nbsp;Beardon, <em>The Geometry of Discrete Groups</em>,
+Springer GTM 91 (1983), Capítulo&nbsp;7. También la verificamos numéricamente en la figura. <a href="#fr3" aria-label="back">↩</a></li></ol>
+
+</div>
+<div class="plate" data-gadget="gap"></div>
+<div class="col">
+
+
+<h2 id="sec:ricci">4&ensp;Curvatura de Ricci: promediar sobre todas las direcciones</h2>
+<p>La curvatura seccional necesita dos direcciones: $v$ (de $x$ a $y$) y $w$ (hacia donde caminamos). Si solo
+nos importa la dirección $v$, podemos <strong>promediar sobre todas las direcciones $w$</strong>. En lugar de
+un caminante, usa todo un pequeño círculo $S_x$ de caminantes alrededor de $x$, cada uno emparejado por transporte paralelo con un caminante
+del círculo $S_y$ alrededor de $y$. En la Fig.&nbsp;<a href="#fig:ricci">25</a> esto se calcula en una esfera real y en un hiperboloide real
+(el modelo del plano hiperbólico en $\R^3$), con $\delta=1.2$ y $\varepsilon=0.45$. Cada par emparejado se une por
+su geodésica, coloreada según su longitud dividida por $\delta$. En la esfera los pares laterales están más cerca ($0.89\,\delta$,
+azul); en el hiperboloide están más lejos ($1.09\,\delta$, rojo). Los pares a lo largo de $v$ se mantienen exactamente a distancia $\delta$
+(gris) en ambos: los caminantes que van en la dirección de $v$ no sienten curvatura. En promedio, los puntos emparejados están a $0.945\,\delta$ en
+la esfera y a $1.046\,\delta$ en el hiperboloide.</p>
+<figure class="pic c" id="fig:ricci"><img src="figs_es/fig-ricci.png" width="441" height="225" style="width:441px" alt="Figure 25"><figcaption>Fig.&nbsp;25</figcaption></figure>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;13</span> <strong class="ctitle">Curvatura de Ricci</strong></p><figure class="pic wr inbox" id="fig:ricframe"><img src="figs_es/fig-ricframe.png" width="248" height="134" style="width:248px" alt="Figure 26"><figcaption>Fig.&nbsp;26</figcaption></figure>
+<p>Para un vector unitario $v$ en $x$ en una variedad de dimensión $N$, elige vectores unitarios $e_1,\dots,e_{N-1}$ perpendiculares a $v$
+y entre sí. Entonces
+$$ \Ric(v) = K(v,e_1)+K(v,e_2)+\dots+K(v,e_{N-1}) , $$
+la suma de las curvaturas seccionales de los planos sombreados. Equivalentemente, $\Ric(v)$ es $N$ veces el promedio de $K(v,w)$
+sobre todos los vectores unitarios $w$.<sup class="fn"><a href="#fn4" id="fr4">4</a></sup>
+En la esfera unitaria $S^N$ todo $K$ vale $1$, así que $\Ric(v) = N-1$. Para una superficie ($N=2$) hay una sola
+dirección perpendicular, así que $\Ric = K$.</p><div class="clr"></div></div>
+<div class="cap" style="--cc:#B91C1C" id="cap:balls"><p class="chead"><span class="tag">Teorema&nbsp;14</span> <strong class="ctitle">Distancia promedio entre dos esferas pequeñas</strong></p><p>Sea $S_x$ la esfera de radio $\varepsilon$ alrededor de $x$ (los extremos de todas las geodésicas de longitud $\varepsilon$ desde $x$),
+y $S_y$ la análoga alrededor de $y=\exp_x(\delta v)$. Empareja los puntos por transporte paralelo, como en la Fig.&nbsp;<a href="#fig:ricci">25</a>. Entonces
+la distancia <em>promedio</em> entre puntos emparejados es
+$$ \delta\Big(1-\frac{\varepsilon^2}{2N}\Ric(v) + O(\varepsilon^3+\varepsilon^2\delta)\Big). $$
+Así, las esferas pequeñas están más cerca que sus centros cuando $\Ric(v)&gt;0$, y más lejos cuando $\Ric(v)&lt;0$.<sup class="fn"><a href="#fn5" id="fr5">5</a></sup>
+En la Fig.&nbsp;<a href="#fig:ricci">25</a> ($N=2$, $\Ric=K$) predice $1-\varepsilon^2/4\approx0.949$ en la esfera y $1.051$ en el
+hiperboloide, frente a los valores calculados $0.945$ y $1.046$. Con bolas macizas en lugar de esferas, reemplaza $2N$ por $2(N+2)$. Esto no necesita derivadas, solo distancias y promedios,
+y por eso sobrevivirá en la Parte&nbsp;2.</p><div class="clr"></div></div>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>Curvatura de Ricci y volumen.</strong> 
+Toma una pequeña mancha $C$ de cualquier forma. Empuja cada punto de $C$ a lo largo de una geodésica, todas con la <em>misma</em>
+velocidad inicial $v$ (flechas paralelas). Después de un tiempo $t$ obtienes una mancha $C_t$ con
+$\vol C_t = \vol C\,\big(1-\frac{t^2}{2}\Ric(v)+\dots\big)$.
+La curvatura de Ricci positiva <strong>encoge</strong> los volúmenes transportados a lo largo de geodésicas paralelas; la curvatura de Ricci
+negativa los <strong>infla</strong>. Este es el efecto de enfoque de la gravedad: las ecuaciones de Einstein de la relatividad general son
+ecuaciones sobre la curvatura de Ricci, y la materia la hace positiva, así que una nube de partículas en caída libre se encoge.</p>
+<figure class="pic c" id="fig:flow"><img src="figs_es/fig-flow.png" width="512" height="155" style="width:512px" alt="Figure 27"><figcaption>Fig.&nbsp;27</figcaption></figure>
+<figure class="pic wr" id="fig:square"><img src="figs_es/fig-square.png" width="203" height="127" style="width:203px" alt="Figure 28"><figcaption>Fig.&nbsp;28</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Verifícalo en la esfera.</strong> 
+En la esfera unitaria, toma un cuadradito $C$ cerca del ecuador y empújalo hacia el norte una distancia $t$. Su altura no cambia,
+mientras que su ancho se encoge como $\cos t = 1-\tfrac{t^2}{2}+\dots$ (el paso de longitud en la latitud $t$, como en el ejemplo
+$K=1$ de la Sección&nbsp;<a href="#sec:sectional">3</a>). Así el área se multiplica por $1-\tfrac{t^2}{2}+\dots$, lo que significa $\Ric=1$:
+esto concuerda con la definición, pues en una superficie $\Ric=K$ y $K=1$ en la esfera unitaria.</p>
+<ol class="fns"><li value="4" id="fn4">Un caminante que va en un ángulo $\theta$ respecto de $v$ siente solo $K\sin^2\theta$, y un caminante
+que va en la dirección de $v$ no siente nada. El promedio de $\sin^2\theta$ sobre todas las direcciones en $\R^N$ es $(N-1)/N$, así que $N$ veces
+el promedio es igual a la suma sobre las $N-1$ direcciones perpendiculares. El factor $N$ es una convención: clásicamente, la curvatura
+de Ricci es una traza, es decir, una suma sobre una base. <a href="#fr4" aria-label="back">↩</a></li><li value="5" id="fn5">La
+fórmula se obtiene de la de la Sección&nbsp;<a href="#sec:sectional">3</a> promediando sobre la dirección $w$ de los caminantes, como en la
+nota a la definición de $\Ric$. Se enuncia y demuestra, para esferas y para bolas, en Y.&nbsp;Ollivier, <em>Ricci
+curvature of Markov chains on metric spaces</em>, J. Funct. Anal. 256 (2009), 810–864, Sección&nbsp;1. <a href="#fr5" aria-label="back">↩</a></li></ol>
+
+</div>
+<div class="plate" id="r-plate">
+ <div class="ph"><h4>Una mancha llevada a lo largo de geodésicas paralelas</h4><span>Las líneas grises son geodésicas que parten paralelas. Mueve $t$ para deslizar la mancha.</span></div>
+ <div class="pbody">
+  <div class="fig"><canvas id="r-cv" aria-label="Mancha que se desliza a lo largo de geodésicas, y un gráfico de su área"></canvas></div>
+  <div class="ctl">
+   <label for="r-k">Curvatura $K=\operatorname{Ric}$ <output id="r-ko"></output></label><input id="r-k" type="range" min="-1" max="1" step="0.05" value="1">
+   <label for="r-t">Tiempo $t$ <output id="r-to"></output></label><input id="r-t" type="range" min="0" max="1.5" step="0.01" value="1">
+   <div class="read">
+    <div><span>Área de $C_t$ ÷ área de $C$</span><b id="r-a"></b></div>
+    <div><span>Predicción $1-\tfrac{t^2}{2}\operatorname{Ric}$</span><b id="r-p"></b></div>
+    <div class="verdict" id="r-v"></div>
+   </div>
+   <p class="hint">Regla exacta en curvatura constante: los anchos se multiplican por $\cos(\sqrt K\,t)$ si $K&gt;0$ y por $\cosh(\sqrt{-K}\,t)$ si $K&lt;0$. El gráfico compara la razón exacta (continua) con la predicción de segundo orden (segmentada).</p>
+  </div>
+ </div>
+</div>
+<div class="col">
+
+
+<h2 id="sec:signs">5&ensp;Por qué importa el signo de la curvatura: dos teoremas clásicos</h2>
+<p>La curvatura positiva y la negativa son “mundos muy distintos”. Los teoremas sobre curvatura positiva suelen suponer
+$\Ric&gt;0$, una hipótesis débil; los teoremas sobre curvatura negativa suelen suponer que todo $K&lt;0$, una hipótesis fuerte.</p>
+<div class="cap" style="--cc:#B91C1C"><p class="chead"><span class="tag">Teorema&nbsp;15</span> <strong class="ctitle">Bonnet–Myers: más curvada que una esfera significa más pequeña que una esfera</strong></p><p>Si una variedad $X$ de dimensión $N$ cumple $\Ric(v)\ge N-1$ para todo $v$ unitario (el valor para la esfera unitaria
+$S^N$), entonces $\diam X \le \pi = \diam S^N$. (Demostración: M.&nbsp;do&nbsp;Carmo, <em>Riemannian Geometry</em>, Birkhauser (1992),
+Capítulo&nbsp;9, Teorema&nbsp;3.1.)</p><div class="clr"></div></div>
+<figure class="pic wr" id="fig:fansphere"><img src="figs_es/fig-fansphere.png" width="180" height="215" style="width:180px" alt="Figure 29"><figcaption>Fig.&nbsp;29</figcaption></figure>
+<p>En curvatura positiva, las geodésicas que salen de un punto se curvan unas hacia otras y <em>vuelven a enfocarse</em>: en la
+esfera, todas las geodésicas desde $N$ se vuelven a encontrar en $S$, después de una distancia $\pi$. Pasado el
+punto de reenfoque, una geodésica deja de ser el camino más corto, así que ningún camino más corto mide más que $\pi$.
+Más curvatura significa un reenfoque más temprano y, por lo tanto, un espacio más pequeño.</p>
+<div class="cap" style="--cc:#B91C1C"><p class="chead"><span class="tag">Teorema&nbsp;16</span> <strong class="ctitle">Cartan–Hadamard: la curvatura negativa se desenrolla en $\R^N$</strong></p><p>Si $X$ es completa y conexa y $K(v,w)\le0$ para todos $v,w$, entonces el cubrimiento universal de $X$ es homeomorfo a
+$\R^N$. (Demostración: M.&nbsp;do&nbsp;Carmo, <em>Riemannian Geometry</em>, Birkhauser (1992), Capítulo&nbsp;7, Teorema&nbsp;3.1.)</p><div class="clr"></div></div>
+<figure class="pic wr" id="fig:fansaddle"><img src="figs_es/fig-fansaddle.png" width="203" height="155" style="width:203px" alt="Figure 30"><figcaption>Fig.&nbsp;30</figcaption></figure>
+<p>En curvatura no positiva, las geodésicas que salen de un punto <em>nunca</em> vuelven a juntarse
+(en la silla de montar de la Fig.&nbsp;<a href="#fig:fansaddle">30</a> se abren en abanico). Lanzar geodésicas en todas las
+direcciones desde $x$ pinta, por lo tanto, una copia fiel del $\R^N$ plano. La única manera en que el espacio puede tener una forma interesante
+(“agujeros”) es mediante lazos que no se pueden contraer, y toda esa información está en el <em>grupo fundamental</em>,
+el álgebra de los lazos.</p>
+
+
+<h2 id="sec:riemann">6&ensp;El tensor de curvatura de Riemann: transporte alrededor de un lazo pequeño</h2>
+<figure class="pic wr" id="fig:parallelogram"><img src="figs_es/fig-parallelogram.png" width="224" height="129" style="width:224px" alt="Figure 31"><figcaption>Fig.&nbsp;31</figcaption></figure>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>Los paralelogramos casi se cierran.</strong> 
+En $x$ toma dos vectores pequeños $v,w$. Transporta $w$ a lo largo de $v$ para obtener $w'$, y $v$ a lo largo de $w$ para obtener
+$v'$. Caminar “$v$ y luego $w'$” (azul) y caminar “$w$ y luego $v'$” (morado) terminan casi en el mismo punto: el error
+es mucho menor que $|v||w|$, y desaparece en el límite comparado con $|v||w|$. Esto se llama ser
+<strong>libre de torsión</strong>: <em>los paralelogramos se cierran</em>, a este orden.</p>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;17</span> <strong class="ctitle">Tensor de Riemann $R(v,w)u$</strong></p><figure class="pic wr inbox" id="fig:riemann"><img src="figs_es/fig-riemann.png" width="242" height="182" style="width:242px" alt="Figure 32"><figcaption>Fig.&nbsp;32</figcaption></figure>
+<p>Agrega un tercer vector $u$ en $x$ (verde) y llévalo, por transporte paralelo, a la esquina opuesta del paralelogramo
+de dos maneras: a lo largo de $v$ y luego $w'$ (ruta $vw$, azul), y a lo largo de $w$ y luego $v'$ (ruta $wv$, morado).
+Las dos copias de $u$ que llegan <em>difieren</em>, y su diferencia (naranja oscuro) es, en el límite,
+la <strong>curvatura de Riemann</strong> $R(v,w)u$:
+$$ \begin{aligned} &amp;(u\text{ tras la ruta }vw)-(u\text{ tras la ruta }wv)\\ &amp;\qquad= R(v,w)u + (\text{error mucho menor que }|v|\,|w|). \end{aligned} $$
+$R(v,w)u$ es bilineal en $v,w$; como una derivada, se define mediante un límite cuando $v,w$ se achican.</p><div class="clr"></div></div>
+<p>En la Fig.&nbsp;<a href="#fig:riemann">32</a>, calculada en una esfera unitaria, las flechas grises son copias de $u$ durante el trayecto y las líneas punteadas
+trazan sus puntas. Las copias de $u$ se dibujan largas a propósito, para que su diferencia se vea fácilmente.</p>
+<figure class="pic wr" id="fig:looprot"><img src="figs_es/fig-looprot.png" width="197" height="149" style="width:197px" alt="Figure 33"><figcaption>Fig.&nbsp;33</figcaption></figure>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>Un lazo pequeño rota los vectores.</strong> 
+Ir por la ruta $vw$ y volver por la ruta $wv$ es un viaje alrededor de un lazo cerrado. En una superficie, un lazo pequeño de área $A$
+gira toda flecha en el ángulo $KA$ (curvatura por área). Así, $R(v,w)u$ es $u$ girado en $90^\circ$ y escalado por
+$KA$: el tensor de Riemann es la <em>rotación infinitesimal producida por un lazo pequeño</em>. En la Fig.&nbsp;<a href="#fig:riemann">32</a>
+($K=1$) las dos copias difieren en $9.8^\circ$, mientras que $KA=9.9^\circ$. El triángulo de la Fig.&nbsp;<a href="#fig:holonomy">15</a> es un
+lazo grande de área $\pi/2$ (un octavo de la esfera), y la flecha giró $\pi/2$.</p>
+<p>Todas las curvaturas vistas hasta ahora se pueden leer en el tensor de Riemann. Para $v,w$ ortonormales,
+$K(v,w) = \langle R(v,w)w,\, v\rangle$, y luego $\Ric(v) = \sum_i K(v,e_i)$. Así
+Riemann $\to$ seccional $\to$ Ricci, y en cada paso el promedio borra algo de información.</p>
+<div class="cap" style="--cc:#475569"><p class="chead"><span class="tag">Pon a prueba tu intuición&nbsp;18</span></p><figure class="pic wr inbox" id="fig:flatR"><img src="figs_es/fig-flatR.png" width="178" height="112" style="width:178px" alt="Figure 34"><figcaption>Fig.&nbsp;34</figcaption></figure>
+<p>En $\R^3$, el transporte paralelo es simplemente “no mover la flecha”. ¿Cuánto vale $R(v,w)u$ ahí?</p><div class="clr"></div></div>
+<ol class="fns"><li value="6" id="fn6">Exactamente así solo en el límite infinitesimal. Para un paralelogramo de tamaño finito las rutas “$v$
+y luego $w'$” y “$w$ y luego $v'$” terminan en dos puntos cuya distancia es mucho menor que $|v||w|$ (Fig.&nbsp;<a href="#fig:parallelogram">31</a>);
+en la Fig.&nbsp;<a href="#fig:riemann">32</a> hacemos que la segunda ruta apunte exactamente a la esquina alcanzada por la primera, de modo que las dos copias
+de $u$ se comparan en un mismo punto. Esta corrección desaparece en el límite. <a href="#fr6" aria-label="back">↩</a></li></ol>
+
+
+<h2 id="sec:bianchi">7&ensp;La primera identidad de Bianchi: un triángulo en la esquina de un cubo</h2>
+<p>Las figuras de esta sección se calcularon en un espacio curvo de dimensión 3 construido para este fin.<sup class="fn"><a href="#fn7" id="fr7">7</a></sup>
+Un cubo se construye a partir de tres vectores perpendiculares $u,v,w$ en $x$. Para llegar a la esquina opuesta, recorre sus tres aristas en algún
+orden: $uvw$, $uwv$, $vuw$, $vwu$, $wuv$ o $wvu$, donde cada nueva arista es el transporte paralelo del vector original a lo largo
+del camino recorrido hasta ese momento. La Fig.&nbsp;<a href="#fig:bcube">35</a> es la figura clásica de esto, calculada: cada arista es una geodésica, dibujada
+una sola vez. Desde $x$ salen $u,v,w$ (negro). Cada esquina de una cara se alcanza de dos maneras, por ejemplo “$v$ y luego $w$” y “$w$
+y luego $v$”; estas dos aristas terminan en el mismo punto, salvo un $2\%$ del tamaño del triángulo de abajo, porque las caras
+se cierran (libre de torsión).</p>
+<p>Las últimas aristas están coloreadas según la primera arista de su camino. Dos caminos con la <em>misma primera arista</em> terminan
+prácticamente en el mismo punto: después del primer paso, los dos pasos restantes forman un paralelogramo, que se cierra. Así que solo
+hay tres puntos finales, $E_u$ (azul), $E_v$ (verde) y $E_w$ (morado). Pero estos tres son <em>distintos</em>: la esquina
+opuesta de un cubo en un espacio curvo se rompe en un pequeño triángulo (gris, encerrado en un círculo), que se muestra ampliado en la
+Fig.&nbsp;<a href="#fig:bzoom">36</a> desde el mismo lado.</p>
+<span id="fig:btwo"></span><span id="fig:bzoom"></span><span id="fig:bcube"></span>
+<figure data-a="fig:btwo" data-a="fig:bzoom" data-a="fig:bcube" class="pic c"><img src="figs_es/fig-bcube.png" width="641" height="220" style="width:641px" alt="Figure "></figure>
+<figure class="pic wr" id="fig:btable"><img src="figs_es/fig-btable.png" width="232" height="100" style="width:232px" alt="Figure 38"><figcaption>Fig.&nbsp;38</figcaption></figure>
+<p><strong>Los lados son tensores de Riemann.</strong> Compara $E_v$ y $E_w$ mediante los caminos $vwu$ y $wvu$. Ambos recorren la
+cara generada por $v,w$, en los dos órdenes, y luego la arista $u$, llevada alrededor de la cara.
+La Fig.&nbsp;<a href="#fig:btwo">37</a> es el mismo cubo con solo estos dos caminos destacados, en los mismos colores: las flechas pálidas son
+copias de $u$ (dibujadas a media longitud) llevadas a lo largo de la ruta verde $v$ y luego $w$ y a lo largo de la ruta morada $w$ y luego
+$v$. Ambas rutas llegan a la misma esquina de la cara, pero las dos copias transportadas de $u$ difieren en $R(v,w)u$, así que las dos
+últimas aristas terminan en puntos distintos: $E_v-E_w=R(v,w)u$. Permutando cíclicamente las letras se obtienen los otros dos lados. En el
+cálculo los lados coinciden con los valores de $R$ con un error de a lo más $9\%$ a este tamaño, y la concordancia mejora a medida que el cubo
+se achica, como debe ser para un límite.</p>
+<div class="cap" style="--cc:#B91C1C"><p class="chead"><span class="tag">Teorema&nbsp;19</span> <strong class="ctitle">Primera identidad de Bianchi</strong></p><figure class="pic wr inbox" id="fig:bsum"><img src="figs_es/fig-bsum.png" width="190" height="122" style="width:190px" alt="Figure 39"><figcaption>Fig.&nbsp;39</figcaption></figure>
+<p>Dar una vuelta completa a un triángulo te devuelve al punto de partida, así que sus tres lados suman cero:
+$$ R(u,v)w + R(v,w)u + R(w,u)v = 0 . $$
+Un cubo en un espacio curvo <em>no se cierra</em>: su esquina opuesta se rompe en tres puntos. Pero
+se rompe de una manera muy restringida: las tres brechas siempre forman un triángulo cerrado. Esta es una auténtica restricción
+algebraica sobre las posibles “formas” de la curvatura.</p><div class="clr"></div></div>
+<ol class="fns"><li value="7" id="fn7">En
+coordenadas $x\in\R^3$ cerca de la esquina, la métrica es $g_{ij}(x)=\delta_{ij}-\tfrac13 R_{ikjl}x^kx^l$, cuya curvatura en
+$x=0$ es cualquier tensor $R$ prescrito. Elegimos $R$ de modo que los tres planos coordenados tengan curvatura seccional $0$ y solo
+las componentes “mixtas” sean no nulas. Las geodésicas y el transporte paralelo se integraron numéricamente. En un espacio curvo
+general las caras de un cubo pequeño se cierran solo salvo errores del mismo tamaño que el triángulo de abajo, y hay que eliminarlos
+mediante una simetrización; con nuestra elección son mucho menores, lo que mantiene limpia la figura. <a href="#fr7" aria-label="back">↩</a></li></ol>
+
+
+<h2 id="sec:part2">8&ensp;Parte 2: curvatura sin derivadas</h2>
+<p>Todo lo anterior usó derivadas: planos tangentes, velocidades, transporte paralelo. Muchos espacios que interesan a los matemáticos
+no tienen nada de esto: <strong>espacios ásperos</strong> como los poliedros, con esquinas donde no existe plano tangente, y
+<strong>espacios discretos</strong> como los grafos, las redes o el cubo de todas las cadenas de $0/1$ (Fig.&nbsp;<a href="#fig:rough">40</a>).
+La estrategia es siempre la misma: tomar una propiedad de la Parte&nbsp;1 que se pueda formular <em>usando solo distancias</em>
+(y quizás promedios), y convertirla en la definición. Estas definiciones son además <strong>robustas</strong>: un pequeño cambio del
+espacio las cambia solo un poco.</p>
+<figure class="pic c" id="fig:rough"><img src="figs_es/fig-rough.png" width="455" height="129" style="width:455px" alt="Figure 40"><figcaption>Fig.&nbsp;40</figcaption></figure>
+<p>De la Parte 1 salen dos familias de definiciones. De la <strong>curvatura seccional</strong> (“las geodésicas convergen o divergen”) salen
+la <strong>curvatura de Alexandrov</strong> y la <strong>$\delta$-hiperbolicidad</strong>, formuladas con triángulos y cuadriláteros. De la
+<strong>curvatura de Ricci</strong> (bolas pequeñas más cerca o más lejos que sus centros, volúmenes que se achican o crecen) salen
+la <strong>curvatura de Ricci gruesa</strong> y la <strong>convexidad por desplazamiento de la entropía</strong>, formuladas con el transporte de masa.</p>
+
+
+<h2 id="sec:alex">9&ensp;Curvatura de Alexandrov: triángulos gordos y delgados</h2>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;20</span> <strong class="ctitle">Triángulo y triángulo de comparación</strong></p><figure class="pic wr inbox" id="fig:comptri"><img src="figs_es/fig-comptri.png" width="311" height="166" style="width:311px" alt="Figure 41"><figcaption>Fig.&nbsp;41</figcaption></figure>
+<p>En un espacio $X$ donde las distancias se realizan por caminos más cortos, un <strong>triángulo</strong> $abc$ está formado por tres
+puntos unidos por caminos más cortos. Su <strong>triángulo de comparación</strong> $ABC$ es el triángulo plano
+con <em>las mismas tres longitudes de lados</em>. En la Fig.&nbsp;<a href="#fig:comptri">41</a>, el triángulo rojo sobre la esfera y el triángulo
+plano gris tienen lados iguales.</p><div class="clr"></div></div>
+<p>Elige un punto $x$ en el lado $bc$ y el punto correspondiente $X$ en el lado $BC$ (a la misma distancia de $b$, resp. $B$), y compara
+las distancias desde el vértice opuesto, $d(a,x)$ y $d(A,X)$ (en rojo en la Fig.&nbsp;<a href="#fig:alex">42</a>). En <strong>curvatura
+negativa</strong> los triángulos son <strong>delgados</strong>: sus lados se hunden hacia adentro, así que $d(a,x)\le d(A,X)$. En <strong>curvatura positiva</strong>
+son <strong>gordos</strong>: sus lados se abomban hacia afuera, así que $d(a,x)\ge d(A,X)$. (Los dos triángulos curvos de la Fig.&nbsp;<a href="#fig:alex">42</a> son
+caricaturas; a continuación vienen ejemplos calculados.)</p>
+<figure class="pic c" id="fig:alex"><img src="figs_es/fig-alex.png" width="455" height="165" style="width:455px" alt="Figure 42"><figcaption>Fig.&nbsp;42</figcaption></figure>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;21</span> <strong class="ctitle">Curvatura acotada por $k$ en el sentido de Alexandrov</strong></p><p>En lugar del plano, compara con la <strong>superficie modelo</strong> $S_k$ de curvatura constante $k$:
+una esfera de radio $1/\sqrt k$ si $k&gt;0$, el plano si $k=0$, el plano hiperbólico (reescalado) si $k&lt;0$. Sea
+$A_kB_kC_k$ el triángulo en $S_k$ con las mismas longitudes de lados que $abc$, y $X_k$ el punto de $B_kC_k$ correspondiente a $x$.
+$X$ tiene <strong>curvatura</strong> $\boldsymbol{\ge k}$ si, para todo triángulo suficientemente pequeño y todo $x$ en el lado $bc$,
+$$ d(a,x)\ \ge\ d_{S_k}(A_k,X_k), $$
+y curvatura $\boldsymbol{\le k}$ si siempre se cumple la desigualdad inversa. Si “$\le$” se cumple para <em>todos</em>
+los triángulos, no solo los pequeños, $X$ se llama un espacio CAT$(k)$ (por Cartan, Alexandrov, Toponogov).
+En la Fig.&nbsp;<a href="#fig:models">43</a>, $X$ es una superficie con forma de huevo (un elipsoide de semiejes $1.25$, $1$, $0.8$) cuya curvatura
+de Gauss es en todas partes al menos $k=0.41$. El triángulo $abc$ y la mediana $ax$ se calcularon numéricamente sobre ella;
+$S_k$ está dibujada a la misma escala, con el triángulo de iguales longitudes de lados ($1.04$, $1.16$, $0.90$).
+Tal como se predijo, $d(a,x)=0.816\ \ge\ d(A_k,X_k)=0.800$.</p>
+<figure class="pic c" id="fig:models"><img src="figs_es/fig-models.png" width="441" height="238" style="width:441px" alt="Figure 43"><figcaption>Fig.&nbsp;43</figcaption></figure><div class="clr"></div></div>
+<figure class="pic wr" id="fig:octant"><img src="figs_es/fig-octant.png" width="260" height="144" style="width:260px" alt="Figure 44"><figcaption>Fig.&nbsp;44</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Un triángulo gordo: un octavo de la esfera.</strong> 
+En la esfera unitaria, sea $a$ el polo norte y $b,c$ puntos del ecuador separados por un cuarto de vuelta: los tres lados
+tienen longitud $\pi/2$. La mediana desde $a$ hasta el punto medio $x$ de $bc$ tiene longitud $\pi/2\approx1.571$. El triángulo
+de comparación plano es equilátero de lado $\pi/2$ (dibujado a la misma escala), y su mediana mide
+$\tfrac{\sqrt3}{2}\cdot\tfrac{\pi}{2}\approx1.360$. Como $1.571\ge1.360$, el triángulo es gordo.</p>
+<figure class="pic wr" id="fig:hyptri"><img src="figs_es/fig-hyptri.png" width="199" height="202" style="width:199px" alt="Figure 45"><figcaption>Fig.&nbsp;45</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Un triángulo delgado en el plano hiperbólico.</strong> 
+En el disco de Poincaré, toma el triángulo equilátero cuyos vértices están a distancia euclidiana $0.975$ del centro.
+Sus lados tienen longitud hiperbólica $8.45$ y su mediana $ax$ mide $4.92$, mientras que la mediana de comparación
+plana es $\tfrac{\sqrt3}{2}\cdot8.45\approx7.32$. Como $4.92\le7.32$, el triángulo es delgado. De hecho es muy delgado:
+cada lado corre cerca de los otros dos, y todo el triángulo se mantiene cerca del <em>trípode</em> gris, un árbol con tres
+ramas. Este es el punto de partida de la Sección&nbsp;<a href="#sec:hyp">10</a>.</p>
+<div class="cap" style="--cc:#B91C1C"><p class="chead"><span class="tag">Teorema&nbsp;22</span> <strong class="ctitle">Alexandrov coincide con Riemann</strong></p><p>Una variedad riemanniana suave y completa tiene curvatura $\le k$ en el sentido de Alexandrov si y solo si
+$K(v,w)\le k$ para todas las direcciones $v,w$; lo mismo vale con $\ge$.<sup class="fn"><a href="#fn8" id="fr8">8</a></sup>
+Así, la definición de Alexandrov realmente <em>es</em> la curvatura seccional, escrita solo con distancias.</p><div class="clr"></div></div>
+<figure class="pic wr" id="fig:cones"><img src="figs_es/fig-cones.png" width="215" height="123" style="width:215px" alt="Figure 46"><figcaption>Fig.&nbsp;46</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Espacios ásperos: conos.</strong> 
+La definición de Alexandrov también se aplica donde no hay plano tangente. Recorta una cuña de un disco de papel y pega los bordes:
+obtienes un cono. Un triángulo alrededor de su punta es gordo, así que la punta se comporta como un punto de curvatura positiva (toda la
+curvatura de la cuña que falta se concentra ahí). Si en cambio pegas una cuña extra, obtienes un cono ondulado, cuya
+punta se comporta como curvatura negativa.</p>
+<p>Los teoremas clásicos sobreviven en este contexto: todo espacio CAT$(0)$ se puede contraer de manera continua a un punto
+(Cartan–Hadamard), y curvatura $\ge k&gt;0$ obliga a que el diámetro sea $\le\pi/\sqrt k$ (Bonnet–Myers).</p>
+<ol class="fns"><li value="8" id="fn8">Para “$\le k$” ver M.&nbsp;Bridson y
+A.&nbsp;Haefliger, <em>Metric Spaces of Non-Positive Curvature</em>, Springer (1999), Teorema&nbsp;II.1A.6. Para “$\ge k$” (teorema de
+Toponogov) ver D.&nbsp;Burago, Yu.&nbsp;Burago y S.&nbsp;Ivanov, <em>A Course in Metric Geometry</em>, AMS (2001). <a href="#fr8" aria-label="back">↩</a></li></ol>
+
+</div>
+<div class="plate" id="m-plate">
+ <div class="ph"><h4>Patio de juegos de espacios modelo</h4><span>Arrastra los puntos. Elige la curvatura: plano hiperbólico (disco de Poincaré), plano euclidiano o esfera (proyección estereográfica).</span></div>
+ <div class="pbody">
+  <div class="fig"><canvas id="m-cv" aria-label="Espacio modelo con puntos arrastrables y geodésicas"></canvas></div>
+  <div class="ctl">
+   <div class="seg" id="m-k"><button data-k="-1" aria-pressed="true">K = −1</button><button data-k="0">K = 0</button><button data-k="1">K = +1</button></div>
+   <div class="seg" id="m-mode"><button data-m="tri" aria-pressed="true">Triángulo</button><button data-m="four">Cuatro puntos</button><button data-m="mid">Puntos medios</button></div>
+   <div id="m-s-w"><label for="m-s">Posición de $x$ en $bc$ <output id="m-so"></output></label><input id="m-s" type="range" min="0.05" max="0.95" step="0.01" value="0.5"></div>
+   <div class="read" id="m-read"></div>
+   <p class="hint" id="m-hint"></p>
+  </div>
+ </div>
+</div>
+<div class="col">
+
+
+<h2 id="sec:hyp">10&ensp;Espacios $\delta$-hiperbólicos: parecerse a un árbol visto de lejos</h2>
+<figure class="pic wr" id="fig:hypquad"><img src="figs_es/fig-hypquad.png" width="203" height="173" style="width:203px" alt="Figure 47"><figcaption>Fig.&nbsp;47</figcaption></figure>
+<p>En el plano hiperbólico, los polígonos grandes tienen lados que se pegan entre sí, como vimos para los triángulos. En el cuadrilátero de la
+Fig.&nbsp;<a href="#fig:hypquad">47</a> (disco de Poincaré, vértices cerca del borde) los dos lados largos miden $9.6$, y sin embargo en el
+medio están a solo $0.90$ de distancia: visto de lejos, el dibujo parece un <em>árbol</em>, un grafo sin ciclos (la “H”
+gris). La idea de Gromov es definir “curvatura negativa a gran escala” como
+<em>parecerse a un árbol, salvo un error acotado $\delta$</em>.</p>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>El juego de los cuatro puntos en un árbol.</strong> 
+Toma cuatro puntos $x,y,z,w$ en un árbol y forma las tres “sumas de pares”
+$d(x,y)+d(z,w)$, $d(x,z)+d(y,w)$ y $d(x,w)+d(y,z)$.
+Un emparejamiento evita el segmento central $m$; los otros dos lo usan dos veces cada uno y dan sumas <em>iguales</em> (Fig.&nbsp;<a href="#fig:tree">48</a>).
+Así, <strong>en un árbol, las dos sumas de pares más grandes son siempre iguales</strong>. Equivalentemente, para todo etiquetado,
+$d(w,x)+d(y,z)\le \max\big(d(w,y)+d(x,z),\ d(w,z)+d(x,y)\big)$.</p>
+<figure class="pic c" id="fig:tree"><img src="figs_es/fig-tree.png" width="440" height="109" style="width:440px" alt="Figure 48"><figcaption>Fig.&nbsp;48</figcaption></figure>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;23</span> <strong class="ctitle">Espacio $\delta$-hiperbólico</strong></p><figure class="pic wr inbox" id="fig:fattree"><img src="figs_es/fig-fattree.png" width="225" height="107" style="width:225px" alt="Figure 49"><figcaption>Fig.&nbsp;49</figcaption></figure>
+<p>Un espacio métrico es <strong>$\delta$-hiperbólico</strong> si, para todos los puntos $w,x,y,z$,
+$$ d(w,x)+d(y,z)\ \le\ \max\big(d(w,y)+d(x,z),\ d(w,z)+d(x,y)\big) + 2\delta . $$
+Cumple la regla del árbol salvo un error aditivo $2\delta$. Imagina un árbol engrosado en $\delta$:
+visto de lejos, el grosor no importa.</p><div class="clr"></div></div>
+<figure class="pic wr" id="fig:flatsquare"><img src="figs_es/fig-flatsquare.png" width="111" height="111" style="width:111px" alt="Figure 50"><figcaption>Fig.&nbsp;50</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>¿Quién es hiperbólico?</strong> 
+Los árboles, con $\delta=0$. El plano hiperbólico, con algún $\delta$ fijo menor que $1$ (sus triángulos son uniformemente delgados).
+Todo espacio acotado, con $\delta=\diam X$, ya que la definición ignora todo lo que pasa a pequeña escala.
+Pero <em>no</em> el plano euclidiano: para los vértices de un cuadrado de lado $L$ las sumas de pares son $2L$, $2L$ y $2\sqrt2L$, y la
+mayor supera a las otras dos en $(2\sqrt2-2)L$, que crece sin cota.</p>
+<p>A los matemáticos les encanta esta definición porque es <strong>robusta</strong>: estirar el espacio por un factor acotado lo mantiene
+hiperbólico. Esto la hace perfecta para los <em>grupos</em>, que se pueden dibujar como grafos (grafos de Cayley). Los grupos
+hiperbólicos se comportan como los grupos de simetrías de variedades con curvatura negativa, y en un sentido preciso “la mayoría”
+de los grupos son hiperbólicos.</p>
+
+
+<h2 id="sec:gas">11&ensp;Una motivación desde la física: tres modelos de un gas</h2>
+<p>Toma $n$ partículas libres en 3D, con $3n$ coordenadas de velocidad en total, y tres maneras de decir “energía promedio $E/n$”
+(Fig.&nbsp;<a href="#fig:gas">51</a>): <strong>energía exacta</strong>, $\sum v_i^2 = E$, una <strong>esfera</strong> de radio $\sqrt E$ en $\R^{3n}$;
+<strong>partículas independientes</strong>, cada $v_i$ aleatoria y gaussiana, es decir, todo $\R^{3n}$ con un <strong>peso gaussiano</strong>;
+<strong>lanzamientos de moneda</strong>, cada coordenada vale $0$ o un valor fijo, es decir, el <strong>cubo</strong> discreto $\{0,1\}^{3n}$.
+Para muchas partículas, los tres son macroscópicamente iguales. La esfera es el espacio clásico de curvatura positiva. ¿Tienen los
+otros dos también “curvatura positiva”? Queremos una noción de curvatura que pueda decir que sí en los tres casos.</p>
+<figure class="pic c" id="fig:gas"><img src="figs_es/fig-gas.png" width="390" height="143" style="width:390px" alt="Figure 51"><figcaption>Fig.&nbsp;51</figcaption></figure>
+<figure class="pic wr" id="fig:shell"><img src="figs_es/fig-shell.png" width="253" height="158" style="width:253px" alt="Figure 52"><figcaption>Fig.&nbsp;52</figcaption></figure>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>El espacio gaussiano parece una esfera.</strong> 
+Elige un vector gaussiano aleatorio en $\R^d$ y mira su longitud, dividida por $\sqrt d$. A medida que $d$ crece, casi toda la
+probabilidad se concentra en una capa delgada alrededor de $1$ (Fig.&nbsp;<a href="#fig:shell">52</a>): la nube gaussiana se concentra cerca de la esfera de
+radio $\sqrt d$. Una teoría más antigua (Bakry–Émery) ya le asigna curvatura positiva a la nube gaussiana, pero usa
+derivadas, así que no se adapta bien al cubo discreto. Las próximas secciones construyen una noción basada solo en
+<em>distancias</em> y en <em>mover masa de un lado a otro</em>.</p>
+
+</div>
+<div class="plate" id="g-plate">
+ <div class="ph"><h4>El espacio gaussiano parece una esfera</h4><span>Toma vectores gaussianos aleatorios en $\mathbb R^d$ y grafica sus largos divididos por $\sqrt d$.</span></div>
+ <div class="pbody">
+  <div class="fig" style="min-height:320px"><canvas id="g-cv" aria-label="Histograma de los largos de vectores gaussianos"></canvas></div>
+  <div class="ctl">
+   <label for="g-d">Dimensión $d$ <output id="g-do"></output></label><input id="g-d" type="range" min="0" max="2.7" step="0.01" value="1.5">
+   <div class="seg"><button class="btn" id="g-re">Nueva muestra</button></div>
+   <div class="read"><div><span>Muestras</span><b>3000</b></div><div><span>A menos de ±10% de la esfera</span><b id="g-in"></b></div></div>
+   <p class="hint">Al crecer $d$, casi todas las muestras quedan en una capa delgada de radio $\sqrt d$. La curva es la densidad exacta.</p>
+  </div>
+ </div>
+</div>
+<div class="col">
+
+
+<h2 id="sec:transport">12&ensp;El transporte de tierra: una distancia entre nubes de puntos</h2>
+<figure class="pic wr" id="fig:sand"><img src="figs_es/fig-sand.png" width="196" height="127" style="width:196px" alt="Figure 53"><figcaption>Fig.&nbsp;53</figcaption></figure>
+<p>¿Qué tan lejos están dos nubes de puntos? En la Fig.&nbsp;<a href="#fig:sand">53</a>, la nube azul $\mu_1$ tiene cuatro puntos $x_1,\dots,x_4$ y la
+nube roja $\mu_2$ tiene cinco puntos $y_1,\dots,y_5$; cada punto lleva una <em>masa</em> (el área de su disco), y cada nube
+tiene masa total $1$. Los puntos no se corresponden uno a uno, y las masas son distintas, así que no podemos simplemente medir
+“punto a punto”. La idea del <em>transporte de tierra</em>: piensa en cada nube como montones de arena, y busca la manera más barata
+de mover la arena de $\mu_1$ para que se convierta en $\mu_2$, si mover una masa $m$ una distancia $d$ cuesta $m\times d$.</p>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;24</span> <strong class="ctitle">Plan de transporte y distancia de transporte $W_1$</strong></p><figure class="pic wr inbox" id="fig:plan"><img src="figs_es/fig-plan.png" width="241" height="166" style="width:241px" alt="Figure 54"><figcaption>Fig.&nbsp;54</figcaption></figure>
+<p>Un <strong>plan de transporte</strong> $\xi$ indica cuánta masa $\xi(x,y)\ge0$ va desde cada punto $x$ de $\mu_1$ a cada punto $y$
+de $\mu_2$. Toda la masa debe salir y toda debe llegar:
+$$ \textstyle\sum_y \xi(x,y)=\mu_1(x),\qquad \sum_x \xi(x,y)=\mu_2(y). $$
+El costo del plan es $\sum_{x,y} d(x,y)\,\xi(x,y)$, y la <strong>distancia de transporte</strong> (o distancia de Wasserstein) es el
+costo del plan más barato:
+$$ W_1(\mu_1,\mu_2)=\min_{\text{planes }\xi}\ \textstyle\sum_{x,y} d(x,y)\,\xi(x,y). $$
+La Fig.&nbsp;<a href="#fig:plan">54</a> muestra el plan más barato para nuestras dos nubes, calculado por programación lineal (grosores de línea
+proporcionales a la masa movida): $W_1=3.171$. Para distribuciones continuas, las sumas se convierten en integrales.</p><div class="clr"></div></div>
+<figure class="pic wr" id="fig:table"><img src="figs_es/fig-table.png" width="268" height="162" style="width:268px" alt="Figure 55"><figcaption>Fig.&nbsp;55</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Notación</span> <strong>Un plan es una tabla.</strong> 
+Ayuda escribir un plan como una tabla (Fig.&nbsp;<a href="#fig:table">55</a>): una fila por cada punto $x_i$ de $\mu_1$, una columna por cada
+punto $y_j$ de $\mu_2$, y en cada celda la masa $\xi(x_i,y_j)$ movida de $x_i$ a $y_j$. Las reglas dicen que las
+<em>filas suman las masas de $\mu_1$</em> (barras azules) y las <em>columnas suman las masas de $\mu_2$</em> (barras rojas).
+Las celdas más oscuras llevan más masa; las celdas vacías no llevan nada.
+Aquí la masa $0.35$ de $x_1$ se reparte entre $y_1$ e $y_2$, y la masa $0.30$ de $y_2$ viene de $x_1$ y $x_3$.
+Encontrar el mejor plan es un <em>programa lineal</em>: minimizar un costo lineal sobre las tablas que cumplen estas reglas.
+Hay algoritmos rápidos para ello detrás de muchas aplicaciones en estadística, procesamiento de imágenes y aprendizaje automático.<sup class="fn"><a href="#fn9" id="fr9">9</a></sup></p>
+<figure class="pic wr" id="fig:emd"><img src="figs_es/fig-emd.png" width="206" height="205" style="width:206px" alt="Figure 56"><figcaption>Fig.&nbsp;56</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>En una recta, la arena nunca se cruza.</strong> 
+Sea $\mu_1$ con masa $\tfrac12$ en $1$ y en $2$, y $\mu_2$ con masa $\tfrac14$ en $5$ y $\tfrac34$ en $6$. En una recta,
+un plan óptimo nunca necesita caminos que se crucen: llena el destino de izquierda a derecha con la arena tomada de izquierda a derecha.
+Aquí $\tfrac14$ va $1\to5$, $\tfrac14$ va $1\to6$ y $\tfrac12$ va $2\to6$, con un costo de
+$\tfrac14\cdot4+\tfrac14\cdot5+\tfrac12\cdot4=4.25$. Hay una fórmula elegante: $W_1$ es el área entre las dos
+<em>funciones de distribución acumulada</em> $F_1(t)=\mu_1\big((-\infty,t]\big)$ y $F_2$ (en naranjo en la Fig.&nbsp;<a href="#fig:emd">56</a>),
+porque en cada $t$ exactamente $|F_1(t)-F_2(t)|$ de la masa tiene que cruzar el punto $t$.</p>
+<figure class="pic wr" id="fig:height"><img src="figs_es/fig-height.png" width="239" height="153" style="width:239px" alt="Figure 57"><figcaption>Fig.&nbsp;57</figcaption></figure>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>Certificar un plan con alturas.</strong> 
+Para mostrar que un plan es óptimo necesitamos una cota inferior para $W_1$, y las <em>alturas</em> nos dan una. Sea $f$ una función con
+pendiente a lo más $1$, es decir, <strong>1-Lipschitz</strong>: $|f(x)-f(y)|\le d(x,y)$. Mover una masa $m$ de $x$ a $y$ aumenta la altura
+total en $m\,(f(y)-f(x))\le m\,d(x,y)$, así que <em>todo</em> plan cuesta al menos la altura total ganada:
+$$ W_1(\mu_1,\mu_2)\ \ge\ \textstyle\sum_y f(y)\mu_2(y)-\sum_x f(x)\mu_1(x) . $$</p>
+<p>El teorema de <strong>dualidad de Kantorovich</strong> dice que la mejor $f$ da <em>exactamente</em> $W_1$. En la Fig.&nbsp;<a href="#fig:height">57</a>, las
+líneas verdes son las curvas de nivel de una tal $f$ óptima, calculada a partir del programa lineal: una línea cada $0.5$ de altura
+(valores abajo), y los números en los puntos dan el valor de $f$ ahí. Las flechas son el plan óptimo, con grosores
+proporcionales a la masa movida. A lo largo de cada flecha, las curvas de nivel se cruzan en ángulo recto y equiespaciadas: la
+altura aumenta a la tasa máxima, pendiente $1$, y la altura total ganada es $3.171$, igual al costo del plan.
+En la recta, $f(t)=t$ hace el trabajo: da $5.75-1.5=4.25$.</p>
+<ol class="fns"><li value="9" id="fn9">Una
+introducción clara, con muchas figuras, es G.&nbsp;Peyré y M.&nbsp;Cuturi, <em>Computational Optimal Transport</em>, Foundations and
+Trends in Machine Learning 11 (2019), 355–607. Para la teoría matemática, ver C.&nbsp;Villani, <em>Topics in Optimal
+Transportation</em>, AMS (2003). <a href="#fr9" aria-label="back">↩</a></li></ol>
+
+</div>
+<div class="plate" data-gadget="emd"></div>
+<div class="col">
+
+
+<h2 id="sec:coarse">13&ensp;Curvatura de Ricci gruesa: ¿están las bolas más cerca que sus centros?</h2>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;25</span> <strong class="ctitle">Curvatura de Ricci gruesa $\kappa(x,y)$</strong></p><figure class="pic wr inbox" id="fig:coarse"><img src="figs_es/fig-coarse.png" width="273" height="198" style="width:273px" alt="Figure 58"><figcaption>Fig.&nbsp;58</figcaption></figure>
+<p>Traslada el Teorema&nbsp;<a href="#cap:balls">14</a> de la Parte&nbsp;1, “las bolas pequeñas están más cerca que sus centros cuando $\Ric&gt;0$”: reemplaza la
+bola pequeña alrededor de $x$ por una distribución de masa $b_x$ alrededor de $x$, y la distancia promedio entre puntos emparejados por la
+distancia de transporte. Si cada punto $x$ de un espacio métrico lleva una medida de probabilidad $b_x$, la
+<strong>curvatura de Ricci gruesa</strong> a lo largo de $(x,y)$ es el número $\kappa(x,y)$ tal que
+$$ W_1(b_x,b_y) = \big(1-\kappa(x,y)\big)\,d(x,y) . $$
+$\kappa&gt;0$: las bolas están más cerca que sus centros; $\kappa=0$: igual de lejos (plano); $\kappa&lt;0$: más lejos.
+La elección habitual para $b_x$ es la distribución uniforme en la bola de radio $\varepsilon$ alrededor de $x$ (radio $1$ en un
+grafo). En una variedad riemanniana esto recupera la curvatura de Ricci:
+$\kappa(x,y) = \frac{\varepsilon^2\,\Ric(v)}{2(N+2)} + O(\varepsilon^3+\varepsilon^2 d(x,y))$.</p><div class="clr"></div></div>
+<p>La Fig.&nbsp;<a href="#fig:coarse">58</a> muestra esto en la esfera unitaria, vista desde arriba del punto medio de $x$ e $y$: $b_x$ (azul) y
+$b_y$ (rojo) son uniformes en discos de radio $\varepsilon=0.45$ alrededor de $x$ e $y$, a distancia $1.3$ ($70$ granos cada uno).
+Cada grano de $b_x$ se une con su pareja en $b_y$ bajo la rotación de la esfera que lleva $x$ a $y$, y el movimiento se
+colorea según su longitud dividida por $d(x,y)$: los granos de arriba y abajo de los discos se mueven menos (azul, hasta $0.90$),
+los granos sobre la línea $xy$ se mueven exactamente $d(x,y)$ (gris). Este plan mueve los granos en promedio $0.972\,d(x,y)$, así que
+$W_1\le0.972\,d(x,y)$; el mejor plan, calculado exactamente, da $W_1=0.970\,d(x,y)$, así que $\kappa\approx0.030&gt;0$, como
+debe ser en una esfera. La fórmula de arriba predice $\varepsilon^2/8\approx0.025$, su término principal.</p>
+<p>En los tres ejemplos de grafos que siguen, $b_x$ es uniforme en $x$ y sus vecinos (puntos azules y verdes) y
+$b_y$ es uniforme en $y$ y sus vecinos (rojos y verdes). Los puntos verdes pertenecen a ambas y no necesitan moverse.</p>
+<figure class="pic wr" id="fig:gcube"><img src="figs_es/fig-gcube.png" width="131" height="128" style="width:131px" alt="Figure 59"><figcaption>Fig.&nbsp;59</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>El cubo de cadenas de bits: curvatura positiva.</strong> 
+$X=\{0,1\}^N$: cadenas de $N$ bits, dos cadenas son vecinas si difieren en un bit. $b_x$ da masa $\tfrac1{N+1}$ a $x$ y a cada uno de
+sus $N$ vecinos. Para vecinos $x,y$: $x$ e $y$ están en ambas bolas y se quedan quietos; cada uno de los otros $N-1$ vecinos de
+$x$ se mueve un paso hacia el vecino correspondiente de $y$ (se cambia el mismo bit). El costo es $\tfrac{N-1}{N+1}$, así que
+$\kappa(x,y)=1-\tfrac{N-1}{N+1}=\frac{2}{N+1}&gt;0$ ($\tfrac12$ para $N=3$, como en el dibujo).</p>
+<figure class="pic wr" id="fig:ggrid"><img src="figs_es/fig-ggrid.png" width="133" height="100" style="width:133px" alt="Figure 60"><figcaption>Fig.&nbsp;60</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>La grilla: curvatura cero.</strong> 
+En la grilla $\mathbb Z^2$, la bola alrededor de $y$ es la bola alrededor de $x$ desplazada en un paso. Desplazar cada grano cuesta $1$,
+así que $W_1\le 1$. La altura $f(i,j)=i$ es 1-Lipschitz y muestra que $W_1\ge 1$. Por lo tanto $\kappa=0$: plano, como era de esperar.</p>
+<figure class="pic wr" id="fig:gtree"><img src="figs_es/fig-gtree.png" width="176" height="135" style="width:176px" alt="Figure 61"><figcaption>Fig.&nbsp;61</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Un árbol: curvatura negativa.</strong> 
+En el árbol donde cada vértice tiene 3 vecinos, $b_x$ tiene masa $\tfrac14$ en $x$, en $y$ y en los otros dos vecinos
+$a_1,a_2$ de $x$. Usa la altura $f=$ posición a lo largo de la recta que pasa por $x$ e $y$: $f(a_i)=-1$, $f(x)=0$, $f(y)=1$,
+$f(b_i)=2$. Entonces $\sum f\,b_y-\sum f\,b_x = \tfrac{0+1+2+2}{4}-\tfrac{-1-1+0+1}{4} = \tfrac32$,
+así que $W_1\ge\tfrac32$, y existe un plan de costo $\tfrac32$. Por lo tanto $\kappa=-\tfrac12&lt;0$: la ramificación separa las bolas.</p>
+<div class="cap" style="--cc:#475569"><p class="chead"><span class="tag">Pon a prueba tu intuición&nbsp;26</span></p><figure class="pic wr inbox" id="fig:parity"><img src="figs_es/fig-parity.png" width="116" height="139" style="width:116px" alt="Figure 62"><figcaption>Fig.&nbsp;62</figcaption></figure>
+<p>¿Por qué la medida $b_x$ debe incluir al propio $x$? Prueba con el cubo y $b_x$ uniforme solo en los $N$ vecinos.
+Pista: colorea las cadenas según la paridad de su número de 1s, como en el dibujo, y mira dónde viven $b_x$ y $b_y$.</p><div class="clr"></div></div>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>Los paseos aleatorios olvidan dónde partieron.</strong> 
+Una familia de medidas $(b_x)$ es lo mismo que un <em>paseo aleatorio</em>: desde $x$, salta a un punto aleatorio elegido con las
+probabilidades $b_x$. La curvatura de Ricci gruesa controla qué tan rápido un paseo así olvida su punto de partida. Echa a andar dos caminantes,
+uno en $x$ y otro en $y$. Como $W_1(b_x,b_y)\le(1-\kappa)\,d(x,y)$, podemos hacer que den sus pasos <em>juntos</em>
+(un “acoplamiento”) de modo que su distancia se reduzca en promedio por el factor $1-\kappa$ en cada paso, y por tanto por $(1-\kappa)^t$
+después de $t$ pasos. Cuando la distancia es $0$, los dos caminantes quedan juntos para siempre, y el paseo ha olvidado si
+partió en $x$ o en $y$.</p>
+<span id="fig:coupling"></span><span id="fig:coins"></span>
+<figure data-a="fig:coupling" data-a="fig:coins" class="pic c"><img src="figs_es/fig-coins.png" width="486" height="292" style="width:486px" alt="Figure "></figure>
+<p>Veamos un caso concreto. Un punto del cubo $\{0,1\}^{12}$ es una fila de 12 monedas (negro $=1$). Un paso del paseo:
+elegir una de las 12 monedas al azar y ponerla en cara o sello al azar. En la Fig.&nbsp;<a href="#fig:coins">63</a> los dos caminantes parten en
+esquinas opuestas (las 12 monedas difieren, marcos rojos) y en cada paso usan <em>la misma</em> moneda y <em>la misma</em>
+cara (marca azul). Una moneda que coincide una vez coincide para siempre, así que la distancia (número de monedas distintas, a la derecha) solo
+puede bajar. Una moneda distinta se elige con probabilidad $\tfrac1{12}$ en cada paso, así que aquí $\kappa=\tfrac1{12}$, y la
+distancia promedio después de $t$ pasos es exactamente $12(1-\tfrac1{12})^t$. La Fig.&nbsp;<a href="#fig:coupling">64</a> compara esta fórmula
+(rojo) con el promedio sobre $3000$ pares simulados de caminantes (puntos). Esta idea se usa para demostrar que los algoritmos
+de muestreo convergen rápidamente.</p>
+<figure class="pic wr" id="fig:conc"><img src="figs_es/fig-conc.png" width="222" height="178" style="width:222px" alt="Figure 65"><figcaption>Fig.&nbsp;65</figcaption></figure>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>Concentración de la medida.</strong> 
+Una segunda consecuencia de la curvatura positiva es que <em>las cantidades aleatorias se vuelven predecibles</em>. Lanza $N$ monedas: la
+fracción de caras está casi siempre cerca de $\tfrac12$, y mientras más grande es $N$, más agudo es el peak (Fig.&nbsp;<a href="#fig:conc">65</a>,
+las probabilidades exactas para $N=10$, $100$, $1000$). En el cubo, <em>cualquier</em> función que dependa solo un poco de cada
+moneda es casi constante de la misma manera. Lo mismo vale en esferas de dimensión alta y en variedades con $\Ric&gt;0$, y
+la curvatura de Ricci gruesa positiva explica todos estos casos con una sola demostración.</p>
+
+</div>
+<div class="plate" id="c-plate">
+ <div class="ph"><h4>Calcula κ en un grafo</h4><span>Toca un vértice para que sea $x$; toca uno de sus vecinos para que sea $y$. El transporte óptimo se resuelve exactamente.</span></div>
+ <div class="pbody">
+  <div class="fig"><canvas id="c-cv" aria-label="Grafo con dos bolas y flechas del transporte óptimo"></canvas></div>
+  <div class="ctl">
+   <div class="seg" id="c-g"><button data-g="cube" aria-pressed="true">Cubo {0,1}³</button><button data-g="grid">Grilla ℤ²</button><button data-g="tree">Árbol 3-regular</button><button data-g="cycle">Ciclo</button><button data-g="complete">Completo K₅</button></div>
+   <div class="read">
+    <div><span>Masa por punto de $b_x$</span><b id="c-m"></b></div>
+    <div><span>$W_1(b_x,b_y)$</span><b id="c-w"></b></div>
+    <div><span>$\kappa(x,y)=1-W_1/d(x,y)$</span><b id="c-k"></b></div>
+    <div class="verdict" id="c-v"></div>
+   </div>
+   <p class="hint">Azul: solo en $b_x$. Rojo: solo en $b_y$. Verde: en ambas, así que puede quedarse quieto. Las flechas muestran a dónde va la arena.</p>
+  </div>
+ </div>
+</div>
+<div class="plate" data-gadget="coins"></div>
+<div class="col">
+
+
+<h2 id="sec:entropy">14&ensp;Entropía y puntos medios: el enfoque de Lott–Sturm–Villani</h2>
+<p><span class="hd" style="--hc:#0E7490">Hecho clave</span> <strong>Los puntos medios se esparcen en curvatura positiva.</strong> 
+Toma dos discos $A_0$ (azul) y $A_1$ (rojo), con centros $c_0,c_1$ y radios $r_0,r_1$, y junta los
+<em>puntos medios</em> de todos los caminos más cortos desde un punto de $A_0$ hasta un punto de $A_1$ (verde). Hay una descripción exacta.
+El punto $m$ es el punto medio de un camino de $a$ a $b$ exactamente cuando $b$ es la imagen especular $\sigma_m(a)$ de $a$ a través de
+$m$ (sigue la geodésica desde $a$ pasando por $m$, por la misma longitud otra vez). Así, $m$ es un punto medio exactamente cuando la imagen
+especular de $A_0$, un disco de radio $r_0$ alrededor de $\sigma_m(c_0)$, intersecta a $A_1$:
+$$ d\big(\sigma_m(c_0),\,c_1\big)\ \le\ r_0+r_1 . $$
+En el plano $\sigma_m(c_0)=2m-c_0$, y esto es el disco de radio $\frac{r_0+r_1}2$ centrado a medio camino entre los centros.
+En la esfera unitaria se lee $2\,(m\cdot c_0)(m\cdot c_1)\ge\cos(r_0+r_1)+\cos d(c_0,c_1)$: el borde es una
+<em>cónica esférica</em>, donde la esfera corta a un cono cuadrático, parecida a una elipse estirada a lo largo de la línea de los
+centros. En el hiperboloide, el mismo razonamiento da una cónica hiperbólica. La Fig.&nbsp;<a href="#fig:mid">66</a> está dibujada a partir de estas
+fórmulas, en tres casos: (a) dos discos iguales, (b) un disco grande y uno pequeño con el mismo $r_0+r_1$, (c) dos discos iguales
+más separados (en la esfera: en polos opuestos). Los números son las áreas (discos; puntos medios).
+Como solo importa $r_0+r_1$, (a) y (b) tienen el mismo conjunto de puntos medios. En el <strong>plano</strong> su área es la de un disco de
+radio $\frac{r_0+r_1}2$. En la <strong>esfera</strong> es <em>mayor</em>; en el caso (c) es toda la banda de latitudes
+$|\phi|\le\frac{r_0+r_1}2$ alrededor del ecuador. En el <strong>hiperboloide</strong> es <em>menor</em>, y más aún cuando los discos
+están más separados.</p>
+<figure class="pic c" id="fig:mid"><img src="figs_es/fig-mid.png" width="508" height="330" style="width:508px" alt="Figure 66"><figcaption>Fig.&nbsp;66</figcaption></figure>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;27</span> <strong class="ctitle">Entropía relativa: un número que mide la concentración</strong></p><p>Para una distribución de probabilidad $A$ con densidad $\rho_A$ respecto de una medida de referencia $\mu$ (aquí: el área), la
+<strong>entropía relativa</strong> es
+$$ H(A\,|\,\mu)=\int \rho_A\,\log\rho_A\;d\mu\qquad\Big(\text{discreto: } \sum_i a_i\log\frac{a_i}{\mu_i}\Big). $$
+<strong>Menor entropía significa más esparcida.</strong> Por ejemplo, si $A$ es uniforme en una región de área $V$, entonces $\rho_A=1/V$
+ahí y $H=-\log V$: duplicar el área baja la entropía en $\log 2$.</p><div class="clr"></div></div>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;28</span> <strong class="ctitle">$W_2$ y medidas punto medio</strong></p><p>La distancia de transporte $L^2$ usa el costo al cuadrado:
+$W_2(\mu_1,\mu_2)=\sqrt{\min_\xi\sum d(x,y)^2\,\xi(x,y)}$. Una <strong>medida punto medio</strong> $A_{1/2}$ de $A_0,A_1$ es una con
+$W_2(A_0,A_{1/2})=W_2(A_{1/2},A_1)=\tfrac12W_2(A_0,A_1)$. Concretamente: mueve cada grano de $A_0$ hasta la mitad de su ruta en
+el plan óptimo hacia $A_1$. Más en general, mover cada grano la fracción $t$ de su ruta da $A_t$, la
+<em>interpolación por desplazamiento</em>.
+En la Fig.&nbsp;<a href="#fig:w2">67</a>, $A_0$ es un anillo de $160$ puntos y $A_1$ dos cúmulos; el plan óptimo (algunas rutas en gris)
+se calculó exactamente, y $A_{1/2}$ (verde) está a medio camino: el anillo se parte en dos y se desliza hacia los cúmulos.
+Esta manera de interpolar entre formas se usa para transformar gradualmente una imagen en otra.<sup class="fn"><a href="#fn10" id="fr10">10</a></sup></p>
+<figure class="pic c" id="fig:w2"><img src="figs_es/fig-w2.png" width="202" height="118" style="width:202px" alt="Figure 67"><figcaption>Fig.&nbsp;67</figcaption></figure><div class="clr"></div></div>
+<div class="cap" style="--cc:#15803D"><p class="chead"><span class="tag">Definición&nbsp;29</span> <strong class="ctitle">La condición CD$(K,\infty)$: la entropía es convexa</strong></p><figure class="pic wr inbox" id="fig:convex"><img src="figs_es/fig-convex.png" width="261" height="188" style="width:261px" alt="Figure 68"><figcaption>Fig.&nbsp;68</figcaption></figure>
+<p>$(X,d,\mu)$ tiene curvatura de Ricci $\ge K$ en este sentido si para todos $A_0,A_1$ existe una medida punto medio con
+$$ H(A_{1/2}|\mu)\ \le\ \tfrac12\big(H(A_0|\mu)+H(A_1|\mu)\big)-\tfrac K8\,W_2(A_0,A_1)^2 . $$
+En palabras: <em>a medio camino entre dos nubes de puntos, la nube está más esparcida que el promedio de los dos extremos</em>, con un bono
+controlado por $K$. Esta es la forma de punto medio de la convexidad, $f\big(\tfrac{a+b}{2}\big)\le\tfrac12\big(f(a)+f(b)\big)$,
+con el término extra $-\tfrac K8|a-b|^2$ que corresponde a $f''\ge K$.</p><div class="clr"></div></div>
+<p>La Fig.&nbsp;<a href="#fig:convex">68</a> verifica esto numéricamente. Toma dos discos iguales de radio $0.4$ a distancia $2.2$, como en el caso (a) de la
+Fig.&nbsp;<a href="#fig:mid">66</a>, en cada una de las tres geometrías. Llena $A_0$ con $900$ puntos aleatorios y sea $A_1$ su copia trasladada
+rígidamente al segundo disco. Calculamos el plan óptimo (distancias al cuadrado), movimos los puntos a lo largo de sus geodésicas
+para obtener $A_t$ para $t=0,0.1,\dots,1$, y estimamos la entropía de cada $A_t$ a partir de las distancias entre puntos
+cercanos.<sup class="fn"><a href="#fn11" id="fr11">11</a></sup> En el plano la entropía se mantiene
+constante (la nube solo se desliza). En la esfera la curva se hunde muy por debajo de la cuerda (segmentada): la nube se esparce en el
+camino, como mostraban las figuras de puntos medios, y la entropía es convexa. En el plano hiperbólico la curva se abomba por encima de la cuerda.
+La “línea recta” de $A_0$ a $A_1$ se obtiene <em>desplazando</em> arena a lo largo de geodésicas, de ahí el nombre
+<strong>convexidad por desplazamiento</strong>.</p>
+<figure class="pic wr" id="fig:flatballs"><img src="figs_es/fig-flatballs.png" width="172" height="47" style="width:172px" alt="Figure 69"><figcaption>Fig.&nbsp;69</figcaption></figure>
+<p><span class="hd" style="--hc:#7C3AED">Ejemplo</span> <strong>Prueba de cordura en el espacio plano.</strong> 
+En $\R^N$, sean $A_0$ y $A_1$ uniformes en dos bolas de radio $r$. El transporte óptimo es una traslación, así que $A_{1/2}$
+es uniforme en una bola de radio $r$ a medio camino. Las tres entropías son iguales ($=-\log\vol B_r$), así que la desigualdad
+se cumple con $K=0$ y no mejor: el espacio plano tiene curvatura de Ricci $0$.</p>
+<p>Lo que se gana con este enfoque: para variedades riemannianas, CD$(K,\infty)$ se cumple <em>exactamente</em> cuando $\Ric\ge K$; la condición
+sobrevive a límites de variedades, que pueden tener puntos singulares; y una versión refinada CD$(K,N)$ que también recuerda la
+dimensión recupera Bonnet–Myers y otras desigualdades clásicas, a menudo con constantes óptimas. Hay además un vínculo profundo
+con el flujo del calor: la ecuación del calor es el “descenso más empinado de la entropía” cuando las distancias entre distribuciones se miden
+con $W_2$ (Jordan, Kinderlehrer y Otto).</p>
+<figure class="pic wr" id="fig:nomid"><img src="figs_es/fig-nomid.png" width="107" height="56" style="width:107px" alt="Figure 70"><figcaption>Fig.&nbsp;70</figcaption></figure>
+<p><span class="hd" style="--hc:#A16207">Cuidado</span> <strong>Los espacios discretos son difíciles para este enfoque.</strong> 
+En un grafo, las geodésicas se ramifican y a menudo no existen puntos medios exactos: dos vecinos no tienen ningún punto a medio camino entre ellos.
+Existen arreglos, como puntos medios aproximados o una nueva distancia entre distribuciones (Maas, Erbar–Maas), pero es aquí donde
+la curvatura de Ricci gruesa es más simple.</p>
+<ol class="fns"><li value="10" id="fn10">N.&nbsp;Bonneel, M.&nbsp;van&nbsp;de&nbsp;Panne, S.&nbsp;Paris y
+W.&nbsp;Heidrich, <em>Displacement interpolation using Lagrangian mass transport</em>, ACM Trans. Graphics 30 (2011);
+J.&nbsp;Solomon et al., <em>Convolutional Wasserstein distances: efficient optimal transportation on geometric domains</em>,
+ACM Trans. Graphics 34 (2015). <a href="#fr10" aria-label="back">↩</a></li><li value="11" id="fn11">El estimador de Kozachenko–Leonenko: L.&nbsp;F.&nbsp;Kozachenko y N.&nbsp;N.&nbsp;Leonenko, <em>Sample estimate of the
+entropy of a random vector</em>, Problems of Information Transmission 23 (1987), 95–101. <a href="#fr11" aria-label="back">↩</a></li></ol>
+
+
+<h2 id="sec:summary">15&ensp;Resumen</h2>
+<div class="cap" style="--cc:#0F766E"><p class="chead"><span class="tag">Resumen&nbsp;30</span> <strong class="ctitle">Todas las curvaturas en una tabla</strong></p><div class="scroll"><table><tbody><tr><td><strong>curvatura</strong></td><td><strong>mide…</strong></td><td><strong>positiva significa…</strong></td></tr><tr><td>seccional $K(v,w)$</td><td>separación entre dos geodésicas paralelas</td><td>convergen (esfera)</td></tr><tr><td>Ricci $\Ric(v)$</td><td>promedio de $K$ sobre direcciones; cambio de volumen</td><td>bolas más cerca que los centros; los volúmenes se achican</td></tr><tr><td>Riemann $R(v,w)u$</td><td>rotación de un vector alrededor de un lazo pequeño</td><td>(un vector, no un número)</td></tr><tr><td>Alexandrov</td><td>triángulos vs. triángulos de comparación</td><td>triángulos gordos</td></tr><tr><td>$\delta$-hiperbólica</td><td>condición de los cuatro puntos, parecido a un árbol</td><td>(solo negativa, a gran escala)</td></tr><tr><td>Ricci gruesa $\kappa$</td><td>$W_1(b_x,b_y)$ vs. $d(x,y)$</td><td>los paseos aleatorios se acercan</td></tr><tr><td>CD$(K,\infty)$</td><td>convexidad de la entropía a lo largo del transporte</td><td>los puntos medios se esparcen</td></tr></tbody></table></div><div class="clr"></div></div>
+<p><strong>Las dos curvaturas de Ricci de la Parte 2, lado a lado.</strong></p>
+<div class="scroll"><table><tbody><tr><td></td><td><strong>Ricci gruesa</strong> $\kappa$</td><td><strong>Ricci entrópica</strong> CD$(K,\infty)$</td></tr><tr><td>idea</td><td>bolas más cerca que los centros</td><td>los puntos medios se esparcen</td></tr><tr><td>herramienta</td><td>$W_1$ entre bolas pequeñas</td><td>puntos medios para $W_2$ y entropía</td></tr><tr><td>espacios discretos</td><td>funciona directamente</td><td>requiere maquinaria adicional</td></tr><tr><td>¿requiere dimensión?</td><td>no</td><td>la versión CD$(K,N)$ la usa</td></tr><tr><td>constantes</td><td>pierde un factor numérico</td><td>a menudo óptimas</td></tr><tr><td>uso típico</td><td>paseos aleatorios, concentración</td><td>límites de variedades, desigualdades óptimas</td></tr></tbody></table></div>
+
+
+<h2 id="respuestas-a-pon-a-prueba-tu-intuici-n">Respuestas a “Pon a prueba tu intuición”</h2>
+<ol><li><strong>Lazo en el cilindro</strong> (Fig.&nbsp;<a href="#fig:cylloop">16</a>). No hay rotación. Al desenrollar el cilindro, la circunferencia se convierte en un segmento recto y el transporte
+paralelo es un deslizamiento ordinario. Esto encaja con $K=0$: (curvatura)$\times$(área) $=0$.</li><li><strong>$K$ en el origen</strong> (Fig.&nbsp;<a href="#fig:gauss3">24</a>). $z=x^2+3y^2$: $K=2\cdot6-0=12&gt;0$. $z=x^2-y^2$: $K=2\cdot(-2)=-4&lt;0$.
+$z=x^2$: $K=2\cdot0=0$. La última es un cilindro parabólico: se curva en una sola dirección y se puede desenrollar sobre el plano.</li><li><strong>$R$ en $\R^3$</strong> (Fig.&nbsp;<a href="#fig:flatR">34</a>). Cero. Ambas rutas dejan $u$ sin cambios, así que la diferencia es $0$: el espacio plano
+no tiene curvatura.</li><li><strong>Incluir $x$ en $b_x$</strong> (Fig.&nbsp;<a href="#fig:parity">62</a>). El cubo es bipartito: los vecinos de una cadena par son impares, y
+viceversa. Si $x$ es par, $b_x$ (solo vecinos) vive en cadenas impares y $b_y$ en cadenas pares. Entonces cada grano debe moverse una
+distancia impar, al menos $1$, así que $W_1=1$ y $\kappa=0$, lo que oculta la verdadera curvatura positiva. Incluir el centro (un paseo
+“perezoso”) arregla esto.</li></ol>
+
+
+<h2 id="referencias">Referencias</h2>
+<p>Estas notas siguen la estructura y la elección de temas de</p>
+<ul><li>Y.&nbsp;Ollivier, <em>A visual introduction to Riemannian curvatures and some discrete generalizations</em>, en
+<em>Analysis and Geometry of Metric Measure Spaces</em>, CRM Proceedings &amp; Lecture Notes 56, AMS (2013).</li></ul>
+<p>Otras referencias para puntos específicos se dan en notas al pie. Todas las figuras se dibujaron para estas notas; las superficies 3D,
+las geodésicas, los transportes paralelos, las figuras hiperbólicas, el cálculo de Bianchi, los planes de transporte, los conjuntos de puntos medios y
+las entropías se calcularon numéricamente (gen_figs.py, figs_v2.py, figs_v3.py, figs_v3b.py, figs_v4.py, figs_v4b.py).</p>
+</div></main>
+<footer class="band"><div class="col"><p>Los mismos apuntes en PDF: <a href="ver-la-curvatura.pdf">español</a>, <a href="seeing-curvature.pdf">English</a>. Los experimentos de los recuadros grises corren en tu navegador.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="app.js"></script>
+<script src="gadgets.js"></script>
+</body>
+</html>
