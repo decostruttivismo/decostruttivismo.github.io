@@ -400,8 +400,16 @@ footer.contact { background: var(--side); border-top: 0; color: rgba(255,255,255
   .masthead { background-image: none; }
   .masthead-inner { min-height: 0; padding-right: var(--gutter); text-align: center; align-items: center; }
 }
-/* name centred in the banner; the drawing stays whole on the right and shrinks so it never touches the text */
+/* Banner: drawing whole, sitting on the bottom edge. Wide screens: name centred, mirrored copy on the left */
+.masthead { background: #fff url(images/banner.svg) right 1.5rem bottom / auto 100% no-repeat; }
 @media (min-width: 1200px) {
   .masthead-inner { text-align: center; align-items: center; padding-right: var(--gutter); }
-  .masthead { background-size: min(calc((clamp(170px, 17vw, 300px) - 1.5rem) * 2.732), calc(50vw - 18rem)) auto; }
+  .masthead {
+    --bw: min(calc(clamp(170px, 17vw, 300px) * 2.732), calc(50vw - 18rem));
+    background-image: url(images/banner.svg), url(images/banner-mirror.svg);
+    background-position: right 1.5rem bottom, left 1.5rem bottom;
+    background-size: var(--bw) auto, var(--bw) auto;
+    background-repeat: no-repeat;
+  }
 }
+@media (max-width: 900px) { .masthead { background-image: none; } }
