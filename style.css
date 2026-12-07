@@ -400,3 +400,8 @@ footer.contact { background: var(--side); border-top: 0; color: rgba(255,255,255
   .masthead { background-image: none; }
   .masthead-inner { min-height: 0; padding-right: var(--gutter); text-align: center; align-items: center; }
 }
+/* name centred in the banner; the drawing stays whole on the right and shrinks so it never touches the text */
+@media (min-width: 1200px) {
+  .masthead-inner { text-align: center; align-items: center; padding-right: var(--gutter); }
+  .masthead { background-size: min(calc((clamp(170px, 17vw, 300px) - 1.5rem) * 2.732), calc(50vw - 18rem)) auto; }
+}
