@@ -390,3 +390,13 @@ footer.contact { background: var(--side); border-top: 0; color: rgba(255,255,255
 @media (max-width: 600px) {
   .masthead::before { background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 60%, rgba(255,255,255,0.3) 100%); }
 }
+
+/* Banner layout v2: whole drawing on the right, name on the left; no banner on phones */
+.masthead { background: #fff url(images/banner.svg) right 1.5rem center / auto calc(100% - 1.5rem) no-repeat; }
+.masthead::before { display: none; }
+.masthead-inner { text-align: left; align-items: flex-start; min-height: clamp(170px, 17vw, 300px); padding-right: calc(min(17vw, 300px) * 2.732 + 3rem); }
+.masthead .name, .masthead .affil { text-shadow: none; }
+@media (max-width: 900px) {
+  .masthead { background-image: none; }
+  .masthead-inner { min-height: 0; padding-right: var(--gutter); text-align: center; align-items: center; }
+}
