@@ -172,3 +172,11 @@ a.card{text-decoration:none;color:inherit;display:block;transition:transform .15
 a.card:hover{transform:translateY(-2px);border-color:var(--c)}
 .tent{display:inline-block;font:600 11.5px/1 var(--sans);padding:5px 8px;border-radius:999px;background:var(--b4);color:#3a2800;vertical-align:middle;margin-left:6px}
 .calc>.tag{color:#3a2800}
+/* red pequeña */
+.params{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.params .pp{display:flex;flex-direction:column;gap:2px;font:500 13px/1.2 var(--sans)}
+.params .pp span{display:flex;justify-content:space-between}
+.params .pp.axis{opacity:.45}
+.axsel{display:flex;gap:10px;align-items:center;font:500 14px/1 var(--sans)}
+.axsel select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--rule);background:#fff}
+.fig.sq{min-height:440px}

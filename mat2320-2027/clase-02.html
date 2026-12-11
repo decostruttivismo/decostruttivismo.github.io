@@ -58,6 +58,24 @@ $$f(x_k)-f^*\le\Big(1-\frac{\mu}{L}\Big)^k\big(f(x_0)-f^*\big).$$</p></div>
 <div class="cap prf"><span class="tag">Prueba (una línea)</span><p>$f(x_{k+1})-f^*\le f(x_k)-f^*-\frac1{2L}\|\nabla f(x_k)\|^2\le\big(1-\frac\mu L\big)\big(f(x_k)-f^*\big)$. $\square$</p></div>
 <div class="cap warn"><span class="tag">Pero las redes no son convexas</span><p>Estas cuentas explican el papel del paso y del condicionamiento; lo que pasa realmente en redes es tema de las clases 5, 6 y 24. Solo convexa (sin $\mu$): $f(x_k)-f^*\le\frac{L\|x_0-x^*\|^2}{2k}$ (Nesterov, <em>Lectures on Convex Optimization</em>).</p></div>
 
+<h3>Un paisaje de verdad</h3>
+<p>En una red de verdad el paisaje no es un valle. Aquí, una red con dos neuronas $\tanh$ ajusta 28 datos. Elige qué dos pesos van en los ejes, mueve los otros cuatro y mira cómo cambia el paisaje; haz clic para elegir dónde empieza el descenso. Observa la simetría $(w_1,b_1,v_1)\mapsto(-w_1,-b_1,-v_1)$ —la misma función, dos mínimos— y los valles donde el descenso se queda atrapado.</p>
+<div class="plate" id="mlp">
+ <div class="ph"><h4>Una red pequeña: $f(x)=v_1\tanh(w_1x+b_1)+v_2\tanh(w_2x+b_2)$</h4><span>pérdida $\tfrac1{2n}\sum_i(f(x_i)-y_i)^2$ sobre un corte de dos parámetros · azul oscuro = pérdida baja</span></div>
+ <div class="pbody">
+  <div class="fig sq"><canvas class="land"></canvas></div>
+  <div class="ctl">
+   <div style="height:120px;position:relative"><canvas class="fitc" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+   <div class="axsel">Ejes: <select class="ax" aria-label="eje horizontal"></select> × <select class="ay" aria-label="eje vertical"></select></div>
+   <div class="params"></div>
+   <label>Paso η <output class="eta"></output></label><input class="eta" type="range" min="0.05" max="3" step="0.05" value="0.6">
+   <div class="read"><div><span>pérdida inicial</span><b class="l0"></b></div><div><span>pérdida tras 300 pasos</span><b class="l1"></b></div></div>
+   <p class="verdict" style="margin:0;font-weight:600"></p>
+   <div class="seg"><button class="btn" data-act="teacher">Pesos originales</button><button class="btn" data-act="random">Pesos al azar</button></div>
+  </div>
+ </div>
+</div>
+
 <h2>3. Gradiente estocástico (SGD)</h2>
 <figure class="svgfig"><svg class="diagram" viewBox="0 0 640 200" role="img" aria-label="Pérdida en función de las épocas para GD y SGD">
 <g font-family="Inter,system-ui,sans-serif" font-size="12">
@@ -83,7 +101,7 @@ $$g=\frac1{|B|}\sum_{i\in B}\nabla\ell_i(\theta),\qquad \mathbb E[g]=\nabla\hat 
 <nav class="pager"><a href="clase-01.html">← Clase 1</a><a href="index.html">Programa del curso</a><a href="clase-03.html">Clase 3 →</a></nav>
 </div>
 </div>
-<script>document.addEventListener('DOMContentLoaded', () => { MAT.gdPlate(document.getElementById('gd')); });</script>
+<script>document.addEventListener('DOMContentLoaded', () => { MAT.gdPlate(document.getElementById('gd')); MAT.mlpPlate(document.getElementById('mlp')); });</script>
 <footer><div class="wrap">MAT2320 · Facultad de Matemáticas, Pontificia Universidad Católica de Chile · Profesor: <a href="../index.html">Mircea Petrache</a> · Programa tentativo, diciembre 2026.</div></footer>
 </body>
 </html>

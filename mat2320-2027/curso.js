@@ -246,3 +246,91 @@ MAT.gradPlate = function (root) {
   const resize = () => { S = MAT.fit(cv); draw(); };
   MAT.onResize(resize); resize();
 };
+
+// ---------------------------------------------------------------------------------------------
+// Red pequeña con tanh: f(x) = v1 tanh(w1 x + b1) + v2 tanh(w2 x + b2).
+// Se muestra la pérdida sobre un corte 2D del espacio de parámetros (dos parámetros en los ejes,
+// los otros cuatro fijos en los controles) y descenso de gradiente sobre esos dos parámetros.
+MAT.mlpPlate = function (root) {
+  const NAMES = ['w₁', 'b₁', 'v₁', 'w₂', 'b₂', 'v₂'];
+  const TEACHER = [2, 0, 1, 1.5, -1, -0.8];
+  const cv = root.querySelector('canvas.land'), cvF = root.querySelector('canvas.fitc');
+  const selX = root.querySelector('select.ax'), selY = root.querySelector('select.ay');
+  const sEta = root.querySelector('input.eta'), oEta = root.querySelector('output.eta');
+  const box = root.querySelector('.params');
+  const rL0 = root.querySelector('.l0'), rL1 = root.querySelector('.l1'), rV = root.querySelector('.verdict');
+  const R = MAT.rng(5), N = 28, XS = [], YS = [];
+  for (let i = 0; i < N; i++) { const x = -2.5 + 5 * i / (N - 1); XS.push(x); YS.push(net(TEACHER, x) + 0.04 * R.g()); }
+  let th = TEACHER.slice(), ax = 0, ay = 2, start = [-1.2, -2.6], S, SF, traj = [];
+  const LIM = 4;
+  function net(t, x) { return t[2] * Math.tanh(t[0] * x + t[1]) + t[5] * Math.tanh(t[3] * x + t[4]); }
+  function loss(t) { let s = 0; for (let i = 0; i < N; i++) { const r = net(t, XS[i]) - YS[i]; s += r * r; } return s / (2 * N); }
+  function grad(t) { const g = [0, 0, 0, 0, 0, 0];
+    for (let i = 0; i < N; i++) { const x = XS[i], t1 = Math.tanh(t[0] * x + t[1]), t2 = Math.tanh(t[3] * x + t[4]);
+      const r = (t[2] * t1 + t[5] * t2 - YS[i]) / N, d1 = r * t[2] * (1 - t1 * t1), d2 = r * t[5] * (1 - t2 * t2);
+      g[0] += d1 * x; g[1] += d1; g[2] += r * t1; g[3] += d2 * x; g[4] += d2; g[5] += r * t2; }
+    return g; }
+  // controles de los seis parámetros
+  const sl = NAMES.map((n, i) => { const d = document.createElement('label'); d.className = 'pp';
+    d.innerHTML = `<span>${n} <output></output></span><input type="range" min="${-LIM}" max="${LIM}" step="0.05">`; box.appendChild(d);
+    const inp = d.querySelector('input'); inp.addEventListener('input', () => { th[i] = +inp.value; update(); }); return { d, inp, out: d.querySelector('output') }; });
+  [selX, selY].forEach(s => NAMES.forEach((n, i) => s.add(new Option(n, i))));
+  selX.value = ax; selY.value = ay;
+  function syncSliders() { sl.forEach((s, i) => { const onAxis = i === ax || i === ay; s.inp.disabled = onAxis; s.d.classList.toggle('axis', onAxis);
+    s.inp.value = th[i]; s.out.textContent = onAxis ? 'eje' : th[i].toFixed(2); }); }
+  function runGD() { const eta = +sEta.value; let t = th.slice(); t[ax] = start[0]; t[ay] = start[1]; traj = [[t[ax], t[ay], loss(t)]];
+    for (let k = 0; k < 300; k++) { const g = grad(t); t[ax] -= eta * g[ax]; t[ay] -= eta * g[ay];
+      const L = loss(t); traj.push([t[ax], t[ay], L]); if (!isFinite(L) || Math.abs(t[ax]) > 50 || Math.abs(t[ay]) > 50) break; } }
+  // mapa de pérdida, calculado en una grilla y dibujado escalado
+  const G = 110, off = document.createElement('canvas'); off.width = off.height = G; const octx = off.getContext('2d');
+  function landscape() { const img = octx.createImageData(G, G), t = th.slice(), lo = -3, hi = 0.7, BANDS = 16;
+    const c0 = [29, 78, 216], c1 = [248, 250, 252];
+    for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
+      t[ax] = -LIM + 2 * LIM * (i + .5) / G; t[ay] = LIM - 2 * LIM * (j + .5) / G;
+      let u = (Math.log10(loss(t) + 1e-12) - lo) / (hi - lo); u = Math.max(0, Math.min(1, u));
+      u = Math.floor(u * BANDS) / BANDS; const a = Math.pow(u, 0.8), k = 4 * (j * G + i);
+      for (let c = 0; c < 3; c++) img.data[k + c] = c0[c] + (c1[c] - c0[c]) * a; img.data[k + 3] = 255; }
+    octx.putImageData(img, 0, 0); }
+  function drawLand() { const { ctx, w, h } = S; ctx.clearRect(0, 0, w, h);
+    const side = Math.min(w, h) - 34, ox = (w - side) / 2 + 10, oy = 8;
+    const X = v => ox + (v + LIM) / (2 * LIM) * side, Y = v => oy + (LIM - v) / (2 * LIM) * side;
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(off, ox, oy, side, side);
+    ctx.strokeStyle = 'rgba(16,19,26,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(0), oy); ctx.lineTo(X(0), oy + side); ctx.moveTo(ox, Y(0)); ctx.lineTo(ox + side, Y(0)); ctx.stroke();
+    ctx.font = '12px Inter,system-ui,sans-serif'; ctx.fillStyle = MAT.col.mute; ctx.textAlign = 'center';
+    ctx.fillText(NAMES[ax] + ' →', ox + side / 2, oy + side + 18); ctx.fillText('−4', ox + 6, oy + side + 18); ctx.fillText('4', ox + side - 4, oy + side + 18);
+    ctx.save(); ctx.translate(ox - 12, oy + side / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(NAMES[ay] + ' →', 0, 0); ctx.restore(); ctx.textAlign = 'left';
+    ctx.save(); ctx.beginPath(); ctx.rect(ox, oy, side, side); ctx.clip();
+    ctx.strokeStyle = MAT.col.b3; ctx.lineWidth = 2; ctx.beginPath();
+    traj.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke();
+    traj.forEach((p, i) => { if (i % 3 && i !== traj.length - 1) return; ctx.fillStyle = MAT.col.b3; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 2, 0, 7); ctx.fill(); });
+    const a = traj[0], b = traj[traj.length - 1];
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = MAT.col.b3; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(a[0]), Y(a[1]), 6, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = MAT.col.b4; ctx.strokeStyle = MAT.col.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(X(b[0]), Y(b[1]), 6, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.restore(); S.geom = { ox, oy, side }; }
+  function drawFit() { const { ctx, w, h } = SF; ctx.clearRect(0, 0, w, h);
+    const M = 1.25 * Math.max(...YS.map(Math.abs)), X = x => 8 + (x + 2.7) / 5.4 * (w - 16), Y = y => (h - 14) / 2 - y * ((h - 22) / (2 * M));
+    ctx.strokeStyle = MAT.col.rule; ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(w, Y(0)); ctx.stroke();
+    XS.forEach((x, i) => { ctx.fillStyle = MAT.col.ink; ctx.beginPath(); ctx.arc(X(x), Y(YS[i]), 2.6, 0, 7); ctx.fill(); });
+    const t = th.slice(), b = traj[traj.length - 1]; t[ax] = b[0]; t[ay] = b[1];
+    ctx.strokeStyle = MAT.col.b4; ctx.lineWidth = 2.4; ctx.beginPath();
+    for (let k = 0; k <= 120; k++) { const x = -2.7 + 5.4 * k / 120, y = Math.max(-1.6 * M, Math.min(1.6 * M, net(t, x))); k ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); } ctx.stroke();
+    ctx.font = '11px Inter,system-ui,sans-serif'; ctx.fillStyle = MAT.col.mute; ctx.fillText('datos (negro) y la red al final del descenso (mostaza)', 6, h - 6); }
+  function update(recompute = true) { oEta.textContent = (+sEta.value).toFixed(2); syncSliders(); if (recompute) landscape(); runGD(); drawLand(); drawFit();
+    const L0 = traj[0][2], L1 = traj[traj.length - 1][2];
+    rL0.textContent = L0.toExponential(1); rL1.textContent = isFinite(L1) ? L1.toExponential(1) : '∞';
+    const best = 0.0012;
+    rV.textContent = !isFinite(L1) || L1 > 10 * L0 ? 'diverge: baja el paso' : L1 < 3 * best ? 'llegó a un buen mínimo' : 'no ajusta los datos: mínimo malo, meseta, o este corte no tiene un buen mínimo';
+    rV.style.color = L1 < 3 * best ? MAT.col.b2 : MAT.col.b3; }
+  function setAxes() { let x = +selX.value, y = +selY.value; if (x === y) { y = (x + 2) % 6; selY.value = y; }
+    th[ax] = traj.length ? traj[traj.length - 1][0] : th[ax]; th[ay] = traj.length ? traj[traj.length - 1][1] : th[ay];
+    ax = x; ay = y; start = [th[ax], th[ay]]; update(); }
+  selX.addEventListener('change', setAxes); selY.addEventListener('change', setAxes);
+  sEta.addEventListener('input', () => update(false));
+  cv.addEventListener('click', ev => { const r = cv.getBoundingClientRect(), g = S.geom; const px = ev.clientX - r.left, py = ev.clientY - r.top;
+    if (px < g.ox || px > g.ox + g.side || py < g.oy || py > g.oy + g.side) return;
+    start = [-LIM + (px - g.ox) / g.side * 2 * LIM, LIM - (py - g.oy) / g.side * 2 * LIM]; update(false); });
+  root.querySelector('[data-act=teacher]').onclick = () => { th = TEACHER.slice(); start = [-1.2, -2.6]; update(); };
+  root.querySelector('[data-act=random]').onclick = () => { const Q = MAT.rng(Date.now() % 100000); th = th.map(() => Math.round(Q.g() * 1.5 / 0.05) * 0.05); update(); };
+  const resize = () => { S = MAT.fit(cv); SF = MAT.fit(cvF); update(); };
+  MAT.onResize(resize); resize();
+};
