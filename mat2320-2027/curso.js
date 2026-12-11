@@ -26,7 +26,7 @@ const MAT = (() => {
     const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
     return { ctx, w: r.width, h: r.height };
   }
-  const col = { b1: '#1d4ed8', b2: '#15803d', b3: '#b91c1c', b4: '#e0a526', b5: '#6d28d9', ink: '#10131a', mute: '#5b6170', rule: '#dfe2e8' };
+  const col = { b1: '#1d4ed8', b2: '#15803D', b3: '#B91C1C', b4: '#e0a526', b5: '#7C3AED', ink: '#111', mute: '#6b6b6b', rule: '#d9d9d9' };
   function onResize(fn) { let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fn, 120); }); }
   return { rng, moons, fit, col, onResize };
 })();
@@ -328,7 +328,7 @@ MAT.mlpPlate = function (root) {
       ctx.fillStyle = isAx >= 0 ? '#fff' : c; ctx.textAlign = 'center'; ctx.fillText(txt, m.x, m.y + 4); ctx.textAlign = 'left'; e.m = m; });
     // nodos de entrada
     const node = (P, r, label, fill) => { ctx.fillStyle = fill; ctx.strokeStyle = MAT.col.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(P.x, P.y, r, 0, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = MAT.col.ink; ctx.font = 'italic 17px "LM Roman",Georgia,serif'; ctx.textAlign = 'center'; ctx.fillText(label, P.x, P.y + 5); ctx.textAlign = 'left'; };
+      ctx.fillStyle = MAT.col.ink; ctx.font = 'italic 17px Literata,Georgia,serif'; ctx.textAlign = 'center'; ctx.fillText(label, P.x, P.y + 5); ctx.textAlign = 'left'; };
     node(L.X0, 18, 'x', '#eef2ff'); node(L.B, 16, '1', '#f5f6f8');
     // neuronas ocultas con su gráfico tanh(w x + b)
     [[L.H1, 0, 1], [L.H2, 3, 4]].forEach(([P, iw, ib], k) => { ctx.fillStyle = '#fff'; ctx.strokeStyle = MAT.col.ink; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(P.x, P.y, L.r, 0, 7); ctx.fill(); ctx.stroke();
@@ -345,7 +345,7 @@ MAT.mlpPlate = function (root) {
     ctx.save(); ctx.beginPath(); ctx.rect(bx, by, L.ow, L.oh); ctx.clip();
     ctx.strokeStyle = MAT.col.b4; ctx.lineWidth = 3; ctx.beginPath();
     for (let j = 0; j <= 100; j++) { const x = -2.7 + 5.4 * j / 100, px = PX(x), py = PY(net(t, x)); j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); ctx.restore();
-    ctx.font = 'italic 15px "LM Roman",Georgia,serif'; ctx.fillStyle = MAT.col.ink; ctx.fillText('f(x)', bx + 8, by + 18);
+    ctx.font = 'italic 15px Literata,Georgia,serif'; ctx.fillStyle = MAT.col.ink; ctx.fillText('f(x)', bx + 8, by + 18);
     ctx.font = '11px Inter,system-ui,sans-serif'; ctx.fillStyle = MAT.col.mute; ctx.textAlign = 'center'; ctx.fillText('salida: datos y la red', L.O.x, by + L.oh + 14); ctx.textAlign = 'left'; }
 
   function readouts() { const L0 = traj[0][2], L1 = traj[traj.length - 1][2];
