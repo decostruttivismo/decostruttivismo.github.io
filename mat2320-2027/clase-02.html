@@ -59,20 +59,21 @@ $$f(x_k)-f^*\le\Big(1-\frac{\mu}{L}\Big)^k\big(f(x_0)-f^*\big).$$</p></div>
 <div class="cap warn"><span class="tag">Pero las redes no son convexas</span><p>Estas cuentas explican el papel del paso y del condicionamiento; lo que pasa realmente en redes es tema de las clases 5, 6 y 24. Solo convexa (sin $\mu$): $f(x_k)-f^*\le\frac{L\|x_0-x^*\|^2}{2k}$ (Nesterov, <em>Lectures on Convex Optimization</em>).</p></div>
 
 <h3>Un paisaje de verdad</h3>
-<p>En una red de verdad el paisaje no es un valle. Aquí, una red con dos neuronas $\tanh$ ajusta 28 datos. Elige qué dos pesos van en los ejes, mueve los otros cuatro y mira cómo cambia el paisaje; haz clic para elegir dónde empieza el descenso. Observa la simetría $(w_1,b_1,v_1)\mapsto(-w_1,-b_1,-v_1)$ —la misma función, dos mínimos— y los valles donde el descenso se queda atrapado.</p>
-<div class="plate" id="mlp">
- <div class="ph"><h4>Una red pequeña: $f(x)=v_1\tanh(w_1x+b_1)+v_2\tanh(w_2x+b_2)$</h4><span>pérdida $\tfrac1{2n}\sum_i(f(x_i)-y_i)^2$ sobre un corte de dos parámetros · azul oscuro = pérdida baja</span></div>
- <div class="pbody">
-  <div class="fig sq"><canvas class="land"></canvas></div>
-  <div class="ctl">
-   <div style="height:120px;position:relative"><canvas class="fitc" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
-   <div class="axsel">Ejes: <select class="ax" aria-label="eje horizontal"></select> × <select class="ay" aria-label="eje vertical"></select></div>
-   <div class="params"></div>
-   <label>Paso η <output class="eta"></output></label><input class="eta" type="range" min="0.05" max="3" step="0.05" value="0.6">
-   <div class="read"><div><span>pérdida inicial</span><b class="l0"></b></div><div><span>pérdida tras 300 pasos</span><b class="l1"></b></div></div>
-   <p class="verdict" style="margin:0;font-weight:600"></p>
-   <div class="seg"><button class="btn" data-act="teacher">Pesos originales</button><button class="btn" data-act="random">Pesos al azar</button></div>
-  </div>
+<p>En una red de verdad el paisaje no es un valle. Aquí una red con dos neuronas $\tanh$ ajusta 28 datos. El mapa muestra la pérdida al mover dos pesos (azul oscuro = baja); cambiar cualquier otro peso cambia el paisaje entero. Busca la simetría $(w_1,b_1,v_1)\mapsto(-w_1,-b_1,-v_1)$ —la misma función, dos mínimos— y los valles donde el descenso se queda atrapado.</p>
+<div class="plate wide" id="mlp">
+ <div class="ph"><h4>Una red pequeña aprendiendo</h4><span>$f(x)=v_1\tanh(w_1x+b_1)+v_2\tanh(w_2x+b_2)$ · pérdida $\tfrac1{2n}\sum_i(f(x_i)-y_i)^2$</span></div>
+ <div class="howto"><span><b>Arrastra una conexión</b> hacia arriba o abajo para cambiar su peso (o usa la rueda).</span><span><b>Haz clic en una conexión</b> para ponerla en un eje del mapa.</span><span><b>Haz clic o arrastra en el mapa</b> para elegir desde dónde parte el descenso.</span></div>
+ <div class="mlpbody">
+  <div class="fig"><canvas class="land" aria-label="Mapa de la pérdida en función de dos pesos"></canvas></div>
+  <div class="fig"><canvas class="net" aria-label="Diagrama de la red: entrada, dos neuronas tanh y salida"></canvas></div>
+ </div>
+ <div class="mlpfoot">
+  <button class="btn play" data-act="play">▶ Ver aprender a la red</button>
+  <span class="chips">paso η <button data-eta="0.1" aria-pressed="false">0.1</button><button data-eta="0.6" aria-pressed="true">0.6</button><button data-eta="2" aria-pressed="false">2</button><button data-eta="6" aria-pressed="false">6</button></span>
+  <span class="stat">pérdida: <b class="l0"></b> → <b class="l1"></b></span>
+  <span class="stat">mostrando: <b class="showing"></b></span>
+  <span class="chips"><button data-act="teacher">Pesos originales</button><button data-act="random">Pesos al azar</button></span>
+  <p class="verdict"></p>
  </div>
 </div>
 
