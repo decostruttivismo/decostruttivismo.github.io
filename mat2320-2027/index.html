@@ -13,73 +13,60 @@
 <script defer src="curso.js"></script>
 </head>
 <body>
+<header class="top"><div class="in"><a class="brand" href="index.html"><b>MAT2320</b> · 2027-1</a><nav aria-label="Páginas del curso"><a href="index.html" aria-current="page">El curso</a><a href="clases.html">Programa de clases</a><span class="sep">Clases ejemplo</span><a href="clase-01.html">Clase 1</a><a href="clase-02.html">Clase 2</a><a href="clase-03.html">Clase 3</a></nav></div></header>
 
 <div class="wrap">
-<section class="hero">
- <div>
-  <p class="kicker">MAT2320 · Curso optativo · Facultad de Matemáticas UC · 2027-1</p>
-  <h1>Métodos matemáticos para aprendizaje profundo</h1>
-  <p class="lede">Qué matemática hay detrás de los sistemas de IA actuales, qué se sabe demostrar sobre ellos y cómo ponerlo a prueba con experimentos.</p>
-  <div class="meta"><a class="pill" href="#idea">Prerrequisitos: Álgebra Lineal, Cálculo 2, Probabilidades</a><a class="pill" href="#semana">Presentas teoría y código</a><a class="pill" href="#clases">28 clases, 4 bloques</a></div>
+<section class="hero2">
+ <p class="kicker">Curso optativo · Facultad de Matemáticas UC · 2027-1</p>
+ <h1>Métodos matemáticos para aprendizaje profundo</h1>
+ <p class="lede">La matemática detrás de los sistemas de IA actuales, puesta a prueba con experimentos.</p>
+ <div class="intro">
+  <ul class="pts">
+   <li class="c1"><b class="k">∑</b><strong>Matemática.</strong> Cada tema por la matemática que lo sostiene: optimización, simetrías, sistemas dinámicos, probabilidad, teoría del aprendizaje.</li>
+   <li class="c2"><b class="k">&lt;/&gt;</b><strong>Código.</strong> Cada semana un experimento en Colab, escrito con ayuda de IA. Se evalúa entenderlo, no programarlo.</li>
+   <li class="c3"><b class="k">◆</b><strong>Temas.</strong> Descenso de gradiente, arquitecturas, transformers, difusión, LLMs, razonamiento, límites de la teoría.</li>
+   <li class="c4"><b class="k">✓</b><strong>Prerrequisitos.</strong> Álgebra Lineal, Cálculo 2, Probabilidades. No hace falta saber programar.</li>
+  </ul>
+  <figure style="margin:0">
+   <canvas id="hero" aria-label="Animación: puntos que viajan desde una nube gaussiana hasta dos medias lunas"></canvas>
+   <figcaption class="small" style="margin-top:6px">Ruido que se convierte en datos: $x_t=(1-t)\,x_0+t\,x_1$ (flow matching, clase 15). <span id="tlab" style="float:right;font-variant-numeric:tabular-nums"></span></figcaption>
+  </figure>
  </div>
- <figure style="margin:0">
-  <canvas id="hero" aria-label="Animación: puntos que viajan desde una nube gaussiana hasta dos medias lunas"></canvas>
-  <figcaption class="small" style="margin-top:6px">Cada punto viaja en línea recta de una nube gaussiana hacia un punto de los datos: $x_t=(1-t)\,x_0+t\,x_1$. Aprender un campo que produzca este movimiento es <em>flow matching</em> (clase 15). <span id="tlab" style="float:right;font-variant-numeric:tabular-nums"></span></figcaption>
- </figure>
-</section>
-</div>
-
-<nav class="scroll" aria-label="Secciones"><a href="#idea">La idea</a><a href="#pilares">Cuatro pilares</a><a href="#bloques">Bloques</a><a href="#semana">Cómo se trabaja</a><a href="#pruebalo">Pruébalo</a><a href="#clases">Clases</a><a href="#evaluacion">Evaluación</a></nav>
-
-<div class="wrap">
-<section id="idea" class="col">
-<h2>La idea</h2>
-<p>Cada tema se presenta por la matemática que lo sostiene —optimización, simetrías, sistemas dinámicos, transporte y probabilidad, teoría del aprendizaje— y se pone a prueba con un experimento de código.</p>
-<div class="cap idea"><span class="tag">Sin miedo al código</span><p>No hace falta saber programar. El código se escribe con ayuda de IA (Claude u otra); lo que se evalúa es <strong>entenderlo, predecir qué va a pasar e interpretar lo que pasó</strong>.</p></div>
-<div class="cap def"><span class="tag">Al final del curso</span><ul>
-<li>Entiendes cómo se construye y entrena una red neuronal, y cómo aparece en Python.</li>
-<li>Sabes explicar un modelo de lenguaje moderno, de la tokenización al entrenamiento con refuerzo.</li>
-<li>Conoces la matemática de las arquitecturas (simetrías, dinámica) y de los modelos generativos (flujos, difusión, cadenas de Markov).</li>
-<li>Sabes qué garantiza la teoría del aprendizaje y qué fenómenos todavía no explica.</li>
-<li>Sabes diseñar un experimento para poner a prueba una afirmación, y defender lo que encontraste.</li></ul></div>
 </section>
 
-<section id="pilares">
-<h2 class="col">Cuatro pilares, cuatro fórmulas</h2>
-<p class="col">Todo sistema de aprendizaje tiene estas cuatro piezas. El curso es, en buena parte, matemática sobre cada una.</p>
-<div class="grid g4" style="margin-top:16px">
- <div class="card c1"><span class="num">1 · Datos</span><div class="f">$(x_i,y_i)\sim P$</div><p>Ejemplos independientes de una distribución que no conocemos.</p></div>
- <div class="card c2"><span class="num">2 · Modelo</span><div class="f">$f_\theta=g_D\circ\cdots\circ g_1$</div><p>Capas $g_\ell(h)=\phi(W_\ell h+b_\ell)$: álgebra lineal y una no linealidad.</p></div>
- <div class="card c3"><span class="num">3 · Pérdida</span><div class="f">$\hat R(\theta)=\frac1n\sum_i \ell(f_\theta(x_i),y_i)$</div><p>Cuánto se equivoca el modelo en los datos.</p></div>
- <div class="card c4"><span class="num">4 · Optimizador</span><div class="f">$\theta\leftarrow\theta-\eta\,\nabla\hat R(\theta)$</div><p>Bajar por la pendiente, con un paso $\eta$.</p></div>
+<section id="ejemplos">
+<h2>Clases ejemplo <span class="tent">tentativas</span></h2>
+<p>Las tres primeras clases ya están preparadas como muestra: notas, figuras interactivas y notebook.</p>
+<div class="grid g3" style="margin-top:14px">
+ <a class="card c1" href="clase-01.html"><span class="num">Clase 1</span><h3>Panorama</h3><div class="f">$w\leftarrow w+y_i\,x_i$</div><p>El perceptrón en vivo y el teorema de Novikoff.</p></a>
+ <a class="card c1" href="clase-02.html"><span class="num">Clase 2</span><h3>Descenso de gradiente</h3><div class="f">$\big(1-\mu/L\big)^k$</div><p>Por qué converge, y qué tan rápido.</p></a>
+ <a class="card c1" href="clase-03.html"><span class="num">Clase 3</span><h3>Backpropagation</h3><div class="f">$\bar v_j=\sum_k \bar v_k\,\partial v_k/\partial v_j$</div><p>Gradientes baratos, y cuándo se desvanecen.</p></a>
 </div>
-<div class="col"><div class="cap big"><span class="tag">Las preguntas del curso</span><p>¿Qué funciones puede representar el modelo? <em>(aproximación)</em> · ¿Encuentra el optimizador un buen $\theta$? <em>(optimización)</em> · ¿Equivocarse poco en los datos implica equivocarse poco en datos nuevos? <em>(generalización)</em> · ¿Por qué ciertas arquitecturas funcionan mejor? <em>(simetrías, sesgos inductivos)</em></p></div></div>
 </section>
 
 <section id="bloques">
-<h2 class="col">Cuatro bloques</h2>
-<div class="grid g4" style="margin-top:16px">
- <div class="card c1"><span class="num">Bloque 1 · clases 1–6</span><svg class="icon" viewBox="0 0 72 48"><g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"><ellipse cx="36" cy="24" rx="32" ry="10"/><ellipse cx="36" cy="24" rx="22" ry="7"/><ellipse cx="36" cy="24" rx="11" ry="3.5"/></g><polyline points="8,10 20,36 26,14 31,31 34,20 36,24" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="8" cy="10" r="3" fill="#b91c1c"/></svg><h3>Aprender es optimizar</h3><div class="f">$\theta_{k+1}=\theta_k-\eta\,\nabla\hat R(\theta_k)$</div><p>Descenso de gradiente, backprop, Adam y Muon, leyes de escalamiento, generalización.</p></div>
- <div class="card c2"><span class="num">Bloque 2 · clases 7–13</span><svg class="icon" viewBox="0 0 72 48"><g fill="none" stroke="#15803d" stroke-width="2"><polygon points="36,6 52,34 20,34"/><polygon points="36,42 20,14 52,14" opacity=".4"/></g><circle cx="36" cy="24" r="2.5" fill="#10131a"/><path d="M58 10 a14 14 0 0 1 4 16" fill="none" stroke="#10131a" stroke-width="1.4" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#10131a"/></marker></defs></svg><h3>Simetría y dinámica</h3><div class="f">$f(g\cdot x)=g\cdot f(x)$</div><p>CNN, grupos y equivarianza, grafos, transformers como sistemas de partículas, modelos de lenguaje.</p></div>
- <div class="card c3"><span class="num">Bloque 3 · clases 14–19</span><svg class="icon" viewBox="0 0 72 48"><g fill="#5b6170" opacity=".7"><circle cx="10" cy="20" r="2"/><circle cx="14" cy="28" r="2"/><circle cx="8" cy="30" r="2"/><circle cx="16" cy="18" r="2"/><circle cx="12" cy="24" r="2"/></g><g stroke="#b91c1c" stroke-width="1" opacity=".5"><line x1="16" y1="18" x2="54" y2="10"/><line x1="12" y1="24" x2="58" y2="14"/><line x1="14" y1="28" x2="52" y2="38"/><line x1="8" y1="30" x2="60" y2="36"/></g><g fill="#b91c1c"><circle cx="54" cy="10" r="2.4"/><circle cx="58" cy="14" r="2.4"/><circle cx="62" cy="11" r="2.4"/></g><g fill="#1d4ed8"><circle cx="52" cy="38" r="2.4"/><circle cx="60" cy="36" r="2.4"/><circle cx="56" cy="41" r="2.4"/></g></svg><h3>Generar</h3><div class="f">$\partial_t p_t+\nabla\!\cdot(p_t u_t)=0$</div><p>VAE, flow matching, difusión, difusión discreta y LLMs de difusión, AlphaFold 3.</p></div>
- <div class="card c4"><span class="num">Bloque 4 · clases 20–26</span><svg class="icon" viewBox="0 0 72 48"><g fill="#fff" stroke="#b45309" stroke-width="1.6"><rect x="3" y="16" width="14" height="14" rx="3"/><rect x="20" y="16" width="14" height="14" rx="3"/><rect x="37" y="16" width="14" height="14" rx="3"/></g><rect x="54" y="16" width="14" height="14" rx="3" fill="#b45309"/><text x="61" y="27" font-size="10" text-anchor="middle" fill="#fff" font-family="sans-serif">?</text><path d="M10 12 C 30 0, 45 0, 61 12" fill="none" stroke="#10131a" stroke-width="1" opacity=".5"/></svg><h3>Razonar y sus límites</h3><div class="f">$p(x_{1:L})=\prod_l p(x_l\mid x_{&lt;l})$</div><p>Aprendizaje en contexto, refuerzo y razonamiento, interpretabilidad, teoría, IA para matemáticas.</p></div>
+<h2>Cuatro bloques</h2>
+<div class="grid g4" style="margin-top:14px">
+ <div class="card c1"><span class="num">Bloque 1 · clases 1–6</span><svg class="icon" viewBox="0 0 72 48"><g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"><ellipse cx="36" cy="24" rx="32" ry="10"/><ellipse cx="36" cy="24" rx="22" ry="7"/><ellipse cx="36" cy="24" rx="11" ry="3.5"/></g><polyline points="8,10 20,36 26,14 31,31 34,20 36,24" fill="none" stroke="#1d4ed8" stroke-width="2"/><circle cx="8" cy="10" r="3" fill="#b91c1c"/></svg><h3>Aprender es optimizar</h3><div class="f">$\theta_{k+1}=\theta_k-\eta\,\nabla\hat R(\theta_k)$</div><p>Gradiente, backprop, Adam y Muon, escalamiento, generalización.</p></div>
+ <div class="card c2"><span class="num">Bloque 2 · clases 7–13</span><svg class="icon" viewBox="0 0 72 48"><g fill="none" stroke="#15803d" stroke-width="2"><polygon points="36,6 52,34 20,34"/><polygon points="36,42 20,14 52,14" opacity=".4"/></g><circle cx="36" cy="24" r="2.5" fill="#10131a"/><path d="M58 10 a14 14 0 0 1 4 16" fill="none" stroke="#10131a" stroke-width="1.4" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#10131a"/></marker></defs></svg><h3>Simetría y dinámica</h3><div class="f">$f(g\cdot x)=g\cdot f(x)$</div><p>CNN, equivarianza, grafos, transformers, modelos de lenguaje.</p></div>
+ <div class="card c3"><span class="num">Bloque 3 · clases 14–19</span><svg class="icon" viewBox="0 0 72 48"><g fill="#5b6170" opacity=".7"><circle cx="10" cy="20" r="2"/><circle cx="14" cy="28" r="2"/><circle cx="8" cy="30" r="2"/><circle cx="16" cy="18" r="2"/><circle cx="12" cy="24" r="2"/></g><g stroke="#b91c1c" stroke-width="1" opacity=".5"><line x1="16" y1="18" x2="54" y2="10"/><line x1="12" y1="24" x2="58" y2="14"/><line x1="14" y1="28" x2="52" y2="38"/><line x1="8" y1="30" x2="60" y2="36"/></g><g fill="#b91c1c"><circle cx="54" cy="10" r="2.4"/><circle cx="58" cy="14" r="2.4"/><circle cx="62" cy="11" r="2.4"/></g><g fill="#1d4ed8"><circle cx="52" cy="38" r="2.4"/><circle cx="60" cy="36" r="2.4"/><circle cx="56" cy="41" r="2.4"/></g></svg><h3>Generar</h3><div class="f">$\partial_t p_t+\nabla\!\cdot(p_t u_t)=0$</div><p>VAE, flow matching, difusión continua y discreta, LLMs de difusión.</p></div>
+ <div class="card c4"><span class="num">Bloque 4 · clases 20–26</span><svg class="icon" viewBox="0 0 72 48"><g fill="#fff" stroke="#e0a526" stroke-width="1.6"><rect x="3" y="16" width="14" height="14" rx="3"/><rect x="20" y="16" width="14" height="14" rx="3"/><rect x="37" y="16" width="14" height="14" rx="3"/></g><rect x="54" y="16" width="14" height="14" rx="3" fill="#e0a526"/><text x="61" y="27" font-size="10" text-anchor="middle" fill="#fff" font-family="sans-serif">?</text><path d="M10 12 C 30 0, 45 0, 61 12" fill="none" stroke="#10131a" stroke-width="1" opacity=".5"/></svg><h3>Razonar y sus límites</h3><div class="f">$p(x_{1:L})=\prod_l p(x_l\mid x_{&lt;l})$</div><p>Aprendizaje en contexto, refuerzo, interpretabilidad, teoría, IA para matemáticas.</p></div>
 </div>
+<p style="margin-top:14px"><a class="btn primary" href="clases.html">Ver las 28 clases →</a></p>
 </section>
 
 <section id="semana">
-<h2 class="col">Cómo se trabaja</h2>
-<p class="col">Cada semana, dos estudiantes abren la clase. Después sigue el profesor desde donde quedaron.</p>
-<div class="week" style="margin-top:16px">
- <div class="day c1"><span class="d">Lunes · teoría</span><h3>Un estudiante presenta 20 min</h3><div class="timeline"><i class="s" style="width:25%"></i><i class="p" style="width:75%"></i></div><p class="small">20 min estudiante · luego clase</p><p>Una parte acotada de la clase del día: una definición precisa, un resultado con su idea de prueba y un ejemplo. El tema se entrega con una semana de anticipación.</p></div>
- <div class="day c3"><span class="d">Miércoles · código</span><h3>Un estudiante presenta un experimento</h3><div class="timeline"><i class="s" style="width:25%"></i><i class="p" style="width:75%"></i></div><p class="small">20 min estudiante · luego clase</p><p>A partir de una ficha: una parte fija (pregunta, esqueleto del notebook, qué medir) y <strong>una variación propia</strong>. IA permitida y declarada. La hipótesis se escribe <em>antes</em> de correr.</p></div>
- <div class="day c2"><span class="d">Viernes · laboratorio</span><h3>Con el ayudante</h3><div class="timeline"><i class="s" style="width:100%"></i></div><p class="small">laboratorio en Colab · controles</p><p>Se preparan los experimentos de la semana siguiente. Los cuatro controles se toman en este horario, sin IA.</p></div>
+<h2>Cómo se trabaja</h2>
+<div class="week" style="margin-top:14px">
+ <div class="day c1"><span class="d">Lunes · teoría</span><h3>Un estudiante presenta</h3><div class="timeline"><i class="s" style="width:25%"></i><i class="p" style="width:75%"></i></div><p class="small">20 min estudiante · luego el profesor</p><p>Una definición, un resultado con su idea de prueba, un ejemplo.</p></div>
+ <div class="day c3"><span class="d">Miércoles · código</span><h3>Un estudiante experimenta</h3><div class="timeline"><i class="s" style="width:25%"></i><i class="p" style="width:75%"></i></div><p class="small">20 min estudiante · luego el profesor</p><p>Un experimento con ficha: parte fija y una variación propia. Hipótesis antes de correr.</p></div>
+ <div class="day c2"><span class="d">Viernes · laboratorio</span><h3>Con el ayudante</h3><div class="timeline"><i class="s" style="width:100%"></i></div><p class="small">Colab · controles</p><p>Preparar los experimentos. Los cuatro controles, sin IA.</p></div>
 </div>
-<div class="col"><div class="cap warn"><span class="tag">Regla de oro</span><p>Equivocarse en la hipótesis no baja la nota; no compararla con el resultado, sí. En la presentación de código se pregunta qué hacen partes del código: hay que entender lo que escribió la IA.</p></div></div>
 </section>
 
 <section id="pruebalo">
-<h2 class="col">Pruébalo: descenso de gradiente</h2>
-<p class="col">La función $f(x,y)=\tfrac12(x^2+L\,y^2)$ tiene un valle alargado cuando $L$ es grande. Descenso de gradiente con paso $\eta$ converge si y solo si $\eta<2/L$, y la velocidad la decide el <em>número de condición</em> $\kappa=L$. Mueve los controles y haz clic en la figura (clase 2).</p>
+<h2>Pruébalo</h2>
+<p>Descenso de gradiente en $f(x,y)=\tfrac12(x^2+L\,y^2)$: converge si y solo si $\eta<2/L$. Mueve los controles o haz clic en la figura.</p>
 <div class="plate" id="gd">
  <div class="ph"><h4>Descenso de gradiente en un valle</h4><span>azul: iteraciones · rojo: punto inicial</span></div>
  <div class="pbody">
@@ -88,64 +75,20 @@
    <label>Número de condición κ = L <output class="kappa"></output></label><input class="kappa" type="range" min="1" max="30" step="1" value="10">
    <label>Paso η <output class="eta"></output></label><input class="eta" type="range" min="0.05" max="2.1" step="0.01" value="1">
    <div style="height:130px;position:relative"><canvas class="err" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
-   <p class="hint">$\log\|x_k\|$ (azul) y la tasa teórica $\rho^k$, con $\rho=\max(|1-\eta|,|1-\eta L|)$ (punteada).</p>
    <div class="read"><div><span>pasos para reducir el error 1000×</span><b class="steps"></b></div><div><span>tasa ρ</span><b class="rate"></b></div><div><span>veredicto</span><b class="verdict"></b></div></div>
   </div>
  </div>
 </div>
 </section>
 
-<section id="clases">
-<h2 class="col">Las 28 clases</h2>
-<p class="col">Haz clic en una clase para ver sus contenidos y los temas que presentan los estudiantes. Las clases marcadas <span class="pill" style="padding:3px 8px">notas + código</span> ya tienen material.</p>
-<div class="block c1"><span class="sw"></span><h3>Bloque 1 · Bases: aprendizaje y optimización</h3><span class="math">cálculo · optimización · normas</span></div>
-<details class="cl c1"><summary><span class="n">Clase 1</span><span class="t">Panorama</span><span class="dd">lunes</span><span class="badge">notas + código</span></summary><div class="body"><ul><li>Qué hace hoy un sistema de IA y qué parte es matemática</li><li>Los cuatro pilares: datos, modelo, pérdida, optimizador</li><li>Perceptrón y teorema de Novikoff; historia breve</li></ul><p style="margin-top:10px"><a class="btn primary" href="clase-01.html">Abrir la clase 1 →</a></p></div></details>
-<details class="cl c1"><summary><span class="n">Clase 2</span><span class="t">Aprendizaje supervisado y descenso de gradiente</span><span class="dd">miércoles</span><span class="badge">notas + código</span></summary><div class="body"><ul><li>Entropía cruzada como máxima verosimilitud</li><li>Convergencia de descenso de gradiente: $(1-\mu/L)^k$</li><li>SGD: ruido y tamaño de batch</li></ul><p style="margin-top:10px"><a class="btn primary" href="clase-02.html">Abrir la clase 2 →</a></p></div></details>
-<details class="cl c1"><summary><span class="n">Clase 3</span><span class="t">Backpropagation y diferenciación automática</span><span class="dd">lunes</span><span class="badge">notas + código</span></summary><div class="body"><ul><li>Grafo computacional; modo directo vs. reverso</li><li>Backprop en una red de capas</li><li>Gradientes que se desvanecen; inicialización de He</li></ul><p style="margin-top:10px"><a class="btn primary" href="clase-03.html">Abrir la clase 3 →</a></p></div></details>
-<details class="cl c1"><summary><span class="n">Clase 4</span><span class="t">Optimización en la práctica</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Momentum, RMSProp, Adam</li><li>Inicialización y normalización</li></ul></div></details>
-<details class="cl c1"><summary><span class="n">Clase 5</span><span class="t">Geometría de la optimización y escalamiento</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Descenso más pronunciado bajo una norma; Muon</li><li>Parametrización μP; leyes de escalamiento</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Norma espectral ⇒ actualización de Muon</div><div><b>Presenta un estudiante · código</b>Muon vs. Adam en un modelo chico</div></div></div></details>
-<details class="cl c1"><summary><span class="n">Clase 6</span><span class="t">Generalización y regularización</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Sesgo–varianza; regularización</li><li>Sesgo implícito de descenso de gradiente</li><li>Double descent</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Sesgo implícito en regresión lineal</div><div><b>Presenta un estudiante · código</b>Double descent con random features</div></div></div></details>
-<p class="ctrl c1">▸ Control 1 (viernes, en el horario de laboratorio)</p>
-<div class="block c2"><span class="sw"></span><h3>Bloque 2 · Arquitecturas: simetría y dinámica</h3><span class="math">grupos · representaciones · EDOs</span></div>
-<details class="cl c2"><summary><span class="n">Clase 7</span><span class="t">CNN y equivarianza por traslación</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Convolución y receptive field</li><li>Lineal + equivariante por traslación = convolución</li><li>ResNet como EDO discretizada</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Teorema de las convoluciones</div><div><b>Presenta un estudiante · código</b>Equivarianza de una CNN y su falla bajo rotaciones</div></div></div></details>
-<details class="cl c2"><summary><span class="n">Clase 8</span><span class="t">Simetrías y equivarianza</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Grupos, acciones, representaciones</li><li>Convolución en grupos</li><li>Invariantes separadores, max filtering</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Convolución en grupos para $C_4$</div><div><b>Presenta un estudiante · código</b>G-CNN vs. aumento de datos</div></div></div></details>
-<details class="cl c2"><summary><span class="n">Clase 9</span><span class="t">Grafos y conjuntos</span><span class="dd">lunes</span></summary><div class="body"><ul><li>DeepSets; equivarianza por permutaciones</li><li>Message passing y test de Weisfeiler–Lehman</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>GNN y WL</div><div><b>Presenta un estudiante · código</b>Grafos que WL no distingue</div></div></div></details>
-<details class="cl c2"><summary><span class="n">Clase 10</span><span class="t">Atención y Transformers</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Atención como suavizado por núcleo</li><li>El transformer; codificación de posiciones</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Atención como estimador de núcleo</div><div><b>Presenta un estudiante · código</b>Self-attention a mano</div></div></div></details>
-<details class="cl c2"><summary><span class="n">Clase 11</span><span class="t">Transformers como sistemas de partículas</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Tokens como partículas que interactúan; clustering</li><li>Atención y transporte óptimo entrópico</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Modelo de partículas y clustering</div><div><b>Presenta un estudiante · código</b>Simular la dinámica de tokens</div></div></div></details>
-<details class="cl c2"><summary><span class="n">Clase 12</span><span class="t">Modelos de lenguaje</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Tokenización, embeddings, siguiente token</li><li>Preentrenamiento; perplejidad y compresión</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Perplejidad y compresión</div><div><b>Presenta un estudiante · código</b>nanoGPT con texto en español</div></div></div></details>
-<details class="cl c2"><summary><span class="n">Clase 13</span><span class="t">Memoria: de RNN a modelos de espacio de estados</span><span class="dd">lunes</span></summary><div class="body"><ul><li>RNN, LSTM</li><li>Atención lineal; SSMs (Mamba)</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Atención lineal = recurrencia lineal</div><div><b>Presenta un estudiante · código</b>Transformer vs. SSM en memoria larga</div></div></div></details>
-<p class="ctrl c2">▸ Control 2 (viernes, en el horario de laboratorio)</p>
-<div class="block c3"><span class="sw"></span><h3>Bloque 3 · Modelos generativos</h3><span class="math">probabilidad · flujos · cadenas de Markov</span></div>
-<details class="cl c3"><summary><span class="n">Clase 14</span><span class="t">El problema generativo</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Autorregresivos, VAE, GAN, flujos normalizantes</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Derivación del ELBO</div><div><b>Presenta un estudiante · código</b>VAE: espacio latente</div></div></div></details>
-<details class="cl c3"><summary><span class="n">Clase 15</span><span class="t">Flow matching</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Ecuación de continuidad</li><li>Truco de marginalización</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Truco de marginalización</div><div><b>Presenta un estudiante · código</b>Flow matching en 2D</div></div></div></details>
-<details class="cl c3"><summary><span class="n">Clase 16</span><span class="t">Difusión y score matching</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>EDEs y Fokker–Planck</li><li>Classifier-free guidance</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Classifier-free guidance desde Bayes</div><div><b>Presenta un estudiante · código</b>Escala de guidance</div></div></div></details>
-<details class="cl c3"><summary><span class="n">Clase 17</span><span class="t">Difusión discreta</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Cadenas de Markov en tiempo continuo</li><li>Camino enmascarado; muestreo en paralelo</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Marginalización discreta</div><div><b>Presenta un estudiante · código</b>Error del muestreo en paralelo</div></div></div></details>
-<details class="cl c3"><summary><span class="n">Clase 18</span><span class="t">LLMs de difusión</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Pérdida enmascarada como cota de verosimilitud</li><li>LLaDA y comparación con GPT</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Equivalencia con orden aleatorio</div><div><b>Presenta un estudiante · código</b>nanoGPT vs. difusión enmascarada</div></div></div></details>
-<details class="cl c3"><summary><span class="n">Clase 19</span><span class="t">Generativos en la práctica y en ciencia</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Difusión latente, DiT</li><li>AlphaFold 3</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>AlphaFold 3 como difusión</div></div></div></details>
-<p class="ctrl c3">▸ Control 3 (viernes, en el horario de laboratorio)</p>
-<div class="block c4"><span class="sw"></span><h3>Bloque 4 · LLMs, razonamiento y límites de la teoría</h3><span class="math">RL · alta dimensión · teoría del aprendizaje</span></div>
-<details class="cl c4"><summary><span class="n">Clase 20</span><span class="t">Aprendizaje en contexto</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Un transformer que hace descenso de gradiente en contexto</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>La capa que hace un paso de GD</div><div><b>Presenta un estudiante · código</b>Regresión lineal en contexto</div></div></div></details>
-<details class="cl c4"><summary><span class="n">Clase 21</span><span class="t">Aprendizaje por refuerzo</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Bellman; policy gradient</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Teorema de policy gradient</div><div><b>Presenta un estudiante · código</b>REINFORCE en un entorno chico</div></div></div></details>
-<details class="cl c4"><summary><span class="n">Clase 22</span><span class="t">RL sobre modelos de lenguaje y razonamiento</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>RL regularizado con KL; DPO</li><li>Recompensas verificables; razonamiento</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Política óptima con KL y DPO</div><div><b>Presenta un estudiante · código</b>RL para una tarea aritmética</div></div></div></details>
-<details class="cl c4"><summary><span class="n">Clase 23</span><span class="t">Interpretabilidad mecanicista</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Superposición; Johnson–Lindenstrauss</li><li>Sparse autoencoders</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Superposición y JL</div><div><b>Presenta un estudiante · código</b>Toy model of superposition</div></div></div></details>
-<details class="cl c4"><summary><span class="n">Clase 24</span><span class="t">Lo que la teoría clásica no explica</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>PAC, VC, Rademacher</li><li>Benign overfitting, NTK, grokking</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Rademacher y redes grandes</div><div><b>Presenta un estudiante · código</b>Grokking en aritmética modular</div></div></div></details>
-<details class="cl c4"><summary><span class="n">Clase 25</span><span class="t">Composicionalidad y síntesis de programas</span><span class="dd">lunes</span></summary><div class="body"><ul><li>Generalización composicional</li><li>DreamCoder, arquitecturas simbólicas vectoriales</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>VSA: binding y superposición</div><div><b>Presenta un estudiante · código</b>VSA: capacidad vs. dimensión</div></div></div></details>
-<details class="cl c4"><summary><span class="n">Clase 26</span><span class="t">IA para matemáticas</span><span class="dd">miércoles</span></summary><div class="body"><ul><li>Lean y autoformalización</li><li>Búsqueda de pruebas y agentes</li></ul><div class="pres"><div><b>Presenta un estudiante · teoría</b>Qué es una prueba formal</div><div><b>Presenta un estudiante · código</b>Formalizar un lema del curso en Lean</div></div></div></details>
-<p class="ctrl c4">▸ Control 4 (viernes, en el horario de laboratorio)</p>
-<div class="block c5"><span class="sw"></span><h3>Proyectos finales</h3><span class="math"></span></div>
-<details class="cl c5"><summary><span class="n">Clase 27</span><span class="t">Presentaciones de proyectos (1)</span><span class="dd">lunes</span></summary><div class="body"></div></details>
-<details class="cl c5"><summary><span class="n">Clase 28</span><span class="t">Presentaciones de proyectos (2)</span><span class="dd">miércoles</span></summary><div class="body"></div></details>
-</section>
-
-<section id="evaluacion" class="col">
-<h2>Evaluación (tentativa)</h2>
-<div class="bars" style="margin-top:12px">
+<section id="evaluacion">
+<h2>Evaluación <span class="tent">tentativa</span></h2>
+<div class="bars" style="margin-top:12px;max-width:640px">
  <div class="bar c1"><span>Presentaciones de teoría y código</span><i style="width:75%"></i><span>30 %</span></div>
  <div class="bar c3"><span>4 controles en clase, sin IA</span><i style="width:75%"></i><span>30 %</span></div>
- <div class="bar c5"><span>Proyecto final</span><i style="width:100%"></i><span>40 %</span></div>
+ <div class="bar c4"><span>Proyecto final: reproducir y extender un paper</span><i style="width:100%"></i><span>40 %</span></div>
 </div>
-<div class="cap ex" style="margin-top:20px"><span class="tag">Proyecto final</span><p>Reproducir un resultado de un paper reciente y extenderlo un paso: informe escrito (con uso de IA declarado) y presentación en las clases 27–28.</p></div>
-<p class="small">Ediciones anteriores: <a href="../mat2320.html">página del curso 2023</a>.</p>
+<p class="small" style="margin-top:18px">Ediciones anteriores: <a href="../mat2320.html">página del curso 2023</a>.</p>
 </section>
 </div>
 

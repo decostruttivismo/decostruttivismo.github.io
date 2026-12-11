@@ -26,7 +26,7 @@ const MAT = (() => {
     const ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
     return { ctx, w: r.width, h: r.height };
   }
-  const col = { b1: '#1d4ed8', b2: '#15803d', b3: '#b91c1c', b4: '#b45309', b5: '#6d28d9', ink: '#10131a', mute: '#5b6170', rule: '#dfe2e8' };
+  const col = { b1: '#1d4ed8', b2: '#15803d', b3: '#b91c1c', b4: '#e0a526', b5: '#6d28d9', ink: '#10131a', mute: '#5b6170', rule: '#dfe2e8' };
   function onResize(fn) { let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fn, 120); }); }
   return { rng, moons, fit, col, onResize };
 })();

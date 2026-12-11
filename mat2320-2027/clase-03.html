@@ -13,11 +13,12 @@
 <script defer src="curso.js"></script>
 </head>
 <body>
+<header class="top"><div class="in"><a class="brand" href="index.html"><b>MAT2320</b> · 2027-1</a><nav aria-label="Páginas del curso"><a href="index.html">El curso</a><a href="clases.html">Programa de clases</a><span class="sep">Clases ejemplo</span><a href="clase-01.html">Clase 1</a><a href="clase-02.html">Clase 2</a><a href="clase-03.html" aria-current="page">Clase 3</a></nav></div></header>
 
 <div class="wrap c1">
 <div class="col">
 <p class="crumbs"><a href="index.html">MAT2320 · 2027</a> › Bloque 1 · Bases › Clase 3</p>
-<header class="classhead"><p class="kicker">Clase 3 · lunes</p><h1>Backpropagation y diferenciación automática</h1></header>
+<header class="classhead"><p class="kicker">Clase 3 · lunes · <span class="tent">clase ejemplo, tentativa</span></p><h1>Backpropagation y diferenciación automática</h1></header>
 <div class="goals"><span>Grafo computacional</span><span>Por qué el gradiente es barato</span><span>Inicialización de He</span></div>
 
 <h2>1. Un cálculo es un grafo</h2>
@@ -38,7 +39,7 @@
 <text x="230" y="58" font-weight="700">u = a·b</text><text x="390" y="58" font-weight="700">v = u + a</text><text x="538" y="58" font-weight="700">w = tanh v</text>
 <text x="390" y="192" font-weight="700">e = exp b</text><text x="660" y="124" font-weight="700">f = w·e</text>
 <g fill="#10131a"><text x="70" y="104">0.5</text><text x="70" y="238">−1.2</text><text x="230" y="76">−0.6</text><text x="390" y="76">−0.1</text><text x="538" y="76">−0.0997</text><text x="390" y="210">0.3012</text><text x="660" y="142">−0.0300</text></g>
-<g fill="#b45309" font-weight="600"><text x="70" y="122">ā = −0.0596</text><text x="70" y="256">b̄ = 0.1191</text><text x="230" y="112">ū = 0.2982</text><text x="390" y="112">v̄ = 0.2982</text><text x="538" y="112">w̄ = e = 0.3012</text><text x="390" y="246">ē = w = −0.0997</text><text x="660" y="172">f̄ = 1</text></g>
+<g fill="#e0a526" font-weight="600"><text x="70" y="122">ā = −0.0596</text><text x="70" y="256">b̄ = 0.1191</text><text x="230" y="112">ū = 0.2982</text><text x="390" y="112">v̄ = 0.2982</text><text x="538" y="112">w̄ = e = 0.3012</text><text x="390" y="246">ē = w = −0.0997</text><text x="660" y="172">f̄ = 1</text></g>
 </g></svg><figcaption>$a$ llega a $f$ por dos caminos ($u$ y $v$), así que su adjunto es una suma: $\bar a=\bar v\cdot1+\bar u\cdot b=0.2982-0.2982\cdot1.2=-0.0596$. El notebook verifica estos números con diferencias finitas.</figcaption></figure>
 <div class="cap thm"><span class="tag">Regla de la cadena en un grafo</span><p>$$\bar v_j=\sum_{k:\ j\to k}\bar v_k\,\frac{\partial v_k}{\partial v_j}.$$
 Recorriendo el grafo en orden topológico <em>inverso</em>, una sola pasada da todos los adjuntos: eso es <strong>backpropagation</strong>.</p></div>
@@ -84,7 +85,7 @@ $$\frac{\partial L}{\partial W_\ell}=\delta_\ell\,h_{\ell-1}^\top,\qquad \frac{\
 
 <div class="nbbox"><p><strong>Código de la clase.</strong> Un motor de autodiferenciación en ~40 líneas que reproduce los números del grafo de arriba, verificación con diferencias finitas, y la norma del gradiente por capa.</p>
 <a class="btn primary" href="https://colab.research.google.com/github/decostruttivismo/decostruttivismo.github.io/blob/main/mat2320-2027/notebooks/MAT2320-27-C03-backprop.ipynb">Abrir en Colab</a><a class="btn" style="color:#fff" href="notebooks/MAT2320-27-C03-backprop.ipynb" download>Descargar .ipynb</a></div>
-<nav class="pager"><a href="clase-02.html">← Clase 2</a><a href="index.html">Programa del curso</a><a href="index.html#clases">Todas las clases →</a></nav>
+<nav class="pager"><a href="clase-02.html">← Clase 2</a><a href="index.html">Programa del curso</a><a href="clases.html">Todas las clases →</a></nav>
 </div>
 </div>
 <script>document.addEventListener('DOMContentLoaded', () => { MAT.gradPlate(document.getElementById('gn')); });</script>
