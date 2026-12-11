@@ -4,129 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>MAT2320 · 2027 · Clase 1 | Mircea Petrache</title>
-<link rel="stylesheet" href="../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='4' cy='5' r='2' fill='%232f5d8a'/%3E%3Ccircle cx='12' cy='5' r='2' fill='%232f5d8a'/%3E%3Ccircle cx='8' cy='12' r='2' fill='%232f5d8a'/%3E%3C/svg%3E">
-
-<style>
-.lead{font-size:1.05rem}
-details.clase{border-top:1px solid var(--rule);padding:.35rem 0}
-details.clase summary{cursor:pointer;font-weight:600}
-details.clase ul{margin:.3rem 0 .6rem}
-.tag{font-family:var(--sans);font-size:.72rem;border:1px solid var(--rule);border-radius:3px;padding:0 .35rem;margin-left:.35rem;color:var(--muted);font-weight:400}
-.tag.ok{border-color:var(--accent);color:var(--accent)}
-.box{border-left:3px solid var(--accent);padding:.2rem .9rem;margin:1rem 0;background:var(--band)}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.btn{display:inline-block;border:1px solid var(--accent);border-radius:4px;padding:.15rem .6rem;margin:.15rem .3rem .15rem 0;text-decoration:none}
-</style>
+<title>MAT2320 · 2027 · Clase 1: Panorama</title>
+<meta name="description" content="MAT2320 Introducción a Métodos Matemáticos para Aprendizaje Profundo, UC, 2027-1.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="curso.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
- onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
-
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script defer src="curso.js"></script>
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
-<header class="masthead"><div class="masthead-inner">
-<svg class="lattice" viewBox="0 0 520 220" aria-hidden="true" focusable="false"><circle cx="-11.0" cy="-19.1" r="1.60"/><circle cx="11.0" cy="-19.1" r="1.60"/><circle cx="33.0" cy="-19.1" r="1.60"/><circle cx="55.0" cy="-19.1" r="1.60"/><circle cx="77.0" cy="-19.1" r="1.60"/><circle cx="99.0" cy="-19.1" r="1.61"/><circle cx="121.0" cy="-19.1" r="1.62"/><circle cx="143.1" cy="-19.2" r="1.63"/><circle cx="165.4" cy="-19.3" r="1.66"/><circle cx="187.8" cy="-19.5" r="1.69"/><circle cx="210.4" cy="-19.6" r="1.73"/><circle cx="233.0" cy="-19.5" r="1.76"/><circle cx="255.3" cy="-19.2" r="1.78"/><circle cx="277.3" cy="-18.8" r="1.77"/><circle cx="298.8" cy="-18.5" r="1.75"/><circle cx="320.2" cy="-18.5" r="1.72"/><circle cx="341.6" cy="-18.7" r="1.68"/><circle cx="363.3" cy="-18.8" r="1.65"/><circle cx="385.1" cy="-19.0" r="1.63"/><circle cx="407.0" cy="-19.0" r="1.61"/><circle cx="429.0" cy="-19.0" r="1.61"/><circle cx="451.0" cy="-19.1" r="1.60"/><circle cx="473.0" cy="-19.1" r="1.60"/><circle cx="495.0" cy="-19.1" r="1.60"/><circle cx="517.0" cy="-19.1" r="1.60"/><circle cx="539.0" cy="-19.1" r="1.60"/><circle cx="561.0" cy="-19.1" r="1.60"/><circle cx="-22.0" cy="-0.0" r="1.60"/><circle cx="0.0" cy="-0.0" r="1.60"/><circle cx="22.0" cy="-0.0" r="1.60"/><circle cx="44.0" cy="-0.0" r="1.60"/><circle cx="66.0" cy="-0.0" r="1.60"/><circle cx="88.0" cy="-0.0" r="1.61"/><circle cx="110.1" cy="-0.1" r="1.62"/><circle cx="132.2" cy="-0.2" r="1.64"/><circle cx="154.5" cy="-0.5" r="1.68"/><circle cx="177.2" cy="-0.9" r="1.73"/><circle cx="200.4" cy="-1.3" r="1.80"/><circle cx="223.7" cy="-1.3" r="1.86"/><circle cx="246.8" cy="-0.7" r="1.90"/><circle cx="269.1" cy="0.3" r="1.91"/><circle cx="290.4" cy="1.1" r="1.89"/><circle cx="311.2" cy="1.4" r="1.84"/><circle cx="331.9" cy="1.2" r="1.77"/><circle cx="352.9" cy="0.8" r="1.71"/><circle cx="374.4" cy="0.4" r="1.66"/><circle cx="396.1" cy="0.1" r="1.63"/><circle cx="418.0" cy="0.0" r="1.61"/><circle cx="440.0" cy="0.0" r="1.61"/><circle cx="462.0" cy="0.0" r="1.60"/><circle cx="484.0" cy="0.0" r="1.60"/><circle cx="506.0" cy="0.0" r="1.60"/><circle cx="528.0" cy="0.0" r="1.60"/><circle cx="550.0" cy="0.0" r="1.60"/><circle cx="-11.0" cy="19.1" r="1.60"/><circle cx="11.0" cy="19.1" r="1.60"/><circle cx="33.0" cy="19.1" r="1.60"/><circle cx="55.0" cy="19.0" r="1.60"/><circle cx="77.0" cy="19.0" r="1.61"/><circle cx="99.0" cy="19.0" r="1.62"/><circle cx="121.2" cy="18.8" r="1.65"/><circle cx="143.6" cy="18.3" r="1.69"/><circle cx="166.5" cy="17.5" r="1.77"/><circle cx="190.2" cy="16.6" r="1.86"/><circle cx="214.5" cy="16.2" r="1.97"/><circle cx="238.9" cy="16.9" r="2.05"/><circle cx="262.2" cy="18.8" r="2.10"/><circle cx="283.7" cy="20.9" r="2.09"/><circle cx="303.9" cy="22.2" r="2.03"/><circle cx="323.5" cy="22.1" r="1.93"/><circle cx="343.4" cy="21.2" r="1.82"/><circle cx="364.1" cy="20.3" r="1.74"/><circle cx="385.4" cy="19.6" r="1.67"/><circle cx="407.1" cy="19.2" r="1.63"/><circle cx="429.0" cy="19.1" r="1.61"/><circle cx="451.0" cy="19.1" r="1.61"/><circle cx="473.0" cy="19.1" r="1.60"/><circle cx="495.0" cy="19.1" r="1.60"/><circle cx="517.0" cy="19.1" r="1.60"/><circle cx="539.0" cy="19.1" r="1.60"/><circle cx="561.0" cy="19.1" r="1.60"/><circle cx="-22.0" cy="38.1" r="1.60"/><circle cx="0.0" cy="38.1" r="1.60"/><circle cx="22.0" cy="38.1" r="1.60"/><circle cx="44.0" cy="38.1" r="1.60"/><circle cx="66.0" cy="38.1" r="1.61"/><circle cx="88.0" cy="38.0" r="1.62"/><circle cx="110.1" cy="37.8" r="1.65"/><circle cx="132.5" cy="37.2" r="1.70"/><circle cx="155.4" cy="36.1" r="1.78"/><circle cx="179.3" cy="34.4" r="1.91"/><circle cx="204.5" cy="33.0" r="2.06"/><circle cx="230.3" cy="33.3" r="2.21"/><circle cx="255.1" cy="36.0" r="2.31"/><circle cx="277.6" cy="40.2" r="2.34"/><circle cx="297.6" cy="43.4" r="2.28"/><circle cx="316.2" cy="44.4" r="2.16"/><circle cx="334.9" cy="43.2" r="2.00"/><circle cx="354.4" cy="41.3" r="1.86"/><circle cx="375.0" cy="39.7" r="1.75"/><circle cx="396.3" cy="38.7" r="1.68"/><circle cx="418.1" cy="38.3" r="1.63"/><circle cx="440.0" cy="38.2" r="1.61"/><circle cx="462.0" cy="38.1" r="1.60"/><circle cx="484.0" cy="38.1" r="1.60"/><circle cx="506.0" cy="38.1" r="1.60"/><circle cx="528.0" cy="38.1" r="1.60"/><circle cx="550.0" cy="38.1" r="1.60"/><circle cx="-11.0" cy="57.2" r="1.60"/><circle cx="11.0" cy="57.2" r="1.60"/><circle cx="33.0" cy="57.2" r="1.60"/><circle cx="55.0" cy="57.1" r="1.61"/><circle cx="77.0" cy="57.1" r="1.62"/><circle cx="99.1" cy="56.9" r="1.64"/><circle cx="121.3" cy="56.3" r="1.69"/><circle cx="144.0" cy="54.9" r="1.78"/><circle cx="167.7" cy="52.5" r="1.93"/><circle cx="192.9" cy="49.8" r="2.11"/><circle cx="219.5" cy="48.8" r="2.32"/><circle cx="245.7" cy="51.4" r="2.49"/><circle cx="269.3" cy="57.5" r="2.59"/><circle cx="289.8" cy="63.9" r="2.56"/><circle cx="308.3" cy="67.2" r="2.44"/><circle cx="326.4" cy="66.8" r="2.25"/><circle cx="345.0" cy="63.9" r="2.04"/><circle cx="364.8" cy="60.9" r="1.87"/><circle cx="385.7" cy="58.8" r="1.74"/><circle cx="407.2" cy="57.7" r="1.67"/><circle cx="429.0" cy="57.3" r="1.63"/><circle cx="451.0" cy="57.2" r="1.61"/><circle cx="473.0" cy="57.2" r="1.60"/><circle cx="495.0" cy="57.2" r="1.60"/><circle cx="517.0" cy="57.2" r="1.60"/><circle cx="539.0" cy="57.2" r="1.60"/><circle cx="561.0" cy="57.2" r="1.60"/><circle cx="-22.0" cy="76.2" r="1.60"/><circle cx="0.0" cy="76.2" r="1.60"/><circle cx="22.0" cy="76.2" r="1.60"/><circle cx="44.0" cy="76.2" r="1.60"/><circle cx="66.0" cy="76.2" r="1.61"/><circle cx="88.0" cy="76.0" r="1.63"/><circle cx="110.2" cy="75.5" r="1.68"/><circle cx="132.5" cy="74.2" r="1.76"/><circle cx="155.6" cy="71.6" r="1.90"/><circle cx="179.9" cy="67.7" r="2.11"/><circle cx="205.9" cy="64.6" r="2.36"/><circle cx="232.4" cy="65.5" r="2.60"/><circle cx="256.9" cy="71.8" r="2.77"/><circle cx="277.8" cy="81.0" r="2.81"/><circle cx="296.7" cy="88.2" r="2.72"/><circle cx="315.3" cy="90.4" r="2.51"/><circle cx="334.5" cy="87.8" r="2.26"/><circle cx="354.3" cy="83.4" r="2.03"/><circle cx="375.0" cy="79.7" r="1.84"/><circle cx="396.3" cy="77.6" r="1.72"/><circle cx="418.1" cy="76.6" r="1.66"/><circle cx="440.0" cy="76.3" r="1.62"/><circle cx="462.0" cy="76.2" r="1.61"/><circle cx="484.0" cy="76.2" r="1.60"/><circle cx="506.0" cy="76.2" r="1.60"/><circle cx="528.0" cy="76.2" r="1.60"/><circle cx="550.0" cy="76.2" r="1.60"/><circle cx="-11.0" cy="95.3" r="1.60"/><circle cx="11.0" cy="95.3" r="1.60"/><circle cx="33.0" cy="95.3" r="1.60"/><circle cx="55.0" cy="95.2" r="1.61"/><circle cx="77.0" cy="95.2" r="1.62"/><circle cx="99.0" cy="94.8" r="1.66"/><circle cx="121.2" cy="93.8" r="1.73"/><circle cx="143.5" cy="91.5" r="1.85"/><circle cx="166.6" cy="87.4" r="2.05"/><circle cx="190.7" cy="82.6" r="2.31"/><circle cx="215.9" cy="80.4" r="2.59"/><circle cx="240.1" cy="84.3" r="2.83"/><circle cx="261.3" cy="93.7" r="2.95"/><circle cx="280.2" cy="104.3" r="2.93"/><circle cx="299.8" cy="110.8" r="2.75"/><circle cx="320.8" cy="110.8" r="2.49"/><circle cx="342.3" cy="106.5" r="2.21"/><circle cx="363.7" cy="101.5" r="1.97"/><circle cx="385.3" cy="98.0" r="1.80"/><circle cx="407.1" cy="96.2" r="1.69"/><circle cx="429.0" cy="95.5" r="1.64"/><circle cx="451.0" cy="95.3" r="1.62"/><circle cx="473.0" cy="95.3" r="1.61"/><circle cx="495.0" cy="95.3" r="1.60"/><circle cx="517.0" cy="95.3" r="1.60"/><circle cx="539.0" cy="95.3" r="1.60"/><circle cx="561.0" cy="95.3" r="1.60"/><circle cx="-22.0" cy="114.3" r="1.60"/><circle cx="-0.0" cy="114.3" r="1.60"/><circle cx="22.0" cy="114.3" r="1.60"/><circle cx="44.0" cy="114.3" r="1.60"/><circle cx="66.0" cy="114.3" r="1.61"/><circle cx="88.0" cy="114.1" r="1.64"/><circle cx="110.0" cy="113.5" r="1.69"/><circle cx="131.9" cy="111.8" r="1.78"/><circle cx="153.9" cy="108.4" r="1.95"/><circle cx="176.1" cy="103.4" r="2.18"/><circle cx="198.9" cy="98.8" r="2.47"/><circle cx="221.4" cy="98.6" r="2.75"/><circle cx="242.2" cy="104.9" r="2.94"/><circle cx="261.2" cy="115.8" r="2.99"/><circle cx="281.1" cy="125.8" r="2.88"/><circle cx="303.8" cy="130.2" r="2.65"/><circle cx="327.7" cy="128.2" r="2.36"/><circle cx="351.1" cy="123.2" r="2.09"/><circle cx="373.7" cy="118.7" r="1.88"/><circle cx="395.9" cy="116.0" r="1.74"/><circle cx="418.0" cy="114.8" r="1.66"/><circle cx="440.0" cy="114.4" r="1.63"/><circle cx="462.0" cy="114.3" r="1.61"/><circle cx="484.0" cy="114.3" r="1.60"/><circle cx="506.0" cy="114.3" r="1.60"/><circle cx="528.0" cy="114.3" r="1.60"/><circle cx="550.0" cy="114.3" r="1.60"/><circle cx="-11.0" cy="133.4" r="1.60"/><circle cx="11.0" cy="133.4" r="1.60"/><circle cx="33.0" cy="133.4" r="1.60"/><circle cx="55.0" cy="133.3" r="1.61"/><circle cx="77.0" cy="133.3" r="1.62"/><circle cx="98.9" cy="133.0" r="1.65"/><circle cx="120.8" cy="132.0" r="1.72"/><circle cx="142.3" cy="129.8" r="1.84"/><circle cx="163.5" cy="125.9" r="2.03"/><circle cx="184.1" cy="121.0" r="2.28"/><circle cx="204.5" cy="117.8" r="2.55"/><circle cx="224.0" cy="119.7" r="2.78"/><circle cx="242.9" cy="127.4" r="2.90"/><circle cx="262.8" cy="137.6" r="2.87"/><circle cx="286.0" cy="145.2" r="2.71"/><circle cx="311.7" cy="146.8" r="2.45"/><circle cx="337.3" cy="143.6" r="2.18"/><circle cx="361.5" cy="139.1" r="1.95"/><circle cx="384.5" cy="135.9" r="1.79"/><circle cx="406.9" cy="134.2" r="1.69"/><circle cx="429.0" cy="133.6" r="1.64"/><circle cx="451.0" cy="133.4" r="1.61"/><circle cx="473.0" cy="133.4" r="1.60"/><circle cx="495.0" cy="133.4" r="1.60"/><circle cx="517.0" cy="133.4" r="1.60"/><circle cx="539.0" cy="133.4" r="1.60"/><circle cx="561.0" cy="133.4" r="1.60"/><circle cx="-22.0" cy="152.4" r="1.60"/><circle cx="-0.0" cy="152.4" r="1.60"/><circle cx="22.0" cy="152.4" r="1.60"/><circle cx="44.0" cy="152.4" r="1.60"/><circle cx="66.0" cy="152.4" r="1.61"/><circle cx="88.0" cy="152.3" r="1.63"/><circle cx="109.8" cy="151.8" r="1.67"/><circle cx="131.4" cy="150.7" r="1.75"/><circle cx="152.4" cy="148.3" r="1.88"/><circle cx="172.5" cy="144.7" r="2.07"/><circle cx="191.6" cy="141.1" r="2.30"/><circle cx="210.0" cy="140.0" r="2.52"/><circle cx="228.3" cy="143.5" r="2.68"/><circle cx="248.0" cy="150.9" r="2.72"/><circle cx="270.8" cy="158.6" r="2.63"/><circle cx="296.6" cy="162.5" r="2.44"/><circle cx="323.4" cy="161.8" r="2.21"/><circle cx="348.9" cy="158.5" r="1.99"/><circle cx="372.8" cy="155.5" r="1.83"/><circle cx="395.6" cy="153.6" r="1.71"/><circle cx="417.9" cy="152.8" r="1.65"/><circle cx="440.0" cy="152.5" r="1.62"/><circle cx="462.0" cy="152.4" r="1.61"/><circle cx="484.0" cy="152.4" r="1.60"/><circle cx="506.0" cy="152.4" r="1.60"/><circle cx="528.0" cy="152.4" r="1.60"/><circle cx="550.0" cy="152.4" r="1.60"/><circle cx="-11.0" cy="171.5" r="1.60"/><circle cx="11.0" cy="171.5" r="1.60"/><circle cx="33.0" cy="171.5" r="1.60"/><circle cx="55.0" cy="171.5" r="1.60"/><circle cx="77.0" cy="171.4" r="1.61"/><circle cx="98.9" cy="171.3" r="1.64"/><circle cx="120.7" cy="170.8" r="1.68"/><circle cx="142.1" cy="169.6" r="1.76"/><circle cx="162.6" cy="167.6" r="1.89"/><circle cx="182.0" cy="165.0" r="2.05"/><circle cx="200.4" cy="163.2" r="2.24"/><circle cx="218.6" cy="163.9" r="2.39"/><circle cx="237.9" cy="167.8" r="2.47"/><circle cx="259.8" cy="173.3" r="2.45"/><circle cx="284.6" cy="177.4" r="2.34"/><circle cx="310.9" cy="178.3" r="2.17"/><circle cx="336.7" cy="176.7" r="1.99"/><circle cx="361.2" cy="174.5" r="1.84"/><circle cx="384.3" cy="172.8" r="1.73"/><circle cx="406.8" cy="171.9" r="1.66"/><circle cx="429.0" cy="171.6" r="1.63"/><circle cx="451.0" cy="171.5" r="1.61"/><circle cx="473.0" cy="171.5" r="1.60"/><circle cx="495.0" cy="171.5" r="1.60"/><circle cx="517.0" cy="171.5" r="1.60"/><circle cx="539.0" cy="171.5" r="1.60"/><circle cx="561.0" cy="171.5" r="1.60"/><circle cx="-22.0" cy="190.5" r="1.60"/><circle cx="-0.0" cy="190.5" r="1.60"/><circle cx="22.0" cy="190.5" r="1.60"/><circle cx="44.0" cy="190.5" r="1.60"/><circle cx="66.0" cy="190.5" r="1.61"/><circle cx="88.0" cy="190.5" r="1.62"/><circle cx="109.9" cy="190.3" r="1.64"/><circle cx="131.6" cy="189.9" r="1.68"/><circle cx="152.8" cy="188.9" r="1.76"/><circle cx="173.3" cy="187.6" r="1.86"/><circle cx="192.8" cy="186.2" r="1.99"/><circle cx="211.7" cy="185.9" r="2.12"/><circle cx="231.2" cy="187.3" r="2.20"/><circle cx="252.2" cy="190.3" r="2.23"/><circle cx="275.5" cy="193.2" r="2.18"/><circle cx="300.4" cy="194.6" r="2.07"/><circle cx="325.6" cy="194.2" r="1.94"/><circle cx="349.9" cy="192.9" r="1.82"/><circle cx="373.2" cy="191.7" r="1.73"/><circle cx="395.7" cy="191.0" r="1.66"/><circle cx="417.9" cy="190.7" r="1.63"/><circle cx="440.0" cy="190.6" r="1.61"/><circle cx="462.0" cy="190.5" r="1.60"/><circle cx="484.0" cy="190.5" r="1.60"/><circle cx="506.0" cy="190.5" r="1.60"/><circle cx="528.0" cy="190.5" r="1.60"/><circle cx="550.0" cy="190.5" r="1.60"/><circle cx="-11.0" cy="209.6" r="1.60"/><circle cx="11.0" cy="209.6" r="1.60"/><circle cx="33.0" cy="209.6" r="1.60"/><circle cx="55.0" cy="209.6" r="1.60"/><circle cx="77.0" cy="209.6" r="1.61"/><circle cx="99.0" cy="209.5" r="1.62"/><circle cx="120.9" cy="209.4" r="1.64"/><circle cx="142.6" cy="209.1" r="1.68"/><circle cx="163.9" cy="208.5" r="1.74"/><circle cx="184.6" cy="207.8" r="1.81"/><circle cx="204.8" cy="207.3" r="1.90"/><circle cx="225.0" cy="207.6" r="1.97"/><circle cx="245.9" cy="208.8" r="2.01"/><circle cx="268.1" cy="210.4" r="2.00"/><circle cx="291.5" cy="211.5" r="1.95"/><circle cx="315.4" cy="211.6" r="1.87"/><circle cx="339.1" cy="211.1" r="1.78"/><circle cx="362.2" cy="210.4" r="1.71"/><circle cx="384.7" cy="210.0" r="1.66"/><circle cx="406.9" cy="209.7" r="1.63"/><circle cx="429.0" cy="209.6" r="1.61"/><circle cx="451.0" cy="209.6" r="1.60"/><circle cx="473.0" cy="209.6" r="1.60"/><circle cx="495.0" cy="209.6" r="1.60"/><circle cx="517.0" cy="209.6" r="1.60"/><circle cx="539.0" cy="209.6" r="1.60"/><circle cx="561.0" cy="209.6" r="1.60"/></svg>
-<p class="name"><a href="../index.html">Mircea Petrache</a></p>
-<p class="affil">Facultad de Matemáticas, Pontificia Universidad Católica de Chile</p>
-</div></header>
-<div class="layout">
-<nav class="site" aria-label="Site"><div class="nav-inner"><ul>
-<li><a href="../index.html">Home</a></li>
-<li><a href="../papers.html">Papers</a></li>
-<li><a href="../students.html">Students</a></li>
-<li><a href="../grants.html">Grants</a></li>
-<li><a href="../teaching.html">Teaching</a></li>
-<li><a href="../differential-geometry.html">Differential geometry</a></li>
-<li><a href="../seminars.html">Seminars &amp; working groups</a></li>
-<li><a href="../events.html">Events</a></li>
-<li><a href="../links.html">Links</a></li>
-</ul></div></nav>
-<main id="content">
 
-<h1>Clase 1 — Panorama</h1>
-<p><a href="index.html">Programa del curso</a> · <a href="clase-02.html">Clase 2 →</a></p>
-<section class="band">
-<h2>Objetivos</h2>
-<ul>
-<li>Fijar el lenguaje común: datos, modelo, pérdida, optimizador.</li>
-<li>Ver el primer teorema del curso (Novikoff) y su límite (XOR).</li>
-<li>Conocer el mapa del curso y cómo se trabaja.</li>
-</ul>
-</section>
+<div class="wrap c1">
+<div class="col">
+<p class="crumbs"><a href="index.html">MAT2320 · 2027</a> › Bloque 1 · Bases › Clase 1</p>
+<header class="classhead"><p class="kicker">Clase 1 · lunes</p><h1>Panorama</h1></header>
+<div class="goals"><span>Los cuatro pilares</span><span>Primer teorema: Novikoff</span><span>Por qué hacen falta capas ocultas</span></div>
 
-<section class="band">
-<h2>1. Qué es aprender de datos</h2>
-<ul>
-<li>Queremos una función $f:\mathcal X\to\mathcal Y$: imagen $\to$ etiqueta, texto $\to$ siguiente palabra, secuencia de aminoácidos $\to$ estructura 3D.</li>
-<li>No conocemos $f$; tenemos ejemplos $(x_1,y_1),\dots,(x_n,y_n)$ que suponemos independientes con distribución $P$ desconocida.</li>
-<li>Tres grandes tipos de problema:
- <ul><li><strong>supervisado</strong>: hay etiquetas $y_i$;</li>
- <li><strong>generativo / no supervisado</strong>: solo hay $x_i$, y queremos muestrear de $P$;</li>
- <li><strong>por refuerzo</strong>: un agente actúa y recibe recompensas.</li></ul></li>
-</ul>
-</section>
-
-<section class="band alt">
-<h2>2. Los cuatro pilares</h2>
+<h2>1. Aprender de datos</h2>
+<p>Queremos una función $f:\mathcal X\to\mathcal Y$ que no conocemos: imagen $\to$ etiqueta, texto $\to$ siguiente palabra, secuencia de aminoácidos $\to$ estructura 3D. Lo que tenemos son ejemplos.</p>
+<div class="cap def"><span class="tag">Los cuatro pilares</span>
 <ol>
-<li><strong>Datos:</strong> $(x_i,y_i)\sim P$.</li>
-<li><strong>Modelo:</strong> una familia $\{f_\theta:\theta\in\mathbb R^N\}$. Una red neuronal es una composición $f_\theta = g_D\circ\cdots\circ g_1$, con $g_\ell(h)=\phi(W_\ell h+b_\ell)$ y $\phi$ no lineal.</li>
-<li><strong>Pérdida:</strong> $\ell(f_\theta(x),y)\ge 0$. Lo que queremos minimizar es el <em>riesgo</em> $R(\theta)=\mathbb E_{(x,y)\sim P}\,\ell(f_\theta(x),y)$; lo que podemos calcular es el <em>riesgo empírico</em>
-$$\hat R(\theta)=\frac1n\sum_{i=1}^n \ell(f_\theta(x_i),y_i).$$</li>
-<li><strong>Optimizador:</strong> un algoritmo que busca $\theta$ con $\hat R(\theta)$ chico: descenso de gradiente y sus variantes (clases 2–5).</li>
-</ol>
-<div class="box">Las preguntas matemáticas del curso caben aquí: ¿qué funciones puede representar el modelo? (aproximación) ¿Encuentra el optimizador un buen $\theta$? (optimización) ¿Un $\hat R$ chico implica un $R$ chico? (generalización) ¿Por qué ciertas arquitecturas funcionan mejor? (sesgos inductivos, simetrías)</div>
-</section>
+<li><strong>Datos:</strong> $(x_1,y_1),\dots,(x_n,y_n)$ independientes, con distribución $P$ desconocida.</li>
+<li><strong>Modelo:</strong> una familia $\{f_\theta\}_{\theta\in\mathbb R^N}$. Una red es una composición de capas $g_\ell(h)=\phi(W_\ell h+b_\ell)$.</li>
+<li><strong>Pérdida:</strong> queremos el <em>riesgo</em> $R(\theta)=\mathbb E_{P}\,\ell(f_\theta(x),y)$ chico; solo podemos calcular el <em>riesgo empírico</em>
+$$\hat R(\theta)=\frac1n\sum_{i=1}^n\ell(f_\theta(x_i),y_i).$$</li>
+<li><strong>Optimizador:</strong> un algoritmo que baja $\hat R$; el más simple es $\theta\leftarrow\theta-\eta\nabla\hat R(\theta)$.</li>
+</ol></div>
+<div class="cap idea"><span class="tag">Tres tipos de problema</span>
+<p><strong>Supervisado:</strong> hay etiquetas $y_i$. · <strong>Generativo:</strong> solo hay $x_i$ y queremos producir más muestras de $P$. · <strong>Por refuerzo:</strong> un agente actúa y recibe recompensas.</p></div>
 
-<section class="band">
-<h2>3. El perceptrón</h2>
-<ul>
-<li>Etiquetas $y\in\{-1,+1\}$. Modelo: $\hat y=\operatorname{sign}(w\cdot x)$ (el sesgo $b$ se absorbe agregando una coordenada constante a $x$).</li>
-<li>Regla de Rosenblatt (1958): recorrer los datos; si $y_i\,(w\cdot x_i)\le 0$ (error), actualizar $w\leftarrow w+y_i x_i$.</li>
-</ul>
-<p><strong>Teorema (Novikoff, 1962).</strong> Supongamos $\|x_i\|\le R$ y que existe $u$ con $\|u\|=1$ y $y_i\,(u\cdot x_i)\ge\gamma>0$ para todo $i$. Partiendo de $w=0$, el perceptrón comete a lo más $(R/\gamma)^2$ errores.</p>
-<p><em>Prueba.</em> Sea $w_M$ el vector después de $M$ errores.</p>
-<ul>
-<li>En cada error, $w\cdot u$ aumenta en $y_i\,(x_i\cdot u)\ge\gamma$; luego $w_M\cdot u\ge M\gamma$.</li>
-<li>En cada error, $\|w+y_ix_i\|^2=\|w\|^2+2y_i\,(w\cdot x_i)+\|x_i\|^2\le\|w\|^2+R^2$, porque $y_i\,(w\cdot x_i)\le 0$; luego $\|w_M\|^2\le MR^2$.</li>
-<li>Por Cauchy–Schwarz: $M\gamma\le w_M\cdot u\le\|w_M\|\le\sqrt M\,R$, así que $M\le (R/\gamma)^2$. $\square$</li>
-</ul>
-<p><strong>El límite (Minsky–Papert, 1969).</strong> XOR no es linealmente separable: los puntos $(0,0),(1,1)$ con etiqueta $-1$ y $(0,1),(1,0)$ con etiqueta $+1$. Si $w_1x_1+w_2x_2+b$ separara, sumando las dos desigualdades de cada clase se obtendría $w_1+w_2+2b<0$ y $w_1+w_2+2b>0$.</p>
-<p><strong>La salida: capas ocultas.</strong> Teorema de aproximación universal (Cybenko 1989; Hornik 1991; Leshno et al. 1993): si $\phi$ es continua y no polinomial, las funciones $x\mapsto\sum_{j=1}^m v_j\,\phi(w_j\cdot x+b_j)$ son densas en $C(K)$ para todo compacto $K\subset\mathbb R^d$. Lo que el teorema <em>no</em> dice: cuántas neuronas hacen falta, ni si el optimizador las encuentra.</p>
-</section>
-
-<section class="band alt">
-<h2>4. Historia en una lámina</h2>
-<ul>
-<li>1943 McCulloch–Pitts: neurona como compuerta lógica. 1958 perceptrón. 1969 Minsky–Papert: límites de una capa.</li>
-<li>1986 backpropagation popularizado (Rumelhart, Hinton, Williams). Años 90: redes convolucionales (LeCun), LSTM (Hochreiter–Schmidhuber).</li>
-<li>2012 AlexNet gana ImageNet con GPUs: comienza el auge. 2017 Transformer. 2020 en adelante: modelos de lenguaje grandes y modelos de difusión.</li>
-<li>Hoy: modelos que razonan, usan herramientas y ayudan a hacer matemática (bloques 3 y 4 del curso).</li>
-</ul>
-</section>
-
-<section class="band">
-<h2>5. Ejercicios</h2>
-<ol>
-<li>Muestra que en el teorema de Novikoff se puede reemplazar $w_0=0$ por cualquier $w_0$, y encuentra la nueva cota.</li>
-<li>Construye una red con una capa oculta de 2 neuronas ReLU que calcule XOR exactamente en $\{0,1\}^2$.</li>
-<li>Con datos separables con margen $\gamma$, ¿puede el perceptrón terminar con un $w$ de margen mucho menor que $\gamma$? Da un ejemplo.</li>
-</ol>
-</section>
-<section class="band alt"><h2>Código</h2>
-<p>Tu primera red neuronal en numpy: datos, perceptrón (funciona en datos separables y falla en las lunas), red con una capa oculta entrenada con descenso de gradiente, y tres experimentos para explorar.</p>
-<p><a class="btn" href="https://colab.research.google.com/github/decostruttivismo/decostruttivismo.github.io/blob/main/mat2320-2027/notebooks/MAT2320-27-C01-primera-red.ipynb">Abrir en Colab</a><a class="btn" href="notebooks/MAT2320-27-C01-primera-red.ipynb" download>Descargar notebook</a></p>
-</section><p><a href="index.html">Programa del curso</a> · <a href="clase-02.html">Clase 2 →</a></p>
-</main>
+<h2>2. La neurona más simple: el perceptrón</h2>
+<figure class="svgfig"><svg class="diagram" viewBox="0 0 640 170" role="img" aria-label="Diagrama de un perceptrón">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#10131a"/></marker></defs>
+<g font-family="Inter,system-ui,sans-serif" font-size="15">
+<circle cx="60" cy="40" r="20" fill="#eef2ff" stroke="#1d4ed8"/><text x="60" y="45" text-anchor="middle">x₁</text>
+<circle cx="60" cy="90" r="20" fill="#eef2ff" stroke="#1d4ed8"/><text x="60" y="95" text-anchor="middle">x₂</text>
+<circle cx="60" cy="140" r="20" fill="#f5f6f8" stroke="#5b6170"/><text x="60" y="145" text-anchor="middle">1</text>
+<line x1="82" y1="44" x2="268" y2="86" stroke="#10131a" marker-end="url(#a)"/><text x="160" y="52">w₁</text>
+<line x1="82" y1="90" x2="266" y2="90" stroke="#10131a" marker-end="url(#a)"/><text x="160" y="84">w₂</text>
+<line x1="82" y1="136" x2="268" y2="95" stroke="#10131a" marker-end="url(#a)"/><text x="160" y="132">b</text>
+<circle cx="300" cy="90" r="30" fill="#fff" stroke="#10131a" stroke-width="2"/><text x="300" y="96" text-anchor="middle" font-size="20">Σ</text>
+<line x1="332" y1="90" x2="398" y2="90" stroke="#10131a" marker-end="url(#a)"/>
+<rect x="400" y="62" width="90" height="56" rx="10" fill="#fef2f2" stroke="#b91c1c"/><text x="445" y="95" text-anchor="middle">sign</text>
+<line x1="492" y1="90" x2="560" y2="90" stroke="#10131a" marker-end="url(#a)"/><text x="590" y="96" text-anchor="middle" font-size="17">ŷ</text>
+<text x="300" y="150" text-anchor="middle" fill="#5b6170" font-size="13">w·x + b</text><text x="445" y="140" text-anchor="middle" fill="#5b6170" font-size="13">±1</text>
+</g></svg><figcaption>Perceptrón: suma ponderada y signo. La frontera de decisión $w\cdot x+b=0$ es una recta.</figcaption></figure>
+<div class="cap def"><span class="tag">Algoritmo de Rosenblatt (1958)</span>
+<p>Etiquetas $y\in\{-1,+1\}$; absorbemos $b$ agregando una coordenada $1$ a $x$. Recorrer los datos; si $y_i\,(w\cdot x_i)\le0$ (error), actualizar
+$$w\leftarrow w+y_i\,x_i.$$</p></div>
+<div class="plate" id="perc">
+ <div class="ph"><h4>El perceptrón en vivo</h4><span>rojo: $+1$ · azul: $-1$ · círculo negro: mal clasificado · naranjo: última actualización</span></div>
+ <div class="pbody">
+  <div class="fig"><canvas></canvas></div>
+  <div class="ctl">
+   <div class="seg"><button data-ds="sep" aria-pressed="true">Separables</button><button data-ds="xor" aria-pressed="false">XOR</button></div>
+   <div class="seg"><button class="btn" data-act="step">Hasta el próximo error</button><button class="btn" data-act="epoch">Una época</button><button class="btn" data-act="reset">Reiniciar</button></div>
+   <div class="read"><div><span>actualizaciones (errores)</span><b class="upd"></b></div><div><span>mal clasificados ahora</span><b class="bad"></b></div><div><span>épocas</span><b class="ep"></b></div><div><span>cota de Novikoff</span><b class="bound" style="text-align:right"></b></div></div>
+   <p class="verdict"></p>
+   <p class="hint">Con datos separables el número de errores queda bajo la cota. Con XOR ninguna recta sirve y el algoritmo no se detiene nunca.</p>
+  </div>
+ </div>
 </div>
-<footer class="contact"><div class="inner">
-<p><strong>Contact</strong></p>
-<p>Facultad de Matemáticas, Avda. Vicuña Mackenna 4860, Macul, Santiago, 6904441, Chile</p>
-<p>Email: mpetrache (you know what) mat.puc.cl</p>
-<p>Office: 142, Maths Department. Office phone: 23544038</p>
-</div></footer>
+<div class="cap thm"><span class="tag">Teorema (Novikoff, 1962)</span>
+<p>Si $\|x_i\|\le R$ y existe $u$ con $\|u\|=1$ y $y_i\,(u\cdot x_i)\ge\gamma>0$ para todo $i$, el perceptrón (partiendo de $w=0$) comete a lo más $(R/\gamma)^2$ errores.</p></div>
+<div class="cap prf"><span class="tag">Prueba</span>
+<p>Sea $w_M$ el vector después de $M$ errores.</p>
+<ul><li>Cada error aumenta $w\cdot u$ en $y_i\,(x_i\cdot u)\ge\gamma$, así que $w_M\cdot u\ge M\gamma$.</li>
+<li>Cada error cumple $\|w+y_ix_i\|^2=\|w\|^2+2y_i\,(w\cdot x_i)+\|x_i\|^2\le\|w\|^2+R^2$, así que $\|w_M\|^2\le MR^2$.</li>
+<li>Cauchy–Schwarz: $M\gamma\le w_M\cdot u\le\|w_M\|\le\sqrt M R$, luego $M\le(R/\gamma)^2$. $\square$</li></ul></div>
+<div class="cap warn"><span class="tag">El límite (Minsky–Papert, 1969)</span>
+<p>XOR no es linealmente separable: $(0,0),(1,1)$ con etiqueta $-1$ y $(0,1),(1,0)$ con $+1$. Si $w_1x_1+w_2x_2+b$ separara, sumando las desigualdades de cada clase saldría a la vez $w_1+w_2+2b<0$ y $w_1+w_2+2b>0$.</p></div>
+
+<h2>3. La salida: capas ocultas</h2>
+<div class="cap thm"><span class="tag">Teorema de aproximación universal</span>
+<p>(Cybenko 1989; Hornik 1991; Leshno et al. 1993.) Si $\phi$ es continua y no polinomial, las funciones
+$$x\mapsto\sum_{j=1}^m v_j\,\phi(w_j\cdot x+b_j)$$
+son densas en $C(K)$ para todo compacto $K\subset\mathbb R^d$.</p></div>
+<div class="cap idea"><span class="tag">Lo que el teorema no dice</span><p>Cuántas neuronas hacen falta, ni si el optimizador las encuentra, ni si lo aprendido generaliza. Esas preguntas son el resto del curso.</p></div>
+
+<h2>4. Historia en una línea de tiempo</h2>
+<figure class="svgfig"><svg class="diagram" viewBox="0 0 700 120" role="img" aria-label="Línea de tiempo">
+<line x1="20" y1="60" x2="680" y2="60" stroke="#10131a" stroke-width="2"/>
+<g font-family="Inter,system-ui,sans-serif" font-size="12" text-anchor="middle">
+<g fill="#1d4ed8"><circle cx="40" cy="60" r="6"/><circle cx="110" cy="60" r="6"/><circle cx="180" cy="60" r="6"/></g>
+<text x="40" y="40" font-weight="600">1943</text><text x="40" y="85">neurona</text><text x="40" y="99">McCulloch–Pitts</text>
+<text x="110" y="40" font-weight="600">1958</text><text x="110" y="85">perceptrón</text>
+<text x="180" y="40" font-weight="600">1969</text><text x="180" y="85">límites</text><text x="180" y="99">(XOR)</text>
+<rect x="210" y="52" width="80" height="16" fill="#f5f6f8"/><text x="250" y="64" fill="#5b6170">invierno</text>
+<g fill="#15803d"><circle cx="320" cy="60" r="6"/><circle cx="390" cy="60" r="6"/></g>
+<text x="320" y="40" font-weight="600">1986</text><text x="320" y="85">backprop</text>
+<text x="390" y="40" font-weight="600">1989–97</text><text x="390" y="85">CNN, LSTM</text>
+<g fill="#b91c1c"><circle cx="470" cy="60" r="6"/><circle cx="540" cy="60" r="6"/></g>
+<text x="470" y="40" font-weight="600">2012</text><text x="470" y="85">AlexNet</text><text x="470" y="99">(GPUs)</text>
+<text x="540" y="40" font-weight="600">2017</text><text x="540" y="85">Transformer</text>
+<g fill="#b45309"><circle cx="610" cy="60" r="6"/><circle cx="665" cy="60" r="6"/></g>
+<text x="610" y="40" font-weight="600">2020+</text><text x="610" y="85">LLMs,</text><text x="610" y="99">difusión</text>
+<text x="665" y="40" font-weight="600">hoy</text><text x="665" y="85">razonar,</text><text x="665" y="99">hacer mate</text>
+</g></svg></figure>
+
+<h2>5. Ejercicios</h2>
+<div class="cap calc"><span class="tag">Para practicar</span><ol>
+<li>En el teorema de Novikoff, reemplaza $w_0=0$ por un $w_0$ cualquiera y encuentra la nueva cota.</li>
+<li>Construye una red con una capa oculta de 2 neuronas ReLU que calcule XOR exactamente en $\{0,1\}^2$.</li>
+<li>¿Puede el perceptrón terminar con un $w$ de margen mucho menor que $\gamma$? Da un ejemplo (puedes buscarlo en la figura de arriba).</li></ol></div>
+
+<div class="nbbox"><p><strong>Código de la clase.</strong> Tu primera red neuronal en numpy: el perceptrón funciona en datos separables y falla en las medias lunas; una red con una capa oculta las separa.</p>
+<a class="btn primary" href="https://colab.research.google.com/github/decostruttivismo/decostruttivismo.github.io/blob/main/mat2320-2027/notebooks/MAT2320-27-C01-primera-red.ipynb">Abrir en Colab</a><a class="btn" style="color:#fff" href="notebooks/MAT2320-27-C01-primera-red.ipynb" download>Descargar .ipynb</a></div>
+<nav class="pager"><span></span><a href="index.html">Programa del curso</a><a href="clase-02.html">Clase 2 →</a></nav>
+</div>
+</div>
+<script>document.addEventListener('DOMContentLoaded', () => { MAT.perceptronPlate(document.getElementById('perc')); });</script>
+<footer><div class="wrap">MAT2320 · Facultad de Matemáticas, Pontificia Universidad Católica de Chile · Profesor: <a href="../index.html">Mircea Petrache</a> · Programa tentativo, diciembre 2026.</div></footer>
 </body>
 </html>
