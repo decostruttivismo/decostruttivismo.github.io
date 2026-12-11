@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MAT2320 · 2027 · Clase 2 | Mircea Petrache</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='4' cy='5' r='2' fill='%232f5d8a'/%3E%3Ccircle cx='12' cy='5' r='2' fill='%232f5d8a'/%3E%3Ccircle cx='8' cy='12' r='2' fill='%232f5d8a'/%3E%3C/svg%3E">
+
+<style>
+.lead{font-size:1.05rem}
+details.clase{border-top:1px solid var(--rule);padding:.35rem 0}
+details.clase summary{cursor:pointer;font-weight:600}
+details.clase ul{margin:.3rem 0 .6rem}
+.tag{font-family:var(--sans);font-size:.72rem;border:1px solid var(--rule);border-radius:3px;padding:0 .35rem;margin-left:.35rem;color:var(--muted);font-weight:400}
+.tag.ok{border-color:var(--accent);color:var(--accent)}
+.box{border-left:3px solid var(--accent);padding:.2rem .9rem;margin:1rem 0;background:var(--band)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.btn{display:inline-block;border:1px solid var(--accent);border-radius:4px;padding:.15rem .6rem;margin:.15rem .3rem .15rem 0;text-decoration:none}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="masthead"><div class="masthead-inner">
+<svg class="lattice" viewBox="0 0 520 220" aria-hidden="true" focusable="false"><circle cx="-11.0" cy="-19.1" r="1.60"/><circle cx="11.0" cy="-19.1" r="1.60"/><circle cx="33.0" cy="-19.1" r="1.60"/><circle cx="55.0" cy="-19.1" r="1.60"/><circle cx="77.0" cy="-19.1" r="1.60"/><circle cx="99.0" cy="-19.1" r="1.61"/><circle cx="121.0" cy="-19.1" r="1.62"/><circle cx="143.1" cy="-19.2" r="1.63"/><circle cx="165.4" cy="-19.3" r="1.66"/><circle cx="187.8" cy="-19.5" r="1.69"/><circle cx="210.4" cy="-19.6" r="1.73"/><circle cx="233.0" cy="-19.5" r="1.76"/><circle cx="255.3" cy="-19.2" r="1.78"/><circle cx="277.3" cy="-18.8" r="1.77"/><circle cx="298.8" cy="-18.5" r="1.75"/><circle cx="320.2" cy="-18.5" r="1.72"/><circle cx="341.6" cy="-18.7" r="1.68"/><circle cx="363.3" cy="-18.8" r="1.65"/><circle cx="385.1" cy="-19.0" r="1.63"/><circle cx="407.0" cy="-19.0" r="1.61"/><circle cx="429.0" cy="-19.0" r="1.61"/><circle cx="451.0" cy="-19.1" r="1.60"/><circle cx="473.0" cy="-19.1" r="1.60"/><circle cx="495.0" cy="-19.1" r="1.60"/><circle cx="517.0" cy="-19.1" r="1.60"/><circle cx="539.0" cy="-19.1" r="1.60"/><circle cx="561.0" cy="-19.1" r="1.60"/><circle cx="-22.0" cy="-0.0" r="1.60"/><circle cx="0.0" cy="-0.0" r="1.60"/><circle cx="22.0" cy="-0.0" r="1.60"/><circle cx="44.0" cy="-0.0" r="1.60"/><circle cx="66.0" cy="-0.0" r="1.60"/><circle cx="88.0" cy="-0.0" r="1.61"/><circle cx="110.1" cy="-0.1" r="1.62"/><circle cx="132.2" cy="-0.2" r="1.64"/><circle cx="154.5" cy="-0.5" r="1.68"/><circle cx="177.2" cy="-0.9" r="1.73"/><circle cx="200.4" cy="-1.3" r="1.80"/><circle cx="223.7" cy="-1.3" r="1.86"/><circle cx="246.8" cy="-0.7" r="1.90"/><circle cx="269.1" cy="0.3" r="1.91"/><circle cx="290.4" cy="1.1" r="1.89"/><circle cx="311.2" cy="1.4" r="1.84"/><circle cx="331.9" cy="1.2" r="1.77"/><circle cx="352.9" cy="0.8" r="1.71"/><circle cx="374.4" cy="0.4" r="1.66"/><circle cx="396.1" cy="0.1" r="1.63"/><circle cx="418.0" cy="0.0" r="1.61"/><circle cx="440.0" cy="0.0" r="1.61"/><circle cx="462.0" cy="0.0" r="1.60"/><circle cx="484.0" cy="0.0" r="1.60"/><circle cx="506.0" cy="0.0" r="1.60"/><circle cx="528.0" cy="0.0" r="1.60"/><circle cx="550.0" cy="0.0" r="1.60"/><circle cx="-11.0" cy="19.1" r="1.60"/><circle cx="11.0" cy="19.1" r="1.60"/><circle cx="33.0" cy="19.1" r="1.60"/><circle cx="55.0" cy="19.0" r="1.60"/><circle cx="77.0" cy="19.0" r="1.61"/><circle cx="99.0" cy="19.0" r="1.62"/><circle cx="121.2" cy="18.8" r="1.65"/><circle cx="143.6" cy="18.3" r="1.69"/><circle cx="166.5" cy="17.5" r="1.77"/><circle cx="190.2" cy="16.6" r="1.86"/><circle cx="214.5" cy="16.2" r="1.97"/><circle cx="238.9" cy="16.9" r="2.05"/><circle cx="262.2" cy="18.8" r="2.10"/><circle cx="283.7" cy="20.9" r="2.09"/><circle cx="303.9" cy="22.2" r="2.03"/><circle cx="323.5" cy="22.1" r="1.93"/><circle cx="343.4" cy="21.2" r="1.82"/><circle cx="364.1" cy="20.3" r="1.74"/><circle cx="385.4" cy="19.6" r="1.67"/><circle cx="407.1" cy="19.2" r="1.63"/><circle cx="429.0" cy="19.1" r="1.61"/><circle cx="451.0" cy="19.1" r="1.61"/><circle cx="473.0" cy="19.1" r="1.60"/><circle cx="495.0" cy="19.1" r="1.60"/><circle cx="517.0" cy="19.1" r="1.60"/><circle cx="539.0" cy="19.1" r="1.60"/><circle cx="561.0" cy="19.1" r="1.60"/><circle cx="-22.0" cy="38.1" r="1.60"/><circle cx="0.0" cy="38.1" r="1.60"/><circle cx="22.0" cy="38.1" r="1.60"/><circle cx="44.0" cy="38.1" r="1.60"/><circle cx="66.0" cy="38.1" r="1.61"/><circle cx="88.0" cy="38.0" r="1.62"/><circle cx="110.1" cy="37.8" r="1.65"/><circle cx="132.5" cy="37.2" r="1.70"/><circle cx="155.4" cy="36.1" r="1.78"/><circle cx="179.3" cy="34.4" r="1.91"/><circle cx="204.5" cy="33.0" r="2.06"/><circle cx="230.3" cy="33.3" r="2.21"/><circle cx="255.1" cy="36.0" r="2.31"/><circle cx="277.6" cy="40.2" r="2.34"/><circle cx="297.6" cy="43.4" r="2.28"/><circle cx="316.2" cy="44.4" r="2.16"/><circle cx="334.9" cy="43.2" r="2.00"/><circle cx="354.4" cy="41.3" r="1.86"/><circle cx="375.0" cy="39.7" r="1.75"/><circle cx="396.3" cy="38.7" r="1.68"/><circle cx="418.1" cy="38.3" r="1.63"/><circle cx="440.0" cy="38.2" r="1.61"/><circle cx="462.0" cy="38.1" r="1.60"/><circle cx="484.0" cy="38.1" r="1.60"/><circle cx="506.0" cy="38.1" r="1.60"/><circle cx="528.0" cy="38.1" r="1.60"/><circle cx="550.0" cy="38.1" r="1.60"/><circle cx="-11.0" cy="57.2" r="1.60"/><circle cx="11.0" cy="57.2" r="1.60"/><circle cx="33.0" cy="57.2" r="1.60"/><circle cx="55.0" cy="57.1" r="1.61"/><circle cx="77.0" cy="57.1" r="1.62"/><circle cx="99.1" cy="56.9" r="1.64"/><circle cx="121.3" cy="56.3" r="1.69"/><circle cx="144.0" cy="54.9" r="1.78"/><circle cx="167.7" cy="52.5" r="1.93"/><circle cx="192.9" cy="49.8" r="2.11"/><circle cx="219.5" cy="48.8" r="2.32"/><circle cx="245.7" cy="51.4" r="2.49"/><circle cx="269.3" cy="57.5" r="2.59"/><circle cx="289.8" cy="63.9" r="2.56"/><circle cx="308.3" cy="67.2" r="2.44"/><circle cx="326.4" cy="66.8" r="2.25"/><circle cx="345.0" cy="63.9" r="2.04"/><circle cx="364.8" cy="60.9" r="1.87"/><circle cx="385.7" cy="58.8" r="1.74"/><circle cx="407.2" cy="57.7" r="1.67"/><circle cx="429.0" cy="57.3" r="1.63"/><circle cx="451.0" cy="57.2" r="1.61"/><circle cx="473.0" cy="57.2" r="1.60"/><circle cx="495.0" cy="57.2" r="1.60"/><circle cx="517.0" cy="57.2" r="1.60"/><circle cx="539.0" cy="57.2" r="1.60"/><circle cx="561.0" cy="57.2" r="1.60"/><circle cx="-22.0" cy="76.2" r="1.60"/><circle cx="0.0" cy="76.2" r="1.60"/><circle cx="22.0" cy="76.2" r="1.60"/><circle cx="44.0" cy="76.2" r="1.60"/><circle cx="66.0" cy="76.2" r="1.61"/><circle cx="88.0" cy="76.0" r="1.63"/><circle cx="110.2" cy="75.5" r="1.68"/><circle cx="132.5" cy="74.2" r="1.76"/><circle cx="155.6" cy="71.6" r="1.90"/><circle cx="179.9" cy="67.7" r="2.11"/><circle cx="205.9" cy="64.6" r="2.36"/><circle cx="232.4" cy="65.5" r="2.60"/><circle cx="256.9" cy="71.8" r="2.77"/><circle cx="277.8" cy="81.0" r="2.81"/><circle cx="296.7" cy="88.2" r="2.72"/><circle cx="315.3" cy="90.4" r="2.51"/><circle cx="334.5" cy="87.8" r="2.26"/><circle cx="354.3" cy="83.4" r="2.03"/><circle cx="375.0" cy="79.7" r="1.84"/><circle cx="396.3" cy="77.6" r="1.72"/><circle cx="418.1" cy="76.6" r="1.66"/><circle cx="440.0" cy="76.3" r="1.62"/><circle cx="462.0" cy="76.2" r="1.61"/><circle cx="484.0" cy="76.2" r="1.60"/><circle cx="506.0" cy="76.2" r="1.60"/><circle cx="528.0" cy="76.2" r="1.60"/><circle cx="550.0" cy="76.2" r="1.60"/><circle cx="-11.0" cy="95.3" r="1.60"/><circle cx="11.0" cy="95.3" r="1.60"/><circle cx="33.0" cy="95.3" r="1.60"/><circle cx="55.0" cy="95.2" r="1.61"/><circle cx="77.0" cy="95.2" r="1.62"/><circle cx="99.0" cy="94.8" r="1.66"/><circle cx="121.2" cy="93.8" r="1.73"/><circle cx="143.5" cy="91.5" r="1.85"/><circle cx="166.6" cy="87.4" r="2.05"/><circle cx="190.7" cy="82.6" r="2.31"/><circle cx="215.9" cy="80.4" r="2.59"/><circle cx="240.1" cy="84.3" r="2.83"/><circle cx="261.3" cy="93.7" r="2.95"/><circle cx="280.2" cy="104.3" r="2.93"/><circle cx="299.8" cy="110.8" r="2.75"/><circle cx="320.8" cy="110.8" r="2.49"/><circle cx="342.3" cy="106.5" r="2.21"/><circle cx="363.7" cy="101.5" r="1.97"/><circle cx="385.3" cy="98.0" r="1.80"/><circle cx="407.1" cy="96.2" r="1.69"/><circle cx="429.0" cy="95.5" r="1.64"/><circle cx="451.0" cy="95.3" r="1.62"/><circle cx="473.0" cy="95.3" r="1.61"/><circle cx="495.0" cy="95.3" r="1.60"/><circle cx="517.0" cy="95.3" r="1.60"/><circle cx="539.0" cy="95.3" r="1.60"/><circle cx="561.0" cy="95.3" r="1.60"/><circle cx="-22.0" cy="114.3" r="1.60"/><circle cx="-0.0" cy="114.3" r="1.60"/><circle cx="22.0" cy="114.3" r="1.60"/><circle cx="44.0" cy="114.3" r="1.60"/><circle cx="66.0" cy="114.3" r="1.61"/><circle cx="88.0" cy="114.1" r="1.64"/><circle cx="110.0" cy="113.5" r="1.69"/><circle cx="131.9" cy="111.8" r="1.78"/><circle cx="153.9" cy="108.4" r="1.95"/><circle cx="176.1" cy="103.4" r="2.18"/><circle cx="198.9" cy="98.8" r="2.47"/><circle cx="221.4" cy="98.6" r="2.75"/><circle cx="242.2" cy="104.9" r="2.94"/><circle cx="261.2" cy="115.8" r="2.99"/><circle cx="281.1" cy="125.8" r="2.88"/><circle cx="303.8" cy="130.2" r="2.65"/><circle cx="327.7" cy="128.2" r="2.36"/><circle cx="351.1" cy="123.2" r="2.09"/><circle cx="373.7" cy="118.7" r="1.88"/><circle cx="395.9" cy="116.0" r="1.74"/><circle cx="418.0" cy="114.8" r="1.66"/><circle cx="440.0" cy="114.4" r="1.63"/><circle cx="462.0" cy="114.3" r="1.61"/><circle cx="484.0" cy="114.3" r="1.60"/><circle cx="506.0" cy="114.3" r="1.60"/><circle cx="528.0" cy="114.3" r="1.60"/><circle cx="550.0" cy="114.3" r="1.60"/><circle cx="-11.0" cy="133.4" r="1.60"/><circle cx="11.0" cy="133.4" r="1.60"/><circle cx="33.0" cy="133.4" r="1.60"/><circle cx="55.0" cy="133.3" r="1.61"/><circle cx="77.0" cy="133.3" r="1.62"/><circle cx="98.9" cy="133.0" r="1.65"/><circle cx="120.8" cy="132.0" r="1.72"/><circle cx="142.3" cy="129.8" r="1.84"/><circle cx="163.5" cy="125.9" r="2.03"/><circle cx="184.1" cy="121.0" r="2.28"/><circle cx="204.5" cy="117.8" r="2.55"/><circle cx="224.0" cy="119.7" r="2.78"/><circle cx="242.9" cy="127.4" r="2.90"/><circle cx="262.8" cy="137.6" r="2.87"/><circle cx="286.0" cy="145.2" r="2.71"/><circle cx="311.7" cy="146.8" r="2.45"/><circle cx="337.3" cy="143.6" r="2.18"/><circle cx="361.5" cy="139.1" r="1.95"/><circle cx="384.5" cy="135.9" r="1.79"/><circle cx="406.9" cy="134.2" r="1.69"/><circle cx="429.0" cy="133.6" r="1.64"/><circle cx="451.0" cy="133.4" r="1.61"/><circle cx="473.0" cy="133.4" r="1.60"/><circle cx="495.0" cy="133.4" r="1.60"/><circle cx="517.0" cy="133.4" r="1.60"/><circle cx="539.0" cy="133.4" r="1.60"/><circle cx="561.0" cy="133.4" r="1.60"/><circle cx="-22.0" cy="152.4" r="1.60"/><circle cx="-0.0" cy="152.4" r="1.60"/><circle cx="22.0" cy="152.4" r="1.60"/><circle cx="44.0" cy="152.4" r="1.60"/><circle cx="66.0" cy="152.4" r="1.61"/><circle cx="88.0" cy="152.3" r="1.63"/><circle cx="109.8" cy="151.8" r="1.67"/><circle cx="131.4" cy="150.7" r="1.75"/><circle cx="152.4" cy="148.3" r="1.88"/><circle cx="172.5" cy="144.7" r="2.07"/><circle cx="191.6" cy="141.1" r="2.30"/><circle cx="210.0" cy="140.0" r="2.52"/><circle cx="228.3" cy="143.5" r="2.68"/><circle cx="248.0" cy="150.9" r="2.72"/><circle cx="270.8" cy="158.6" r="2.63"/><circle cx="296.6" cy="162.5" r="2.44"/><circle cx="323.4" cy="161.8" r="2.21"/><circle cx="348.9" cy="158.5" r="1.99"/><circle cx="372.8" cy="155.5" r="1.83"/><circle cx="395.6" cy="153.6" r="1.71"/><circle cx="417.9" cy="152.8" r="1.65"/><circle cx="440.0" cy="152.5" r="1.62"/><circle cx="462.0" cy="152.4" r="1.61"/><circle cx="484.0" cy="152.4" r="1.60"/><circle cx="506.0" cy="152.4" r="1.60"/><circle cx="528.0" cy="152.4" r="1.60"/><circle cx="550.0" cy="152.4" r="1.60"/><circle cx="-11.0" cy="171.5" r="1.60"/><circle cx="11.0" cy="171.5" r="1.60"/><circle cx="33.0" cy="171.5" r="1.60"/><circle cx="55.0" cy="171.5" r="1.60"/><circle cx="77.0" cy="171.4" r="1.61"/><circle cx="98.9" cy="171.3" r="1.64"/><circle cx="120.7" cy="170.8" r="1.68"/><circle cx="142.1" cy="169.6" r="1.76"/><circle cx="162.6" cy="167.6" r="1.89"/><circle cx="182.0" cy="165.0" r="2.05"/><circle cx="200.4" cy="163.2" r="2.24"/><circle cx="218.6" cy="163.9" r="2.39"/><circle cx="237.9" cy="167.8" r="2.47"/><circle cx="259.8" cy="173.3" r="2.45"/><circle cx="284.6" cy="177.4" r="2.34"/><circle cx="310.9" cy="178.3" r="2.17"/><circle cx="336.7" cy="176.7" r="1.99"/><circle cx="361.2" cy="174.5" r="1.84"/><circle cx="384.3" cy="172.8" r="1.73"/><circle cx="406.8" cy="171.9" r="1.66"/><circle cx="429.0" cy="171.6" r="1.63"/><circle cx="451.0" cy="171.5" r="1.61"/><circle cx="473.0" cy="171.5" r="1.60"/><circle cx="495.0" cy="171.5" r="1.60"/><circle cx="517.0" cy="171.5" r="1.60"/><circle cx="539.0" cy="171.5" r="1.60"/><circle cx="561.0" cy="171.5" r="1.60"/><circle cx="-22.0" cy="190.5" r="1.60"/><circle cx="-0.0" cy="190.5" r="1.60"/><circle cx="22.0" cy="190.5" r="1.60"/><circle cx="44.0" cy="190.5" r="1.60"/><circle cx="66.0" cy="190.5" r="1.61"/><circle cx="88.0" cy="190.5" r="1.62"/><circle cx="109.9" cy="190.3" r="1.64"/><circle cx="131.6" cy="189.9" r="1.68"/><circle cx="152.8" cy="188.9" r="1.76"/><circle cx="173.3" cy="187.6" r="1.86"/><circle cx="192.8" cy="186.2" r="1.99"/><circle cx="211.7" cy="185.9" r="2.12"/><circle cx="231.2" cy="187.3" r="2.20"/><circle cx="252.2" cy="190.3" r="2.23"/><circle cx="275.5" cy="193.2" r="2.18"/><circle cx="300.4" cy="194.6" r="2.07"/><circle cx="325.6" cy="194.2" r="1.94"/><circle cx="349.9" cy="192.9" r="1.82"/><circle cx="373.2" cy="191.7" r="1.73"/><circle cx="395.7" cy="191.0" r="1.66"/><circle cx="417.9" cy="190.7" r="1.63"/><circle cx="440.0" cy="190.6" r="1.61"/><circle cx="462.0" cy="190.5" r="1.60"/><circle cx="484.0" cy="190.5" r="1.60"/><circle cx="506.0" cy="190.5" r="1.60"/><circle cx="528.0" cy="190.5" r="1.60"/><circle cx="550.0" cy="190.5" r="1.60"/><circle cx="-11.0" cy="209.6" r="1.60"/><circle cx="11.0" cy="209.6" r="1.60"/><circle cx="33.0" cy="209.6" r="1.60"/><circle cx="55.0" cy="209.6" r="1.60"/><circle cx="77.0" cy="209.6" r="1.61"/><circle cx="99.0" cy="209.5" r="1.62"/><circle cx="120.9" cy="209.4" r="1.64"/><circle cx="142.6" cy="209.1" r="1.68"/><circle cx="163.9" cy="208.5" r="1.74"/><circle cx="184.6" cy="207.8" r="1.81"/><circle cx="204.8" cy="207.3" r="1.90"/><circle cx="225.0" cy="207.6" r="1.97"/><circle cx="245.9" cy="208.8" r="2.01"/><circle cx="268.1" cy="210.4" r="2.00"/><circle cx="291.5" cy="211.5" r="1.95"/><circle cx="315.4" cy="211.6" r="1.87"/><circle cx="339.1" cy="211.1" r="1.78"/><circle cx="362.2" cy="210.4" r="1.71"/><circle cx="384.7" cy="210.0" r="1.66"/><circle cx="406.9" cy="209.7" r="1.63"/><circle cx="429.0" cy="209.6" r="1.61"/><circle cx="451.0" cy="209.6" r="1.60"/><circle cx="473.0" cy="209.6" r="1.60"/><circle cx="495.0" cy="209.6" r="1.60"/><circle cx="517.0" cy="209.6" r="1.60"/><circle cx="539.0" cy="209.6" r="1.60"/><circle cx="561.0" cy="209.6" r="1.60"/></svg>
+<p class="name"><a href="../index.html">Mircea Petrache</a></p>
+<p class="affil">Facultad de Matemáticas, Pontificia Universidad Católica de Chile</p>
+</div></header>
+<div class="layout">
+<nav class="site" aria-label="Site"><div class="nav-inner"><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../papers.html">Papers</a></li>
+<li><a href="../students.html">Students</a></li>
+<li><a href="../grants.html">Grants</a></li>
+<li><a href="../teaching.html">Teaching</a></li>
+<li><a href="../differential-geometry.html">Differential geometry</a></li>
+<li><a href="../seminars.html">Seminars &amp; working groups</a></li>
+<li><a href="../events.html">Events</a></li>
+<li><a href="../links.html">Links</a></li>
+</ul></div></nav>
+<main id="content">
+
+<h1>Clase 2 — Aprendizaje supervisado y descenso de gradiente</h1>
+<p><a href="clase-01.html">← Clase 1</a> · <a href="index.html">Programa del curso</a> · <a href="clase-03.html">Clase 3 →</a></p>
+<section class="band">
+<h2>Objetivos</h2>
+<ul>
+<li>Ver la entropía cruzada como máxima verosimilitud.</li>
+<li>Demostrar la convergencia lineal de descenso de gradiente para funciones suaves y fuertemente convexas.</li>
+<li>Entender qué cambia con gradientes estocásticos.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>1. Entropía cruzada = máxima verosimilitud</h2>
+<ul>
+<li>Clasificación binaria: el modelo da una probabilidad $p_\theta(x)=\sigma(s_\theta(x))$, con $\sigma(s)=1/(1+e^{-s})$.</li>
+<li>Si $y\mid x\sim\mathrm{Bernoulli}(p_\theta(x))$, la log-verosimilitud negativa de los datos es
+$$-\sum_i\big[y_i\log p_\theta(x_i)+(1-y_i)\log(1-p_\theta(x_i))\big],$$
+que es $n$ veces el riesgo empírico con la <strong>entropía cruzada</strong> como pérdida.</li>
+<li>Con $K$ clases: softmax y $\ell=-\log p_\theta(y\mid x)$. Lo mismo vale para modelos de lenguaje: $y$ es el siguiente token.</li>
+<li>Regresión logística ($s_\theta(x)=w\cdot x$): $\nabla_w\ell=(\sigma(w\cdot x)-y)\,x$. La pérdida es convexa en $w$ (ejercicio).</li>
+</ul>
+</section>
+
+<section class="band alt">
+<h2>2. Descenso de gradiente</h2>
+<p>$x_{k+1}=x_k-\eta\,\nabla f(x_k)$.</p>
+<p><strong>Hipótesis.</strong> $f$ es <em>$L$-suave</em>: $\|\nabla f(x)-\nabla f(y)\|\le L\|x-y\|$. Y $f$ es <em>$\mu$-fuertemente convexa</em>: $f(y)\ge f(x)+\nabla f(x)\cdot(y-x)+\frac\mu2\|y-x\|^2$.</p>
+<p><strong>Lema de descenso.</strong> Si $f$ es $L$-suave, $f(y)\le f(x)+\nabla f(x)\cdot(y-x)+\frac L2\|y-x\|^2$. Con $\eta=1/L$:
+$$f(x_{k+1})\le f(x_k)-\frac1{2L}\|\nabla f(x_k)\|^2.$$</p>
+<p><strong>Desigualdad de Polyak–Łojasiewicz.</strong> Si $f$ es $\mu$-fuertemente convexa con mínimo $f^*$: $\|\nabla f(x)\|^2\ge 2\mu\,(f(x)-f^*)$. (Minimiza en $y$ ambos lados de la definición.)</p>
+<p><strong>Teorema.</strong> Si $f$ es $L$-suave y $\mu$-fuertemente convexa y $\eta=1/L$,
+$$f(x_k)-f^*\le\Big(1-\frac\mu L\Big)^k\,\big(f(x_0)-f^*\big).$$</p>
+<p><em>Prueba.</em> Combinando: $f(x_{k+1})-f^*\le f(x_k)-f^*-\frac{1}{2L}\|\nabla f(x_k)\|^2\le(1-\frac\mu L)(f(x_k)-f^*)$. $\square$</p>
+<ul>
+<li>$\kappa=L/\mu$ es el <strong>número de condición</strong>: hacen falta del orden de $\kappa\log(1/\varepsilon)$ pasos.</li>
+<li>Solo convexa (sin $\mu$): $f(x_k)-f^*\le\frac{L\|x_0-x^*\|^2}{2k}$ (Nesterov, <em>Lectures on Convex Optimization</em>, cap. 2).</li>
+<li><strong>Ejemplo exacto:</strong> $f(x)=\frac12x^\top Ax$ con $A=\mathrm{diag}(\mu,L)$. Entonces $x_{k+1}=(I-\eta A)x_k$ y converge si y solo si $0<\eta<2/L$. Lo vemos en el notebook.</li>
+<li>Las redes neuronales <em>no</em> son convexas. Aun así, estas cuentas explican el papel de la tasa de aprendizaje y del condicionamiento. Lo que pasa realmente en redes es tema de las clases 5, 6 y 24.</li>
+</ul>
+</section>
+
+<section class="band">
+<h2>3. Descenso de gradiente estocástico (SGD)</h2>
+<ul>
+<li>$\hat R(\theta)=\frac1n\sum_i\ell_i(\theta)$. Calcular $\nabla\hat R$ cuesta $n$ gradientes por paso.</li>
+<li>SGD: tomar un batch aleatorio $B$ y usar $g=\frac1{|B|}\sum_{i\in B}\nabla\ell_i(\theta)$. Es insesgado, $\mathbb E[g]=\nabla\hat R(\theta)$, con varianza del orden de $\sigma^2/|B|$.</li>
+<li>Con $\eta$ constante, SGD no converge al mínimo: se queda oscilando en una zona de tamaño del orden de $\eta\,\sigma^2$.</li>
+<li>Con $\eta_k$ decreciente, $\sum_k\eta_k=\infty$ y $\sum_k\eta_k^2<\infty$ (Robbins–Monro, 1951), converge (bajo hipótesis de convexidad y varianza acotada).</li>
+<li>En la práctica: lo que cuesta es el número de <em>pasadas por los datos</em> (épocas). Medido así, SGD suele ganar al principio.</li>
+</ul>
+</section>
+
+<section class="band alt">
+<h2>4. Ejercicios</h2>
+<ol>
+<li>Demuestra el lema de descenso (pista: $f(y)-f(x)=\int_0^1\nabla f(x+t(y-x))\cdot(y-x)\,dt$).</li>
+<li>Demuestra la desigualdad de Polyak–Łojasiewicz a partir de la convexidad fuerte.</li>
+<li>Muestra que la entropía cruzada de la regresión logística es convexa en $w$ y que es $L$-suave con $L\le\frac1{4n}\sum_i\|x_i\|^2$.</li>
+<li>En la cuadrática con $A=\mathrm{diag}(\mu,L)$, encuentra el $\eta$ que minimiza $\max(|1-\eta\mu|,|1-\eta L|)$ y la tasa resultante.</li>
+</ol>
+</section>
+<section class="band alt"><h2>Código</h2>
+<p>Descenso de gradiente en una cuadrática (la condición $\eta<2/L$ y la tasa $(1-\mu/L)^k$ a la vista), luego GD vs. SGD con distintos tamaños de batch en regresión logística.</p>
+<p><a class="btn" href="https://colab.research.google.com/github/decostruttivismo/decostruttivismo.github.io/blob/main/mat2320-2027/notebooks/MAT2320-27-C02-descenso-gradiente.ipynb">Abrir en Colab</a><a class="btn" href="notebooks/MAT2320-27-C02-descenso-gradiente.ipynb" download>Descargar notebook</a></p>
+</section><p><a href="clase-01.html">← Clase 1</a> · <a href="index.html">Programa del curso</a> · <a href="clase-03.html">Clase 3 →</a></p>
+</main>
+</div>
+<footer class="contact"><div class="inner">
+<p><strong>Contact</strong></p>
+<p>Facultad de Matemáticas, Avda. Vicuña Mackenna 4860, Macul, Santiago, 6904441, Chile</p>
+<p>Email: mpetrache (you know what) mat.puc.cl</p>
+<p>Office: 142, Maths Department. Office phone: 23544038</p>
+</div></footer>
+</body>
+</html>
